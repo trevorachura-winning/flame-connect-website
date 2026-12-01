@@ -134,6 +134,13 @@ export function Header({
           <Link href="/" className="brand" aria-label="Flame Connect home">
             <span className="brand-lockup">
               <BrandLogo height={44} priority />
+              {/* Festive hat on the flame mark: shown only while <html data-festive> is set. */}
+              <svg className="festive-logo-hat" viewBox="0 0 40 30" aria-hidden="true" focusable="false">
+                <path d="M6 22 C 10 8, 24 1, 34 6 L 30 22 Z" fill="#F4511E" />
+                <path d="M6 22 C 10 8, 24 1, 34 6 L 32.5 12 C 25 9, 15 12, 9 22 Z" fill="#D9431A" opacity="0.35" />
+                <rect x="3" y="19.5" width="30" height="7" rx="3.5" fill="#fff" stroke="#E6E9EF" strokeWidth="0.8" />
+                <circle cx="35" cy="6.5" r="4" fill="#fff" stroke="#E6E9EF" strokeWidth="0.8" />
+              </svg>
             </span>
           </Link>
 
@@ -158,6 +165,7 @@ export function Header({
             </button>
           </div>
         </div>
+        <span className="festive-garland" aria-hidden="true" />
       </header>
 
       {drawerOpen && <div className="drawer-backdrop open" onClick={() => { setDrawerOpen(false); menuBtnRef.current?.focus(); }} />}
