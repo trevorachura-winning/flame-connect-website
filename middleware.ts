@@ -18,5 +18,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Pages only: static assets and Next internals need no header.
-  matcher: ["/((?!_next/|tech-lines/|tech-pointer/|brand/|team/|images/|icon\\.png|favicon\\.ico).*)"],
+  matcher: ["/((?!_next/|tech-lines/|tech-pointer/|brand/|team/|images/|seasonal/|icon\\.png|favicon\\.ico).*)"],
 };

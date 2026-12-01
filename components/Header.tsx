@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FESTIVE_MESSAGES, currentFestivePhase, type FestivePhase } from "../lib/season";
 import { DesktopMegaNavigation, MobileMegaNavigation } from "./MegaNavigation";
 import styles from "./MegaNavigation.module.css";
 import { BrandLogo } from "./BrandLogo";
@@ -17,6 +18,14 @@ export function Header({
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [ribbonVisible, setRibbonVisible] = useState(false);
+  const [phase, setPhase] = useState<FestivePhase | null>(null);
+  useEffect(() => {
+    setPhase(currentFestivePhase(window.location.search));
+  }, []);
+  const festive = phase !== null;
+  const fm = phase ? FESTIVE_MESSAGES[phase] : null;
+  const activeRibbon = fm ? { text: fm.text, href: fm.href, linkText: fm.linkText } : ribbon;
+  const ribbonKey = phase ? `fc-ribbon-${phase}-dismissed` : "fc-ribbon-dismissed";
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -29,10 +38,10 @@ export function Header({
   }, []);
 
   useEffect(() => {
-    if (ribbon && sessionStorage.getItem("fc-ribbon-dismissed") !== "1") {
-      setRibbonVisible(true);
-    }
-  }, [ribbon]);
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(ribbonKey) === "1"; } catch {}
+    setRibbonVisible(Boolean(activeRibbon) && !dismissed);
+  }, [activeRibbon, ribbonKey]);
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -86,18 +95,35 @@ export function Header({
 
   const dismissRibbon = () => {
     setRibbonVisible(false);
-    sessionStorage.setItem("fc-ribbon-dismissed", "1");
+    try { sessionStorage.setItem(ribbonKey, "1"); } catch {}
   };
 
   return (
     <>
-      {ribbon && ribbonVisible && (
-        <div className="ribbon" role="region" aria-label="Announcement">
+      {activeRibbon && ribbonVisible && (
+        <div className={`ribbon${festive ? " ribbon-festive" : ""}`} role="region" aria-label="Announcement">
           <div className="container ribbon-inner">
-            <span className="ribbon-dot" aria-hidden="true" />
+            {festive ? (
+              <span className="ribbon-star" aria-hidden="true">✦</span>
+            ) : (
+              <span className="ribbon-dot" aria-hidden="true" />
+            )}
             <span>
-              {ribbon.text}{" "}
-              <Link href={ribbon.href}>{ribbon.linkText}</Link>
+              {fm ? (
+                <>
+                  <span className="ribbon-long">{fm.text} </span>
+                  <span className="ribbon-short">{fm.short} </span>
+                  <Link href={fm.href}>
+                    <span className="ribbon-long">{fm.linkText}</span>
+                    <span className="ribbon-short">{fm.shortLinkText}</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  {activeRibbon.text}{" "}
+                  <Link href={activeRibbon.href}>{activeRibbon.linkText}</Link>
+                </>
+              )}
             </span>
             <button className="ribbon-close" onClick={dismissRibbon} aria-label="Dismiss announcement">
               <Icon name="x" size={16} />
@@ -110,6 +136,9 @@ export function Header({
           <Link href="/" className="brand" aria-label="Flame Connect home">
             <span className="brand-lockup">
               <BrandLogo height={44} priority />
+              {/* Festive hat on the flame mark: shown only while <html data-festive> is set. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="festive-logo-hat" src="/seasonal/santa-hat.svg" alt="" aria-hidden="true" width={38} height={29} />
             </span>
           </Link>
 
@@ -134,6 +163,7 @@ export function Header({
             </button>
           </div>
         </div>
+        <span className="festive-garland" aria-hidden="true" />
       </header>
 
       {drawerOpen && <div className="drawer-backdrop open" onClick={() => { setDrawerOpen(false); menuBtnRef.current?.focus(); }} />}
