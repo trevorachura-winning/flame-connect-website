@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="44" viewBox="0 0 300 44"><defs>
+<linearGradient id="cap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset="0.5" stop-color="#c9a13d"/><stop offset="1" stop-color="#8a6a1f"/></linearGradient>
+<linearGradient id="thread" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9bb6a"/><stop offset="1" stop-color="#a9852e"/></linearGradient>
+<linearGradient id="cord" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset="1" stop-color="#9c7a28"/></linearGradient>
+</defs><path d="M0 3 Q75 15 150 3 Q225 15 300 3" fill="none" stroke="#6b5216" stroke-opacity="0.35" stroke-width="2.4" transform="translate(0 0.8)"/><path d="M0 3 Q75 15 150 3 Q225 15 300 3" fill="none" stroke="url(#cord)" stroke-width="1.8"/>
+<defs>
+ <radialGradient id="br" cx="0.36" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#ff8a7a"/><stop offset="0.45" stop-color="#c8102e"/><stop offset="1" stop-color="#5a0612"/>
+ </radialGradient>
+ <radialGradient id="hr" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<line x1="75" y1="9" x2="75" y2="15.5" stroke="url(#thread)" stroke-width="0.9"/>
+<circle cx="75" cy="28" r="9.5" fill="url(#br)"/>
+<path d="M67.21000000000001 32.275 A9.5 9.5 0 0 0 82.78999999999999 32.275" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1.14"/>
+<ellipse cx="71.675" cy="24.39" rx="3.04" ry="1.9000000000000001" transform="rotate(-35 71.675 24.39)" fill="url(#hr)"/>
+<circle cx="78.61" cy="31.325" r="0.665" fill="#fff" opacity="0.5"/>
+<rect x="72.15" y="15.3" width="5.7" height="4.2" rx="1" fill="url(#cap)"/>
+<path d="M72.15 16.3 h5.7 M72.15 17.6 h5.7" stroke="#7a5a18" stroke-opacity="0.45" stroke-width="0.5"/>
+<path d="M73.4 15.3 q1.6 -3 3.2 0" fill="none" stroke="#b8902e" stroke-width="0.9"/>
+
+<defs>
+ <radialGradient id="bg" cx="0.36" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#d4a531"/><stop offset="1" stop-color="#6e4f0f"/>
+ </radialGradient>
+ <radialGradient id="hg" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<line x1="150" y1="3" x2="150" y2="7.5" stroke="url(#thread)" stroke-width="0.9"/>
+<circle cx="150" cy="17" r="6.5" fill="url(#bg)"/>
+<path d="M144.67 19.925 A6.5 6.5 0 0 0 155.33 19.925" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="0.78"/>
+<ellipse cx="147.725" cy="14.53" rx="2.08" ry="1.3" transform="rotate(-35 147.725 14.53)" fill="url(#hg)"/>
+<circle cx="152.47" cy="19.275" r="0.45500000000000007" fill="#fff" opacity="0.5"/>
+<rect x="148.05" y="7.3" width="3.9" height="4.2" rx="1" fill="url(#cap)"/>
+<path d="M148.05 8.3 h3.9 M148.05 9.6 h3.9" stroke="#7a5a18" stroke-opacity="0.45" stroke-width="0.5"/>
+<path d="M148.4 7.3 q1.6 -3 3.2 0" fill="none" stroke="#b8902e" stroke-width="0.9"/>
+
+<defs>
+ <radialGradient id="bo" cx="0.36" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#ffb08f"/><stop offset="0.45" stop-color="#f4511e"/><stop offset="1" stop-color="#7a2208"/>
+ </radialGradient>
+ <radialGradient id="ho" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<line x1="225" y1="9" x2="225" y2="18" stroke="url(#thread)" stroke-width="0.9"/>
+<circle cx="225" cy="30" r="9" fill="url(#bo)"/>
+<path d="M217.62 34.05 A9 9 0 0 0 232.38 34.05" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1.08"/>
+<ellipse cx="221.85" cy="26.58" rx="2.88" ry="1.8" transform="rotate(-35 221.85 26.58)" fill="url(#ho)"/>
+<circle cx="228.42" cy="33.15" r="0.6300000000000001" fill="#fff" opacity="0.5"/>
+<rect x="222.3" y="17.8" width="5.3999999999999995" height="4.2" rx="1" fill="url(#cap)"/>
+<path d="M222.3 18.8 h5.3999999999999995 M222.3 20.1 h5.3999999999999995" stroke="#7a5a18" stroke-opacity="0.45" stroke-width="0.5"/>
+<path d="M223.4 17.8 q1.6 -3 3.2 0" fill="none" stroke="#b8902e" stroke-width="0.9"/>
+
+<defs>
+ <radialGradient id="bbl" cx="0.36" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#9fb8ff"/><stop offset="0.45" stop-color="#1f47a8"/><stop offset="1" stop-color="#0a1a45"/>
+ </radialGradient>
+ <radialGradient id="hbl" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<line x1="36" y1="6.5" x2="36" y2="8.5" stroke="url(#thread)" stroke-width="0.9"/>
+<circle cx="36" cy="17" r="5.5" fill="url(#bbl)"/>
+<path d="M31.490000000000002 19.475 A5.5 5.5 0 0 0 40.51 19.475" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="0.6599999999999999"/>
+<ellipse cx="34.075" cy="14.91" rx="1.76" ry="1.1" transform="rotate(-35 34.075 14.91)" fill="url(#hbl)"/>
+<circle cx="38.09" cy="18.925" r="0.385" fill="#fff" opacity="0.5"/>
+<rect x="34.35" y="8.3" width="3.3" height="4.2" rx="1" fill="url(#cap)"/>
+<path d="M34.35 9.3 h3.3 M34.35 10.6 h3.3" stroke="#7a5a18" stroke-opacity="0.45" stroke-width="0.5"/>
+<path d="M34.4 8.3 q1.6 -3 3.2 0" fill="none" stroke="#b8902e" stroke-width="0.9"/>
+
+<defs>
+ <radialGradient id="bs" cx="0.36" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#e6ecf5"/><stop offset="0.45" stop-color="#a9b4c4"/><stop offset="1" stop-color="#4b5566"/>
+ </radialGradient>
+ <radialGradient id="hs" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<line x1="262" y1="6" x2="262" y2="8" stroke="url(#thread)" stroke-width="0.9"/>
+<circle cx="262" cy="16" r="5" fill="url(#bs)"/>
+<path d="M257.9 18.25 A5 5 0 0 0 266.1 18.25" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="0.6"/>
+<ellipse cx="260.25" cy="14.1" rx="1.6" ry="1.0" transform="rotate(-35 260.25 14.1)" fill="url(#hs)"/>
+<circle cx="263.9" cy="17.75" r="0.35000000000000003" fill="#fff" opacity="0.5"/>
+<rect x="260.5" y="7.8" width="3.0" height="4.2" rx="1" fill="url(#cap)"/>
+<path d="M260.5 8.8 h3.0 M260.5 10.1 h3.0" stroke="#7a5a18" stroke-opacity="0.45" stroke-width="0.5"/>
+<path d="M260.4 7.8 q1.6 -3 3.2 0" fill="none" stroke="#b8902e" stroke-width="0.9"/>
+</svg>

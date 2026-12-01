@@ -43,6 +43,6 @@ test("festive copy follows house style and the layer respects reduced motion", (
   assert.match(layer, /visibilitychange/);
   const css = readFileSync("styles/festive.css", "utf8");
   assert.match(css, /pointer-events: none/);
-  const svg = css.match(/url\("(data:image\/svg\+xml,[^"]*)"\)/);
-  assert.ok(svg, "garland data URI is a single quoted string");
+  assert.match(css, /url\("\/seasonal\/garland\.svg"\)/);
+  for (const f of ["public/seasonal/garland.svg", "public/seasonal/santa-hat.svg"]) assert.match(readFileSync(f, "utf8"), /^<svg/);
 });
