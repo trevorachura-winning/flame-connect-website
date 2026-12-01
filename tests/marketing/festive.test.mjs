@@ -22,7 +22,8 @@ test("preview override", () => {
 });
 
 test("festive copy follows house style and the layer respects reduced motion", () => {
-  for (const t of [FESTIVE_RIBBON.text, FESTIVE_RIBBON.linkText]) assert.doesNotMatch(t, /[–—]| - /);
+  assert.ok(FESTIVE_RIBBON.short.length <= 40, "phone ribbon stays one line");
+  for (const t of [FESTIVE_RIBBON.text, FESTIVE_RIBBON.linkText, FESTIVE_RIBBON.short, FESTIVE_RIBBON.shortLinkText]) assert.doesNotMatch(t, /[–—]| - /);
   const layer = readFileSync("components/seasonal/FestiveLayer.tsx", "utf8");
   assert.match(layer, /prefers-reduced-motion: reduce/);
   assert.match(layer, /visibilitychange/);

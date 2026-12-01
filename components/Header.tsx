@@ -107,8 +107,21 @@ export function Header({
               <span className="ribbon-dot" aria-hidden="true" />
             )}
             <span>
-              {activeRibbon.text}{" "}
-              <Link href={activeRibbon.href}>{activeRibbon.linkText}</Link>
+              {festive ? (
+                <>
+                  <span className="ribbon-long">{FESTIVE_RIBBON.text} </span>
+                  <span className="ribbon-short">{FESTIVE_RIBBON.short} </span>
+                  <Link href={FESTIVE_RIBBON.href}>
+                    <span className="ribbon-long">{FESTIVE_RIBBON.linkText}</span>
+                    <span className="ribbon-short">{FESTIVE_RIBBON.shortLinkText}</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  {activeRibbon.text}{" "}
+                  <Link href={activeRibbon.href}>{activeRibbon.linkText}</Link>
+                </>
+              )}
             </span>
             <button className="ribbon-close" onClick={dismissRibbon} aria-label="Dismiss announcement">
               <Icon name="x" size={16} />
