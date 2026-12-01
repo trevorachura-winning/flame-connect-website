@@ -41,6 +41,10 @@
 }
 
 .mascot { display: block; overflow: visible; }
+.hat { display: none; }
+:global(html[data-festive]) .hat { display: inline; }
+/* With the hat on, the antenna sits underneath it. */
+:global(html[data-festive]) .bulb { display: none; }
 .bulb { animation: glow 2.4s ease-in-out infinite; transform-origin: 32px 6px; }
 .eyes { animation: blink 5s infinite; transform-origin: 32px 30px; }
 

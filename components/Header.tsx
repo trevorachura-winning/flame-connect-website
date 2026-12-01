@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FESTIVE_RIBBON, festiveOverride, isFestiveDate } from "../lib/season";
 import { DesktopMegaNavigation, MobileMegaNavigation } from "./MegaNavigation";
 import styles from "./MegaNavigation.module.css";
 import { BrandLogo } from "./BrandLogo";
@@ -17,6 +18,12 @@ export function Header({
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [ribbonVisible, setRibbonVisible] = useState(false);
+  const [festive, setFestive] = useState(false);
+  useEffect(() => {
+    setFestive(festiveOverride(window.location.search) ?? isFestiveDate());
+  }, []);
+  const activeRibbon = festive ? FESTIVE_RIBBON : ribbon;
+  const ribbonKey = festive ? "fc-ribbon-festive-dismissed" : "fc-ribbon-dismissed";
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -29,10 +36,10 @@ export function Header({
   }, []);
 
   useEffect(() => {
-    if (ribbon && sessionStorage.getItem("fc-ribbon-dismissed") !== "1") {
-      setRibbonVisible(true);
-    }
-  }, [ribbon]);
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(ribbonKey) === "1"; } catch {}
+    setRibbonVisible(Boolean(activeRibbon) && !dismissed);
+  }, [activeRibbon, ribbonKey]);
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -86,18 +93,22 @@ export function Header({
 
   const dismissRibbon = () => {
     setRibbonVisible(false);
-    sessionStorage.setItem("fc-ribbon-dismissed", "1");
+    try { sessionStorage.setItem(ribbonKey, "1"); } catch {}
   };
 
   return (
     <>
-      {ribbon && ribbonVisible && (
-        <div className="ribbon" role="region" aria-label="Announcement">
+      {activeRibbon && ribbonVisible && (
+        <div className={`ribbon${festive ? " ribbon-festive" : ""}`} role="region" aria-label="Announcement">
           <div className="container ribbon-inner">
-            <span className="ribbon-dot" aria-hidden="true" />
+            {festive ? (
+              <span className="ribbon-star" aria-hidden="true">✦</span>
+            ) : (
+              <span className="ribbon-dot" aria-hidden="true" />
+            )}
             <span>
-              {ribbon.text}{" "}
-              <Link href={ribbon.href}>{ribbon.linkText}</Link>
+              {activeRibbon.text}{" "}
+              <Link href={activeRibbon.href}>{activeRibbon.linkText}</Link>
             </span>
             <button className="ribbon-close" onClick={dismissRibbon} aria-label="Dismiss announcement">
               <Icon name="x" size={16} />

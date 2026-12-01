@@ -16,6 +16,12 @@ export function RobotMascot({ size = 44 }: { size?: number }) {
       <rect x="4" y="26" width="6" height="12" rx="3" fill="#F4511E" />
       <rect x="54" y="26" width="6" height="12" rx="3" fill="#F4511E" />
       <rect x="22" y="50" width="20" height="8" rx="4" fill="#07111F" />
+      {/* Festive hat: shown only while <html data-festive> is set. */}
+      <g className={s.hat}>
+        <path d="M14 17 C 20 2, 40 -2, 52 8 L 50 17 Z" fill="#F4511E" />
+        <rect x="11" y="14" width="42" height="7" rx="3.5" fill="#fff" stroke="#E6E9EF" strokeWidth="0.8" />
+        <circle cx="53" cy="8" r="4.2" fill="#fff" stroke="#E6E9EF" strokeWidth="0.8" />
+      </g>
     </svg>
   );
 }

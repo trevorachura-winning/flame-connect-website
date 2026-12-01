@@ -158,7 +158,8 @@ export function AssistantRobot() {
   const canSend = phoneOk || emailOk;
 
   const wa = whatsappHref("Hello Flame Connect, I have a question about your services.");
-  const hello = name ? `Hi ${name}! ` : "Hi! ";
+  const festive = typeof document !== "undefined" && open && document.documentElement.hasAttribute("data-festive");
+  const hello = festive ? (name ? `Merry Christmas, ${name}! ` : "Merry Christmas! ") : name ? `Hi ${name}! ` : "Hi! ";
 
   return (
     <div className={s.root}>

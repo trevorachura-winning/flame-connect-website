@@ -9,10 +9,12 @@ import "../styles/touch-targets.css";
 import "../styles/tech-lines.css";
 import "../styles/tech-pointer.css";
 import "../styles/theme-navy.css";
+import "../styles/festive.css";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { CursorHalo } from "../components/CursorHalo";
 import { AssistantRobot } from "../components/assistant/AssistantRobot";
+import { FestiveLayer } from "../components/seasonal/FestiveLayer";
 import Script from "next/script";
 import { JsonLd } from "../components/JsonLd";
 import { SITE } from "../lib/site";
@@ -71,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <CursorHalo />
         <AssistantRobot />
+        <FestiveLayer />
         {/* Vercel Web Analytics (cookie-free, aggregate visits only). Served by
             Vercel at this path once Analytics is enabled on the project. */}
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
