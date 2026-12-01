@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { festiveOverride, isFestiveDate } from "../../lib/season";
+import { currentFestivePhase } from "../../lib/season";
 
 /**
  * Light Christmas layer: marks <html data-festive> (used by the header ribbon
@@ -14,10 +14,9 @@ export function FestiveLayer() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const forced = festiveOverride(window.location.search);
-    const active = forced ?? isFestiveDate();
-    setOn(active);
-    if (active) document.documentElement.setAttribute("data-festive", "");
+    const phase = currentFestivePhase(window.location.search);
+    setOn(Boolean(phase));
+    if (phase) document.documentElement.setAttribute("data-festive", phase);
     else document.documentElement.removeAttribute("data-festive");
     window.dispatchEvent(new Event("fc-festive"));
   }, []);

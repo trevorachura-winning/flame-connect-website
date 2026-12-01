@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FESTIVE_RIBBON, festiveOverride, isFestiveDate } from "../lib/season";
+import { FESTIVE_MESSAGES, currentFestivePhase, type FestivePhase } from "../lib/season";
 import { DesktopMegaNavigation, MobileMegaNavigation } from "./MegaNavigation";
 import styles from "./MegaNavigation.module.css";
 import { BrandLogo } from "./BrandLogo";
@@ -18,12 +18,14 @@ export function Header({
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [ribbonVisible, setRibbonVisible] = useState(false);
-  const [festive, setFestive] = useState(false);
+  const [phase, setPhase] = useState<FestivePhase | null>(null);
   useEffect(() => {
-    setFestive(festiveOverride(window.location.search) ?? isFestiveDate());
+    setPhase(currentFestivePhase(window.location.search));
   }, []);
-  const activeRibbon = festive ? FESTIVE_RIBBON : ribbon;
-  const ribbonKey = festive ? "fc-ribbon-festive-dismissed" : "fc-ribbon-dismissed";
+  const festive = phase !== null;
+  const fm = phase ? FESTIVE_MESSAGES[phase] : null;
+  const activeRibbon = fm ? { text: fm.text, href: fm.href, linkText: fm.linkText } : ribbon;
+  const ribbonKey = phase ? `fc-ribbon-${phase}-dismissed` : "fc-ribbon-dismissed";
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -107,13 +109,13 @@ export function Header({
               <span className="ribbon-dot" aria-hidden="true" />
             )}
             <span>
-              {festive ? (
+              {fm ? (
                 <>
-                  <span className="ribbon-long">{FESTIVE_RIBBON.text} </span>
-                  <span className="ribbon-short">{FESTIVE_RIBBON.short} </span>
-                  <Link href={FESTIVE_RIBBON.href}>
-                    <span className="ribbon-long">{FESTIVE_RIBBON.linkText}</span>
-                    <span className="ribbon-short">{FESTIVE_RIBBON.shortLinkText}</span>
+                  <span className="ribbon-long">{fm.text} </span>
+                  <span className="ribbon-short">{fm.short} </span>
+                  <Link href={fm.href}>
+                    <span className="ribbon-long">{fm.linkText}</span>
+                    <span className="ribbon-short">{fm.shortLinkText}</span>
                   </Link>
                 </>
               ) : (

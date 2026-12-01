@@ -7,6 +7,7 @@ import type { AssistantDoc, AssistantHit } from "../../lib/assistant/search";
 import { whatsappHref } from "../../lib/links";
 import { submitCallback } from "../../lib/assessment-submit";
 import { RobotMascot } from "./RobotMascot";
+import { FESTIVE_MESSAGES, type FestivePhase } from "../../lib/season";
 import s from "../../styles/assistant.module.css";
 
 type Turn = { q: string; hits: AssistantHit[]; offer: boolean };
@@ -158,8 +159,9 @@ export function AssistantRobot() {
   const canSend = phoneOk || emailOk;
 
   const wa = whatsappHref("Hello Flame Connect, I have a question about your services.");
-  const festive = typeof document !== "undefined" && open && document.documentElement.hasAttribute("data-festive");
-  const hello = festive ? (name ? `Merry Christmas, ${name}! ` : "Merry Christmas! ") : name ? `Hi ${name}! ` : "Hi! ";
+  const phase = typeof document !== "undefined" && open ? (document.documentElement.getAttribute("data-festive") as FestivePhase | null) : null;
+  const festiveGreeting = phase && FESTIVE_MESSAGES[phase] ? FESTIVE_MESSAGES[phase].greeting : null;
+  const hello = festiveGreeting ? (name ? `${festiveGreeting}, ${name}! ` : `${festiveGreeting}! `) : name ? `Hi ${name}! ` : "Hi! ";
 
   return (
     <div className={s.root}>
