@@ -1,0 +1,250 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Bodoni_Moda, Playfair_Display } from "next/font/google";
+import {
+  BALLERS_ORIGIN,
+  CAMPAIGN_POSTERS,
+  CLUB,
+  FIXTURES,
+  KIT_POSTERS,
+  SPONSORS,
+  SQUAD_POSTERS,
+  type Poster,
+} from "../../content/ballers";
+import { SITE } from "../../lib/site";
+import { whatsappHref } from "../../lib/links";
+import s from "../../styles/ballers.module.css";
+
+const display = Bodoni_Moda({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--b-display" });
+const script = Playfair_Display({ subsets: ["latin"], style: ["italic"], weight: ["400", "500"], variable: "--b-script" });
+
+const TITLE = `${CLUB.name} | ${CLUB.league} ${CLUB.season}`;
+const DESCRIPTION = `${CLUB.name} is back for ${CLUB.league} ${CLUB.season}. New kit, same corner. Class of Fortune, est. ${CLUB.established}. Digital partner: Flame Connect.`;
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: BALLERS_ORIGIN },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: BALLERS_ORIGIN,
+    siteName: CLUB.name,
+    type: "website",
+    images: [{ url: `${BALLERS_ORIGIN}/ballers/og.jpg`, width: 1200, height: 630, alt: `${CLUB.name} squad in the new Season 6 kit` }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${BALLERS_ORIGIN}/ballers/og.jpg`] },
+  icons: { icon: "/ballers/crest-small.png" },
+};
+
+function Gallery({ posters, priorityFirst = false }: { posters: Poster[]; priorityFirst?: boolean }) {
+  return (
+    <div className={s.gallery}>
+      {posters.map((poster, i) => (
+        <a key={poster.src} className={s.poster} href={poster.src} target="_blank" rel="noopener" aria-label={`Open poster: ${poster.alt}`}>
+          <Image
+            src={poster.src}
+            alt={poster.alt}
+            width={1024}
+            height={1280}
+            sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+            priority={priorityFirst && i === 0}
+          />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00+03:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Kampala" });
+
+export default function BallersPage() {
+  const shareText = `${CLUB.name} is back for ${CLUB.league} ${CLUB.season}. ${BALLERS_ORIGIN}`;
+  const share = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  const sponsorChat = whatsappHref(`Hello Flame Connect, I would like to talk about sponsoring ${CLUB.name}.`);
+  const flame = SITE.siteUrl;
+  const played = FIXTURES.filter((f) => f.score);
+  const upcoming = FIXTURES.filter((f) => !f.score);
+
+  return (
+    <div className={`${s.site} ${display.variable} ${script.variable}`}>
+      <header className={s.top}>
+        <a href={BALLERS_ORIGIN} className={s.topBrand}>
+          <Image src="/ballers/crest.webp" alt="" width={44} height={49} />
+          <span>{CLUB.name}</span>
+        </a>
+        <nav aria-label="Ballers 19 FC" className={s.topNav}>
+          <a href="#kit">Kit</a>
+          <a href="#squad">Squad</a>
+          <a href="#fixtures">Fixtures</a>
+          <a href="#partners">Partners</a>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section className={s.hero} aria-labelledby="b-title">
+        <Image className={s.heroImg} src="/ballers/same-corner.webp" alt="" fill priority sizes="100vw" />
+        <div className={s.heroShade} />
+        <div className={s.heroInner}>
+          <p className={s.eyebrow}>
+            {CLUB.league}, <span>{CLUB.season}</span>
+          </p>
+          <h1 id="b-title" className={s.wordmark}>
+            Ballers <span className={s.nineteen}>19 FC</span>
+          </h1>
+          <p className={s.heroLine}>Back for more.</p>
+          <div className={s.heroActions}>
+            <a className={s.btn} href="#kit">See the new kit</a>
+            <a className={s.btnGhost} href="#fixtures">Fixtures</a>
+          </div>
+        </div>
+        <Image className={s.heroCrest} src="/ballers/crest.webp" alt={`${CLUB.crestName} crest: ${CLUB.motto}, est. ${CLUB.established}`} width={483} height={537} priority />
+      </section>
+
+      {/* Intro */}
+      <section className={`${s.band} ${s.cream}`}>
+        <div className={s.wrap}>
+          <p className={s.script}>Good to be back.</p>
+          <p className={s.lead}>
+            {CLUB.name} returns for {CLUB.season} of the {CLUB.league} with a new kit, the same corner and the same spirit.
+            {" "}{CLUB.motto}, est. {CLUB.established}.
+          </p>
+        </div>
+      </section>
+
+      {/* Kit */}
+      <section id="kit" className={`${s.band} ${s.navy}`} aria-labelledby="kit-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>The new kit</p>
+          <h2 id="kit-h" className={s.h2}>Look closer.</h2>
+          <p className={s.copy}>Royal blue and white, with Hypnotic Scents on the front and the Kayondo Ronnie Jr Foundation on the back.</p>
+          <Gallery posters={KIT_POSTERS} />
+        </div>
+      </section>
+
+      {/* Squad */}
+      <section id="squad" className={`${s.band} ${s.cream}`} aria-labelledby="squad-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>The squad</p>
+          <h2 id="squad-h" className={s.h2}>{CLUB.motto}.</h2>
+          <p className={s.copy}>Players and fans, one team. Same corner, good company.</p>
+          <Gallery posters={SQUAD_POSTERS} />
+        </div>
+      </section>
+
+      {/* Campaign */}
+      <section className={`${s.band} ${s.navy}`} aria-labelledby="campaign-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>Season 6 campaign</p>
+          <h2 id="campaign-h" className={s.h2}>Say less.</h2>
+          <Gallery posters={CAMPAIGN_POSTERS} />
+        </div>
+      </section>
+
+      {/* Fixtures */}
+      <section id="fixtures" className={`${s.band} ${s.cream}`} aria-labelledby="fx-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>{CLUB.league}, {CLUB.season}</p>
+          <h2 id="fx-h" className={s.h2}>Fixtures and results</h2>
+          {FIXTURES.length === 0 ? (
+            <div className={s.empty}>
+              <p>The Season 6 schedule will be posted here as soon as the league releases it.</p>
+              <a className={s.btn} href={share} target="_blank" rel="noopener noreferrer">Share the club on WhatsApp</a>
+            </div>
+          ) : (
+            <div className={s.tables}>
+              {upcoming.length > 0 && (
+                <table className={s.table}>
+                  <caption>Coming up</caption>
+                  <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Venue</th></tr></thead>
+                  <tbody>
+                    {upcoming.map((f) => (
+                      <tr key={f.date + f.opponent}><td>{fmt(f.date)}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.venue ?? "To be confirmed"}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {played.length > 0 && (
+                <table className={s.table}>
+                  <caption>Results</caption>
+                  <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Score</th></tr></thead>
+                  <tbody>
+                    {played.map((f) => (
+                      <tr key={f.date + f.opponent}><td>{fmt(f.date)}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.score}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Partners */}
+      <section id="partners" className={`${s.band} ${s.paper}`} aria-labelledby="pt-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>Partners</p>
+          <h2 id="pt-h" className={s.h2}>Good company.</h2>
+          <ul className={s.partners}>
+            {SPONSORS.map((sp) => (
+              <li key={sp.name} className={s.partner}>
+                <Image src={sp.logo} alt={`${sp.name} logo`} width={sp.width} height={sp.height} />
+                <b>{sp.name}</b>
+                <span>{sp.role}</span>
+              </li>
+            ))}
+            <li className={s.partner}>
+              <Image src="/brand/flame-connect-logo.png" alt="Flame Connect logo" width={160} height={63} />
+              <b>Flame Connect</b>
+              <span>Digital partner</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Flame Connect */}
+      <section className={`${s.band} ${s.flame}`} aria-labelledby="fc-h">
+        <div className={`${s.wrap} ${s.flameGrid}`}>
+          <div>
+            <p className={s.kicker}>Digital partner</p>
+            <h2 id="fc-h" className={s.h2}>Powered by Flame Connect</h2>
+            <p className={s.copy}>
+              Flame Connect is an AI Centre of Change in Kampala, helping African organisations put AI and digital tools to work.
+              We are proud to stand with {CLUB.name} for a second season, and we built this site for the club.
+            </p>
+            <div className={s.heroActions}>
+              <a className={s.btn} href={`${flame}/assessment`}>Take the free AI assessment</a>
+              <a className={s.btnGhost} href={flame}>Visit Flame Connect</a>
+            </div>
+          </div>
+          <Image src="/brand/flame-connect-logo.png" alt="" width={320} height={126} className={s.flameLogo} />
+        </div>
+      </section>
+
+      {/* Get involved */}
+      <section className={`${s.band} ${s.cream}`} aria-labelledby="gi-h">
+        <div className={`${s.wrap} ${s.involved}`}>
+          <div>
+            <h2 id="gi-h" className={s.h3}>Back the club</h2>
+            <p className={s.copy}>Share the season with friends, or put your brand on the kit next season.</p>
+          </div>
+          <div className={s.heroActions}>
+            <a className={s.btn} href={share} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+            {sponsorChat && <a className={s.btnDark} href={sponsorChat} target="_blank" rel="noopener noreferrer">Sponsor the club</a>}
+          </div>
+        </div>
+      </section>
+
+      <footer className={s.foot}>
+        <Image src="/ballers/crest.webp" alt="" width={56} height={62} />
+        <p>
+          {CLUB.name} · {CLUB.motto} · Est. {CLUB.established}
+        </p>
+        <p className={s.footSmall}>
+          Site by <a href={flame}>Flame Connect</a> · <a href={`${flame}/privacy`}>Privacy</a>
+        </p>
+      </footer>
+    </div>
+  );
+}

@@ -15,6 +15,7 @@ import { Footer } from "../components/Footer";
 import { CursorHalo } from "../components/CursorHalo";
 import { AssistantRobot } from "../components/assistant/AssistantRobot";
 import { FestiveLayer } from "../components/seasonal/FestiveLayer";
+import { MainSiteOnly } from "../components/MainSiteOnly";
 import Script from "next/script";
 import { JsonLd } from "../components/JsonLd";
 import { SITE } from "../lib/site";
@@ -68,12 +69,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
-        <Header ribbon={RIBBON} />
+        <MainSiteOnly>
+          <Header ribbon={RIBBON} />
+        </MainSiteOnly>
         <main id="main">{children}</main>
-        <Footer />
-        <CursorHalo />
-        <AssistantRobot />
-        <FestiveLayer />
+        <MainSiteOnly>
+          <Footer />
+          <CursorHalo />
+          <AssistantRobot />
+          <FestiveLayer />
+        </MainSiteOnly>
         {/* Vercel Web Analytics (cookie-free, aggregate visits only). Served by
             Vercel at this path once Analytics is enabled on the project. */}
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
