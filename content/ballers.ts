@@ -90,8 +90,15 @@ export type Fixture = {
  * Replica kit interest form. Keep false until the club confirms it will take
  * orders: switching it on tells fans that replica shirts are planned.
  */
-export const KIT_INTEREST_OPEN = false;
+export const KIT_INTEREST_OPEN = true;
 export const KIT_SIZES = ["S", "M", "L", "XL", "XXL", "3XL"] as const;
 
 /** Season 6 fixtures. Empty until the league publishes the schedule. */
-export const FIXTURES: Fixture[] = [];
+export const FIXTURES: Fixture[] = [
+  { date: "2027-01-23", time: "16:00", opponent: "Sample Opponent A", venue: "Sample Ground", home: true, score: "2-1", playerOfTheMatch: 10, photos: [
+    { src: "/ballers/this-is-us.webp", alt: "QA sample photo one, not a real match photo" },
+    { src: "/ballers/good-to-be-back.webp", alt: "QA sample photo two, not a real match photo" },
+    { src: "/ballers/players-fans.webp", alt: "QA sample photo three, not a real match photo" } ] },
+  { date: "2027-01-30", time: "10:00", opponent: "Sample Opponent B", home: false, score: "0-0", votingOpen: true },
+  { date: "2027-02-13", time: "15:30", opponent: "Sample Opponent C", venue: "Sample Ground", home: false },
+];
