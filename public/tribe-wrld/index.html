@@ -97,7 +97,7 @@ select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px s
 .story{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.story b{font:400 1.5rem/1.1 var(--display);display:block;margin-bottom:8px}
 .story li{border-top:6px solid var(--blue);padding-top:14px}
 /* brands */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.nums b{display:block;font:400 clamp(1.8rem,3.6vw,3rem)/1 var(--display);margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.nums b,[data-count]{font-variant-numeric:tabular-nums}.nums b{display:block;font:400 clamp(1.8rem,3.6vw,3rem)/1 var(--display);margin-bottom:8px}
 .offers{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}.offers li{padding:22px 0;border-bottom:2px solid var(--night)}
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px)}
 form{display:grid;gap:16px}label{font-weight:600;display:grid;gap:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -217,7 +217,7 @@ const MERCH=[ // sample products and prices, shown as mockups on stock garment p
  {id:'stick',name:'Sticker pack',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:'/tribe-wrld/images/stickers.webp'}
 ];
 const CITIES=[ // pins on the globe; each one plays a video
- {name:'Kampala',note:'Summer Tides 2026',lat:.35,lon:32.58,play:'t2z14ek-oFw',dx:-.36,dy:-.2},
+ {name:'Kampala',note:"Makerere University<br>48 hours in Africa's biggest university",lat:.33,lon:32.57,play:'7K_zgIh-5Nc',dx:-.3,dy:-.32},
  {name:'Nairobi',note:'The 130k party',lat:-1.29,lon:36.82,play:'U_a330Kmjno',dx:.2,dy:-.12},
  {name:'Kigali',note:'48 hours in Rwanda',lat:-1.95,lon:30.06,play:'NAm7FDV7ITM',dx:-.3,dy:.2}
 ];
@@ -271,7 +271,7 @@ const PAGES={
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
 <section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
 <section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Join a list and you hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
-<section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede">${GOAL.now.toLocaleString('en-US')} people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></section>
+<section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede"><span data-count>${GOAL.now.toLocaleString('en-US')}</span> people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i data-bar style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></section>
 <section><div class="head"><h2>Wear the WRLD</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
 <section class="blue"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>Throwing something worth filming?</h2><p class="lede">Bring the Tribe to your event, launch or restaurant and get a vlog out of it.</p></div><a class="btn y" href="#/brands">Book the crew</a></div></section>`],
 
@@ -292,7 +292,7 @@ crew:()=>['The crew',`<section><div class="head"><h1>Meet the Tribe</h1><p class
 <section class="dark"><div class="head"><h2>They make the music too</h2><a class="btn y" href="https://open.spotify.com/album/6Zdsli6exSsI1UjyW4bPTh" target="_blank" rel="noopener">Hear Kesho on Spotify</a></div><ul class="grid">${VIDEOS.filter(v=>v.kinds[0]==='music').map(card).join('')}</ul></section>`],
 
 brands:()=>['Work with us',`<section class="blue"><h1 style="max-width:15ch">Put your event in the group chat.</h1><p class="lede" style="margin:22px 0 28px">The Tribe turns festivals, launches and restaurants into vlogs people in Uganda and Kenya actually watch.</p><a class="btn y" href="#/brands" data-jump="book">Book the crew</a></section>
-<section><ul class="nums"><li><b>1.38M</b>views on YouTube</li><li><b>14.8k</b>YouTube subscribers</li><li><b>39k</b>TikTok followers</li><li><b>746k</b>plays on the top TikTok</li></ul><p class="note" style="margin-top:28px">Public channel figures, checked 29 December 2026.</p></section>
+<section><ul class="nums"><li><b data-count>1.38M</b>views on YouTube</li><li><b data-count>14.8k</b>YouTube subscribers</li><li><b data-count>39k</b>TikTok followers</li><li><b data-count>746k</b>plays on the top TikTok</li></ul><p class="note" style="margin-top:28px">Public channel figures, checked 29 December 2026.</p></section>
 <section class="yel"><h2 style="margin-bottom:20px">What you can book</h2><ul class="offers"><li><h3>Event vlog</h3><p>The crew comes out, films the night and publishes a full vlog with short clips.</p></li><li><h3>Launch or pop-up</h3><p>Host appearance and coverage for product drops, stores and restaurants.</p></li><li><h3>Before the event</h3><p>Ticket pushes, giveaways and countdown clips on TikTok and Instagram.</p></li><li><h3>Something made together</h3><p>A branded dating show, food challenge or Matatu Sundowns session.</p></li></ul></section>
 <section><div class="head"><h2>See how it looks</h2></div><ul class="grid">${['V8z_g91Rv3o','t2z14ek-oFw','4rAH7Ij3gf0','hBcP5F4tnMA'].map(V).map(card).join('')}</ul></section>
 <section class="mist" id="book"><div class="split"><div><h2>Tell us about it</h2><p class="lede" style="margin-top:16px">Share the date, the place and what you want people to do after watching.</p><p style="margin-top:18px">Prefer email? <a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
@@ -309,7 +309,7 @@ function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids
 const menu=o=>{$('#links').classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('.menu').focus()}});
 function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
- $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
+ $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();counters();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
  $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  menu(false);
  if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
@@ -342,6 +342,16 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)retur
 $$('[data-logo]').forEach(i=>i.src=LOGO);{const l=document.createElement('link');l.rel='icon';l.href=LOGO;document.head.append(l)}
 $('#preview').hidden=!SITE.preview;
 $('#social').innerHTML=Object.entries(SITE.social).map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+/* ---------- counters: run once, when the number scrolls into view ---------- */
+function counters(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+ const run=(ms,f)=>{let t0;const step=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/ms);f(1-Math.pow(1-p,4),p===1);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;
+  if('bar' in el.dataset){const w=parseFloat(el.dataset.bar);run(1900,k=>el.style.width=w*k+'%');return}
+  const end=el.dataset.count,[,n,u]=end.match(/^([\d.,]+)(.*)$/),v=parseFloat(n.replace(/,/g,'')),d=(n.split('.')[1]||'').length;
+  run(1900,(k,done)=>el.textContent=done?end:(v*k).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+u)}),{threshold:.6});
+ $$('[data-count]').forEach(el=>{el.dataset.count=el.textContent;el.style.display=el.tagName==='B'?'':'inline-block';el.style.minWidth=el.offsetWidth+'px';el.textContent=el.textContent.replace(/\d/g,'0');io.observe(el)});
+ $$('[data-bar]').forEach(el=>{el.dataset.bar=parseFloat(el.style.width);el.style.width='0%';io.observe(el)})}
+
 /* ---------- globe: one shader, no libraries ---------- */
 function globe(){const box=$('#globe');if(!box)return;const cv=$('canvas',box),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
  const D=4,F=2.78,rad=Math.PI/180,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
