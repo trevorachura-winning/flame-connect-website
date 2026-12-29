@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THE TriBE WRLD</title>
-<meta name="description" content="Nights out, food runs and first dates between Kampala and Nairobi. Watch the vlogs, join the events and get the merch.">
+<meta name="description" content="Are you looking for somewhere to belong? Welcome to THE TriBE. Content creators, 256/254.">
 <!-- Remove the next line when the site is approved and ready to be found on Google -->
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -25,13 +25,17 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 svg{display:block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
 .preview{background:var(--night);color:#fff;font-size:.875rem;padding:8px var(--pad)}
-.nav{position:sticky;top:0;z-index:20;background:var(--white);display:flex;align-items:center;gap:26px;padding:12px var(--pad)}
+.nav{position:sticky;top:0;z-index:20;background:#000;color:#fff;display:flex;align-items:center;gap:26px;padding:12px var(--pad)}
 .logo img{display:block;height:68px;width:auto}footer img{display:block;height:170px;width:auto;margin-bottom:20px}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{text-decoration:none;font-weight:600;padding:8px 0;border-bottom:4px solid transparent}
 .links a[aria-current]{border-color:var(--yellow)}
-.bag{border:0;background:var(--night);color:#fff;font-weight:700;padding:11px 18px;border-radius:6px;white-space:nowrap}
-.menu{display:none}
+.links a:hover{border-color:#fff}
+.icon{border:0;background:none;color:inherit;width:48px;height:48px;padding:0;display:grid;place-items:center;position:relative}
+.icon:hover{color:var(--yellow)}.icon:focus-visible,.links a:focus-visible,.logo:focus-visible{outline-color:#fff}
+#count{position:absolute;top:2px;right:0;min-width:21px;height:21px;border-radius:11px;background:var(--red);color:#000;font-size:.8rem;font-weight:700;line-height:21px;text-align:center;padding:0 5px}
+.nav .menu{display:none}.menu i{display:block;width:28px;height:3px;border-radius:2px;background:currentColor;grid-area:1/1;transition:transform .25s}.menu i:first-child{transform:translateY(-5px)}.menu i:last-child{transform:translateY(5px)}
+.menu[aria-expanded=true] i:first-child{transform:rotate(45deg)}.menu[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
 .btn{display:inline-block;border:0;background:var(--night);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:6px}
 .btn:hover{background:var(--red);color:var(--night)}.btn.y{background:var(--yellow);color:var(--night)}.btn.y:hover{background:#fff}
 .btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
@@ -40,9 +44,12 @@ section{padding:clamp(52px,8vw,108px) var(--pad)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:34px}
 .head p{max-width:52ch}
 .lede{font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;max-width:46ch}
+/* latest video banner */
+.latest{background:linear-gradient(100deg,var(--yellow),var(--teal) 55%,var(--red));display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:clamp(22px,4.5vw,64px);align-items:center;padding:clamp(18px,2.4vw,30px) var(--pad)}
+.latest .screen{border-radius:8px;background:#000}.latest h2{font-size:clamp(2rem,4.8vw,4.2rem)}.latest p{font-size:1.15rem;margin:10px 0 20px}
 /* hero */
 .hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:12px;overflow:hidden;padding-left:var(--pad)}
-.hero h1{font-size:clamp(2.7rem,6.4vw,6rem)}.hero .lede{margin:22px 0 28px;max-width:34ch}
+.hero h1{font-size:clamp(2.35rem,5vw,4.9rem)}.hero .lede{margin:22px 0 28px;max-width:26ch}
 .globe{position:relative;width:min(100%,82vh);max-width:820px;aspect-ratio:1;justify-self:center}
 .globe canvas,.globe>img,.globe svg{position:absolute;inset:0;width:100%;height:100%}.globe canvas{cursor:grab;touch-action:pan-y;opacity:0}.globe canvas:active{cursor:grabbing}
 .globe.on canvas{opacity:1}.globe.on>img{display:none}.globe svg{pointer-events:none}.globe:not(.on) .pin{display:none}
@@ -110,13 +117,15 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
 .msg{background:var(--mist);border-left:6px solid var(--blue);padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:900px){
- .menu{display:block;margin-left:auto;border:2px solid var(--night);background:#fff;border-radius:6px;padding:9px 14px;font-weight:700}
- .nav{gap:10px;flex-wrap:wrap}.links{display:none;order:9;width:100%;flex-direction:column;gap:0;margin:0}.links.open{display:flex}.links a{padding:12px 0}
- .feature,.split,.offers{grid-template-columns:1fr}
  .hero{grid-template-columns:1fr;padding:36px 0 0}.hero-t{padding:0 var(--pad)}.globe{width:112%;max-width:640px;margin:-14px -6% 0}.pin{padding:5px 9px;font-size:.9rem}.pin span{font-size:.75rem}
- .crew{grid-template-columns:repeat(2,1fr)}.nums,.story{grid-template-columns:1fr 1fr}
+ .crew{grid-template-columns:repeat(2,1fr)}.feature,.split,.offers{grid-template-columns:1fr}.nums,.story{grid-template-columns:1fr 1fr}
  .ticket{grid-template-columns:92px 1fr;gap:16px;padding-right:16px}.ticket .stub{font-size:.9rem;grid-row:span 2}.ticket .act{padding:0 0 18px}}
-@media(max-width:480px){.two{grid-template-columns:1fr}.logo img{height:54px}.bag{padding:10px 12px}}
+@media(max-width:720px){
+ .latest{grid-template-columns:1fr;padding:0 0 22px;gap:18px}.latest .screen{border-radius:0}.latest>div:last-child{padding:0 var(--pad);display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}.latest p{margin:4px 0 0;font-size:1rem;grid-row:2}.latest .btn{grid-row:1/3;grid-column:2}
+ .nav{gap:6px}.bag{margin-left:auto}.nav .menu{display:grid}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 100%);min-height:70vh;margin:0;padding:26px var(--pad);background:#000;flex-direction:column;gap:4px}
+ .links.open{display:flex}.links a{font:400 clamp(2rem,9vw,3rem)/1.2 var(--display);padding:8px 0;border:0}.links a[aria-current]{color:var(--yellow)}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.logo img{height:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -125,16 +134,16 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
 <div class="preview" id="preview">Concept preview. Events and merch prices are samples until the Tribe confirms them.</div>
 <header class="nav">
  <a class="logo" href="#/"><img data-logo alt="THE TriBE WRLD home"></a>
- <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
  <nav class="links" id="links" aria-label="Main">
   <a href="#/watch">Watch</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a>
  </nav>
- <button class="bag" data-cart>Bag <span id="count">0</span></button>
+ <button class="icon bag" data-cart aria-label="Open your bag"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 9h18l1.5 16h-21L5 9Z"/><path d="M9.5 12V7.5a4.5 4.5 0 0 1 9 0V12"/></svg><span id="count" hidden>0</span></button>
+ <button class="icon menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
 </header>
 <main id="main" tabindex="-1" style="outline:0"></main>
 <div class="band" aria-hidden="true"></div>
 <footer>
- <div><img data-logo alt=""><p class="big">Looking for somewhere to belong?</p><p>Welcome to the Tribe.</p></div>
+ <div><img data-logo alt=""><p class="big">Welcome to THE TriBE.</p></div>
  <ul id="social"></ul>
 </footer>
 <dialog id="player" aria-label="Video player"></dialog>
@@ -243,6 +252,8 @@ const pic=m=>`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" wid
 /* ---------- pieces ---------- */
 const art=v=>v.thumb?`<img src="${esc(v.thumb)}" alt="">`:scene(v.kinds[0],VIDEOS.indexOf(v));
 const embed=(v,auto)=>`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${auto?'&autoplay=1':''}" title="${esc(v.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+// Their uploads list (long videos only), newest first, so this always shows the latest vlog.
+const newest=()=>live?`<div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFyFEXLk3vpJVyGlPXkVTb_g&rel=0" title="Latest video from THE TriBE WRLD" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:feature(VIDEOS[0]);
 const card=v=>`<li data-embed="${v.id}"><button class="vid" data-play="${v.id}"><div class="screen">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span><span class="dur">${v.len}</span></div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views</p></button></li>`;
 const feature=v=>`<div class="screen">${live?embed(v):`<button class="vid" style="height:100%" data-play="${v.id}" aria-label="Play ${esc(v.title)}">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span></button>`}</div>`;
 let cur='ugx';const money=n=>(cur==='ugx'?'UGX ':'KES ')+n.toLocaleString('en-US');
@@ -254,7 +265,8 @@ const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
 /* ---------- pages ---------- */
 const PAGES={
 '':()=>['THE TriBE WRLD',`
-<div class="hero dark"><div class="hero-t"><h1>Step into our WRLD.</h1><p class="lede">A crew of five filming the best nights, food and first dates between Kampala, Nairobi and beyond.</p><div class="row"><a class="btn y" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div>
+<div class="latest">${newest()}<div><h2>Just dropped</h2><p>The latest vlog from THE TriBE.</p><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div></div>
+<div class="hero dark"><div class="hero-t"><h1>Are you looking for somewhere to belong?</h1><p class="lede">Welcome to THE TriBE. Content creators, 256/254.</p><div class="row"><a class="btn y" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div>
 <div class="globe" id="globe"><img src="/tribe-wrld/images/globe.webp" alt="" width="900" height="900"><canvas aria-label="Globe centred on East Africa. Drag to turn it."></canvas><svg aria-hidden="true"></svg>${CITIES.map((c,i)=>`<button class="pin" data-play="${c.play}" data-city="${i}"><b>${c.name}</b><span>${c.note}</span></button>`).join('')}</div></div>
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
 <section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
@@ -263,7 +275,7 @@ const PAGES={
 <section><div class="head"><h2>Wear the WRLD</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
 <section class="blue"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>Throwing something worth filming?</h2><p class="lede">Bring the Tribe to your event, launch or restaurant and get a vlog out of it.</p></div><a class="btn y" href="#/brands">Book the crew</a></div></section>`],
 
-watch:()=>['Watch',`<section><div class="feature">${feature(V('Z0Lws2oBbps'))}<div><h2>Latest: Spinny and Friends, Uganda</h2><p class="lede">${esc(V('Z0Lws2oBbps').title)}.</p><div class="row"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div></div></section>
+watch:()=>['Watch',`<section><div class="feature">${newest()}<div><h2>Just dropped</h2><p class="lede">The latest vlog from THE TriBE.</p><div class="row"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div></div></section>
 <section class="mist"><h1 style="font-size:clamp(1.75rem,3.8vw,3.1rem);margin-bottom:22px">Pick your night</h1><div class="chips" role="group" aria-label="Filter videos"><button class="chip" data-kind="" aria-pressed="true">Everything</button>${Object.entries(KINDS).map(([k,l])=>`<button class="chip" data-kind="${k}" aria-pressed="false">${l}</button>`).join('')}</div><ul class="grid" id="vids"></ul><p style="margin-top:36px"><button class="btn" id="more" data-more>Show more videos</button></p></section>`],
 
 events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with us</h1><p class="lede">Parties, live dating shows and screenings hosted by the Tribe.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
@@ -294,23 +306,25 @@ const eye=live&&'IntersectionObserver' in window?new IntersectionObserver(es=>es
 const wake=()=>{if(eye){eye.disconnect();$$('[data-embed]').forEach(e=>eye.observe(e))}};
 let kind='',shown=9;
 function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids').innerHTML=a.slice(0,shown).map(card).join('');$('#more').hidden=a.length<=shown;wake()}
+const menu=o=>{$('#links').classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('.menu').focus()}});
 function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
  $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
  $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#links').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');
+ menu(false);
  if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
 function play(id){const v=V(id),d=$('#player');d.innerHTML=`<div class="screen">${live?embed(v,1):art(v)+`<div class="offline"><a class="btn" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a></div>`}</div><div class="bar"><h3>${esc(v.title)}</h3><button class="x" data-close>Close</button></div>`;d.showModal()}
 $('#player').addEventListener('close',e=>e.target.innerHTML='');
 let bag=[];try{bag=(JSON.parse(localStorage.getItem('tribe-bag'))||[]).filter(l=>MERCH.some(m=>m.id===l.id)&&l.n>0)}catch(e){}
 const total=()=>bag.reduce((a,l)=>a+l.n*MERCH.find(m=>m.id===l.id)[cur],0);
-function save(){try{localStorage.setItem('tribe-bag',JSON.stringify(bag))}catch(e){}$('#count').textContent=bag.reduce((a,l)=>a+l.n,0)}
+function save(){try{localStorage.setItem('tribe-bag',JSON.stringify(bag))}catch(e){}const n=bag.reduce((a,l)=>a+l.n,0),c=$('#count');c.textContent=n;c.hidden=!n;$('[data-cart]').setAttribute('aria-label',`Open your bag, ${n} item${n===1?'':'s'}`)}
 function drawCart(){$('#cart').innerHTML=`<div class="top"><h2>Your bag</h2><button class="x" data-close>Close</button></div>`+(bag.length?bag.map((l,i)=>{const m=MERCH.find(m=>m.id===l.id);return `<div class="line"><div class="th">${pic(m)}</div><div><h3>${esc(m.name)}</h3><span class="note">${esc(l.s)}</span><div class="qty"><button data-q="${i},-1" aria-label="Remove one">-</button><span>${l.n}</span><button data-q="${i},1" aria-label="Add one">+</button></div></div><b>${money(m[cur]*l.n)}</b></div>`}).join('')+`<div class="sum"><span>Total before delivery</span><span>${money(total())}</span></div>
  <form data-form="Merch order">${field('Name','Your name')}<div class="two">${field('Phone','Phone','tel')}${field('Area','Delivery area')}</div><label>How would you like to pay?<select name="Payment">${opts(cur==='ugx'?['MTN MoMo','Airtel Money','Cash on delivery']:['M-Pesa','Airtel Money','Cash on delivery'])}</select></label><button class="btn">Send order</button><p class="note">Nothing is charged now. The Tribe confirms stock, delivery and payment with you first.</p><div class="out"></div></form>`:`<p>Nothing in here yet.</p><p style="margin-top:18px"><a class="btn" href="#/shop" data-close>Visit the shop</a></p>`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t){if(e.target.tagName==='DIALOG')e.target.close();return}const d=t.dataset;
  if(d.play)play(d.play);
  if('close' in d)t.closest('dialog').close();
  if('cart' in d){drawCart();$('#cart').showModal()}
- if(t.classList.contains('menu')){const o=$('#links').classList.toggle('open');t.setAttribute('aria-expanded',o)}
+ if(t.classList.contains('menu')){menu(!$('#links').classList.contains('open'))}
  if(d.add){const s=$('select',t.parentNode).value,l=bag.find(x=>x.id===d.add&&x.s===s);l?l.n++:bag.push({id:d.add,s,n:1});save();t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}
  if(d.q){const [i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);save();drawCart()}
  if('kind' in d){$$('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b===t));kind=d.kind;shown=9;list()}
