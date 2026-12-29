@@ -32,7 +32,6 @@ svg{display:block}
 .links a[aria-current]{border-color:var(--yellow)}
 .bag{border:0;background:var(--night);color:#fff;font-weight:700;padding:11px 18px;border-radius:6px;white-space:nowrap}
 .menu{display:none}
-.chq{height:26px;background:repeating-conic-gradient(var(--blue) 0 25%,#fff 0 50%) 0 0/26px 26px}
 .btn{display:inline-block;border:0;background:var(--night);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:6px}
 .btn:hover{background:var(--red);color:var(--night)}.btn.y{background:var(--yellow);color:var(--night)}.btn.y:hover{background:#fff}
 .btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
@@ -42,18 +41,14 @@ section{padding:clamp(52px,8vw,108px) var(--pad)}
 .head p{max-width:52ch}
 .lede{font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;max-width:46ch}
 /* hero */
-.hero{background:var(--yellow);padding:clamp(30px,4vw,56px) 0 0;overflow:hidden}
-.hero-t{padding:0 var(--pad);display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:end}
-.hero-t .row{margin-top:20px}
-.vanbox{position:relative;width:min(1280px,96vw);margin:14px auto 0;animation:drive 1.3s cubic-bezier(.16,.8,.3,1) both}
-.vanbox>svg{width:100%;height:auto}
-.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.3s cubic-bezier(.16,.8,.3,1) both}
-@keyframes drive{from{transform:translateX(-105%)}}@keyframes spin{from{transform:rotate(-900deg)}}
-.win{position:absolute;top:21%;width:20%;height:27%;border:0;padding:0;background:none;border-radius:10px;overflow:hidden;text-align:left}
-.win svg{width:100%;height:100%}
-.win span{position:absolute;inset:auto 0 0;background:var(--night);color:#fff;font-size:clamp(.72rem,1.05vw,.9rem);line-height:1.25;font-weight:600;padding:6px 9px}
-.win:hover span{background:var(--red);color:var(--night)}
-.road{height:34px;background:var(--night);margin-top:-3.2%}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:12px;overflow:hidden;padding-left:var(--pad)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,6rem)}.hero .lede{margin:22px 0 28px;max-width:34ch}
+.globe{position:relative;width:min(100%,82vh);max-width:820px;aspect-ratio:1;justify-self:center}
+.globe canvas,.globe>img,.globe svg{position:absolute;inset:0;width:100%;height:100%}.globe canvas{cursor:grab;touch-action:pan-y;opacity:0}.globe canvas:active{cursor:grabbing}
+.globe.on canvas{opacity:1}.globe.on>img{display:none}.globe svg{pointer-events:none}.globe:not(.on) .pin{display:none}
+.pin{position:absolute;left:0;top:0;border:0;background:#fff;color:#000;border-radius:6px;padding:7px 12px;text-align:left;line-height:1.2;white-space:nowrap;transition:opacity .25s}
+.pin span{display:block;font-size:.85rem}.pin:hover{background:var(--red)}
+.band{height:12px;background:linear-gradient(90deg,var(--yellow),var(--teal) 50%,var(--red))}
 /* videos */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 22px}
 .vid{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
@@ -82,8 +77,7 @@ section{padding:clamp(52px,8vw,108px) var(--pad)}
 /* shop */
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
 .item figure{background:var(--mist);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;overflow:hidden}
-.item:nth-child(4n+1) figure{background:var(--yellow)}.item:nth-child(4n+3) figure{background:var(--teal)}
-.item figure svg{width:78%}.item figure img{width:100%;height:100%;object-fit:cover}
+.item figure img{width:100%;height:100%;object-fit:cover}
 .item .t{display:flex;justify-content:space-between;gap:14px;margin:14px 0 4px}.item .t b{white-space:nowrap}
 .item .buy{display:flex;gap:8px;margin-top:12px}.item .buy .btn{flex:1;padding:12px}
 select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px solid var(--night);border-radius:6px;padding:11px 12px}
@@ -111,15 +105,15 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
 #cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .x{border:2px solid var(--night);background:#fff;border-radius:6px;padding:7px 13px;font-weight:700}
 .line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--mist)}
-.line .th{background:var(--mist);border-radius:6px;padding:8px}.qty{display:flex;align-items:center;gap:10px;margin-top:6px}.qty button{width:36px;height:36px;border:2px solid var(--night);background:#fff;border-radius:6px;font-weight:700}
+.line .th img{display:block;width:72px;height:72px;object-fit:cover;border-radius:6px}.qty{display:flex;align-items:center;gap:10px;margin-top:6px}.qty button{width:36px;height:36px;border:2px solid var(--night);background:#fff;border-radius:6px;font-weight:700}
 .sum{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:18px 0}
 .msg{background:var(--mist);border-left:6px solid var(--blue);padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:900px){
  .menu{display:block;margin-left:auto;border:2px solid var(--night);background:#fff;border-radius:6px;padding:9px 14px;font-weight:700}
  .nav{gap:10px;flex-wrap:wrap}.links{display:none;order:9;width:100%;flex-direction:column;gap:0;margin:0}.links.open{display:flex}.links a{padding:12px 0}
- .hero-t,.feature,.split,.offers{grid-template-columns:1fr}
- .vanbox{width:max(740px,96vw);margin-left:calc(100vw - max(740px,96vw) + 6px)}.win{pointer-events:auto}.win span{font-size:.75rem;padding:4px 7px}
+ .feature,.split,.offers{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr;padding:36px 0 0}.hero-t{padding:0 var(--pad)}.globe{width:112%;max-width:640px;margin:-14px -6% 0}.pin{padding:5px 9px;font-size:.9rem}.pin span{font-size:.75rem}
  .crew{grid-template-columns:repeat(2,1fr)}.nums,.story{grid-template-columns:1fr 1fr}
  .ticket{grid-template-columns:92px 1fr;gap:16px;padding-right:16px}.ticket .stub{font-size:.9rem;grid-row:span 2}.ticket .act{padding:0 0 18px}}
 @media(max-width:480px){.two{grid-template-columns:1fr}.logo img{height:54px}.bag{padding:10px 12px}}
@@ -138,7 +132,7 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
  <button class="bag" data-cart>Bag <span id="count">0</span></button>
 </header>
 <main id="main" tabindex="-1" style="outline:0"></main>
-<div class="chq" aria-hidden="true"></div>
+<div class="band" aria-hidden="true"></div>
 <footer>
  <div><img data-logo alt=""><p class="big">Looking for somewhere to belong?</p><p>Welcome to the Tribe.</p></div>
  <ul id="social"></ul>
@@ -205,13 +199,18 @@ const EVENTS=[ // sample formats built on their own series; replace with confirm
  {name:'Speed Dating Live',city:'Nairobi',date:'Date coming',sample:true,text:'The show you shout at from your sofa, with you in the chair this time.'},
  {name:'Tribegang Watch Party',city:'Kampala',date:'Date coming',sample:true,text:'See the next big vlog before YouTube does, with the people who were in it.'}
 ];
-const MERCH=[ // sample prices
- {id:'tee',name:'Badge tee',kind:'tee',color:'#ffffff',print:'chq',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'Heavy cotton, the Tribe badge and the Kampala taxi check.',photo:''},
- {id:'hood',name:'256/254 hoodie',kind:'hoodie',color:'#000000',print:'code',ugx:130000,kes:4700,sizes:['S','M','L','XL'],text:'Two dialling codes, one crew. Brushed inside.',photo:''},
- {id:'van',name:'Get in tee',kind:'tee',color:'#ff9f3c',print:'van',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'The van on the front. You already know where it is going.',photo:''},
- {id:'cap',name:'Conductor cap',kind:'cap',color:'#3dbba8',print:'t',ugx:45000,kes:1600,sizes:['One size'],text:'Curved peak, adjustable strap, stitched badge.',photo:''},
- {id:'tote',name:'Tribe tote',kind:'tote',color:'#ffffff',print:'word',ugx:35000,kes:1300,sizes:['One size'],text:'Thick canvas with the full badge on the front.',photo:''},
- {id:'stick',name:'Sticker pack',kind:'stickers',color:'#12a5e8',print:'',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:''}
+const MERCH=[ // sample products and prices, shown as mockups on stock garment photos
+ {id:'tee',name:'Badge tee',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'White cotton tee with the full Tribe badge on the chest.',photo:'/tribe-wrld/images/tee.webp'},
+ {id:'hood',name:'256/254 hoodie',ugx:130000,kes:4700,sizes:['S','M','L','XL'],text:'Two dialling codes, one crew. Badge on the pocket.',photo:'/tribe-wrld/images/hoodie.webp'},
+ {id:'wrld',name:'WRLD tee',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'Black tee with our side of the globe on the back.',photo:'/tribe-wrld/images/wrldtee.webp'},
+ {id:'cap',name:'Tribe cap',ugx:45000,kes:1600,sizes:['One size'],text:'Flat peak, five panels, badge up front.',photo:'/tribe-wrld/images/cap.webp'},
+ {id:'tote',name:'Tribe tote',ugx:35000,kes:1300,sizes:['One size'],text:'Natural canvas with the full badge on the front.',photo:'/tribe-wrld/images/tote.webp'},
+ {id:'stick',name:'Sticker pack',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:'/tribe-wrld/images/stickers.webp'}
+];
+const CITIES=[ // pins on the globe; each one plays a video
+ {name:'Kampala',note:'Summer Tides 2026',lat:.35,lon:32.58,play:'t2z14ek-oFw',dx:-.36,dy:-.2},
+ {name:'Nairobi',note:'The 130k party',lat:-1.29,lon:36.82,play:'U_a330Kmjno',dx:.2,dy:-.12},
+ {name:'Kigali',note:'48 hours in Rwanda',lat:-1.95,lon:30.06,play:'NAm7FDV7ITM',dx:-.3,dy:.2}
 ];
 const CREW=[
  {name:'Aijuka Baby',role:'Artist and creator',ig:'alvinaijuka',photo:''},
@@ -235,29 +234,12 @@ function scene(kind,seed=0){
  if(kind==='night'){const [bg,a,b]=p;g=`<rect width="320" height="180" fill="${bg}"/><path d="M60 0 10 150h90Z" fill="${a}"/><path d="M160 0 120 150h110Z" fill="${b}"/><path d="M262 0 230 150h80Z" fill="${a}"/>`+Array.from({length:11},(_,i)=>{const x=i*32+(seed*7%14),y=128+((i*37+seed*11)%22);return `<circle cx="${x}" cy="${y}" r="11" fill="${C.n}" stroke="${bg}" stroke-width="2"/><path d="M${x-19} 182v-24q0-16 19-16t19 16v24Z" fill="${C.n}" stroke="${bg}" stroke-width="2"/>`+(i%3===seed%3?`<path d="M${x+12} 152 l10-42" stroke="${C.n}" stroke-width="8" stroke-linecap="round"/>`:'')}).join('')}
  else if(kind==='food'){const bg=[C.y,C.r,C.l][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><circle cx="170" cy="96" r="98" fill="${C.w}"/><circle cx="170" cy="96" r="76" fill="#eeb567"/>`+[[140,70,13],[196,82,17],[160,122,15],[205,126,9],[122,108,8],[172,52,7]].map(([x,y,r])=>`<ellipse cx="${x+seed%5}" cy="${y}" rx="${r}" ry="${r*.72}" fill="#b8702c"/>`).join('')+`<path d="M28 20v50q0 16 12 16v80M28 20v40M40 20v40M52 20v50q0 16-12 16" stroke="${C.n}" stroke-width="7" fill="none" stroke-linecap="round"/>`}
  else if(kind==='date'){const bg=[C.r,C.b,C.y][seed%3],c=[C.y,C.w,bg===C.b?C.r:C.n];g=`<rect width="320" height="180" fill="${bg}"/>`+[[70,70,40],[162,92,48],[252,62,38]].map(([x,y,r],i)=>`<path d="M${x} ${y+r}q14 30-6 80" stroke="${C.n}" stroke-width="3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="${r*.86}" ry="${r}" fill="${c[i]}"/><path d="M${x-7} ${y+r+7}h14l-7-10Z" fill="${c[i]}"/><path d="M${x-r*.45} ${y-r*.35}q6-16 18-20" stroke="${bg}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
- else if(kind==='music'){const bg=[C.b,C.n,C.r][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><circle cx="160" cy="120" r="84" fill="${C.y}"/>`+[72,92,110,126].map((y,i)=>`<rect x="60" y="${y}" width="200" height="${4+i*2}" fill="${bg}"/>`).join('')+`<rect y="140" width="320" height="40" fill="${C.n}"/><g transform="translate(108 100) scale(.088)">${vanShape()}</g>`}
+ else if(kind==='music'){const bg=[C.b,C.n,C.r][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><circle cx="160" cy="120" r="84" fill="${C.y}"/>`+[72,92,110,126].map((y,i)=>`<rect x="60" y="${y}" width="200" height="${4+i*2}" fill="${bg}"/>`).join('')+`<rect y="140" width="320" height="40" fill="${C.n}"/>`}
  else if(kind==='talk'){const bg=[C.l,C.y,C.w][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><path d="M0 0h110L0 130Z" fill="${C.b}"/><path d="M320 180H190L320 40Z" fill="${C.r}"/><rect x="130" y="22" width="60" height="92" rx="30" fill="${C.n}"/><path d="M130 52h60M130 70h60M130 88h60" stroke="${bg}" stroke-width="4"/><path d="M112 78q0 54 48 54t48-54M160 132v34M130 168h60" stroke="${C.n}" stroke-width="8" fill="none" stroke-linecap="round"/>`}
  else{const bg=[C.y,C.l,C.b][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><path d="M0 130Q60 60 130 118T250 92t70 30v60H0Z" fill="${C.r}"/>`+[[24,52],[66,84],[214,72],[258,44]].map(([x,h])=>`<rect x="${x}" y="${150-h}" width="34" height="${h}" fill="${C.w}"/><path d="M${x+8} ${160-h}v${h-16}M${x+17} ${160-h}v${h-16}M${x+26} ${160-h}v${h-16}" stroke="${C.n}" stroke-width="4" stroke-dasharray="6 6"/>`).join('')+`<rect y="146" width="320" height="34" fill="${C.n}"/><path d="M0 163h320" stroke="${C.y}" stroke-width="4" stroke-dasharray="22 16"/>`}
  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g ${kind==='music'?'':f}>${g}</g></svg>`}
-function vanShape(){const chq=Array.from({length:76},(_,i)=>{const c=i%38,r=i/38|0;return (c+r)%2?'':`<rect x="${62+c*28}" y="${268+r*20}" width="28" height="20" fill="${C.b}"/>`}).join('');
- return `<path d="M60 400V120Q60 66 114 66H862Q912 66 948 104L1056 226Q1132 242 1150 292V396Q1150 424 1122 424H84Q60 424 60 400Z" fill="#fff" stroke="${C.n}" stroke-width="8"/>${chq}
- <path d="M886 100h16q22 0 40 20l100 112v12H886Z" fill="${C.b}" stroke="${C.n}" stroke-width="8"/>
- <path d="M874 92v318M612 92v318" stroke="${C.n}" stroke-width="5"/><rect x="826" y="322" width="30" height="9" rx="4" fill="${C.n}"/><rect x="892" y="322" width="30" height="9" rx="4" fill="${C.n}"/>
- <path d="M1118 300h30v44h-30q-10 0-10-22t10-22Z" fill="${C.y}" stroke="${C.n}" stroke-width="6"/><rect x="54" y="290" width="18" height="58" rx="5" fill="${C.r}" stroke="${C.n}" stroke-width="5"/>
- <rect x="1080" y="384" width="86" height="26" rx="8" fill="${C.n}"/><rect x="44" y="384" width="80" height="26" rx="8" fill="${C.n}"/>
- ${[270,960].map(x=>`<circle cx="${x}" cy="424" r="68" fill="${C.n}"/><g class="wheel"><circle cx="${x}" cy="424" r="34" fill="#fff"/><path d="M${x} 394v60M${x-30} 424h60M${x-21} 403l42 42M${x+21} 403l-42 42" stroke="${C.n}" stroke-width="7"/><circle cx="${x}" cy="424" r="9" fill="${C.r}"/></g>`).join('')}`}
-function garment(m){const c=m.color,dark=c==='#000000'||c==='#3dbba8',ink=dark?'#fff':C.n,s=`stroke="${C.n}" stroke-width="5" stroke-linejoin="round"`;
- const chq=(x,y,w)=>Array.from({length:w*2},(_,i)=>{const a=i%w,b=i/w|0;return (a+b)%2?'':`<rect x="${x+a*12}" y="${y+b*12}" width="12" height="12" fill="${C.b}"/>`}).join('');
- const T=(x,y,z,t,f=ink)=>`<text x="${x}" y="${y}" font-family="Dela Gothic One" font-size="${z}" text-anchor="middle" fill="${f}">${t}</text>`;
- const pr=m.print==='chq'?`<image href="${LOGO}" x="109" y="104" width="82" height="82"/>`+chq(90,198,10):m.print==='code'?`<image href="${LOGO}" x="107" y="126" width="86" height="86"/>`+T(150,240,24,'256/254'):m.print==='van'?`<g transform="translate(94 118) scale(.092)">${vanShape()}</g>`+T(150,196,21,'GET IN'):'';
- let g='';
- if(m.kind==='tee')g=`<path d="M110 50 60 72 22 128l38 26 20-22v128h140V132l20 22 38-26-38-56-50-22q-12 24-40 24T110 50Z" fill="${c}" ${s}/>${pr}`;
- if(m.kind==='hoodie')g=`<path d="M106 58 60 78 26 224l36 12 18-66v96h140v-96l18 66 36-12-34-146-46-20Z" fill="${c}" ${s}/><path d="M106 58q-4-36 44-36t44 36q-10 40-44 44-34-4-44-44Z" fill="${c}" stroke="#fff" stroke-width="4"/><path d="M124 58q0-20 26-20t26 20q-6 24-26 26-20-2-26-26Z" fill="${C.y}"/><path d="M134 92v34M166 92v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${pr}`;
- if(m.kind==='cap')g=`<path d="M52 176q0-100 98-100t98 100Z" fill="${c}" ${s}/><path d="M44 176h212q34 18 26 38-70-22-140-18-70 2-98-20Z" fill="${C.y}" ${s}/><path d="M150 76v52M110 86q-22 40-18 90M190 86q22 40 18 90" stroke="#fff" stroke-width="3" stroke-dasharray="6 5" fill="none"/><circle cx="150" cy="76" r="7" fill="${C.y}"/><image href="${LOGO}" x="115" y="98" width="70" height="70"/>`;
- if(m.kind==='tote')g=`<path d="M104 104V64q0-32 46-32t46 32v40" fill="none" stroke="${C.n}" stroke-width="10"/><path d="M62 96h176l12 170H50Z" fill="${c}" ${s}/><image href="${LOGO}" x="93" y="108" width="114" height="114"/>${chq(66,230,14)}`;
- if(m.kind==='stickers')g=`<g transform="rotate(-9 90 90)"><rect x="24" y="44" width="136" height="76" rx="10" fill="${C.b}" stroke="#fff" stroke-width="7"/>${T(92,90,19,'256/254',C.n)}</g><g transform="rotate(8 220 90)"><circle cx="218" cy="92" r="58" fill="#fff"/><image href="${LOGO}" x="166" y="40" width="104" height="104"/></g><g transform="rotate(5 90 210)"><rect x="26" y="160" width="130" height="88" rx="10" fill="${C.y}" stroke="#fff" stroke-width="7"/><g transform="translate(36 176) scale(.09)">${vanShape()}</g></g><g transform="rotate(-7 220 210)"><rect x="166" y="172" width="118" height="62" rx="31" fill="${C.n}" stroke="#fff" stroke-width="7"/>${T(225,211,21,'GET IN','#fff')}</g>`;
- return `<svg viewBox="0 0 300 285" role="img" aria-label="${esc(m.name)}">${g}</svg>`}
-const pic=m=>m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}">`:garment(m);
+const pic=m=>`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" width="841" height="841">`;
+
 /* ---------- pieces ---------- */
 const art=v=>v.thumb?`<img src="${esc(v.thumb)}" alt="">`:scene(v.kinds[0],VIDEOS.indexOf(v));
 const embed=(v,auto)=>`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${auto?'&autoplay=1':''}" title="${esc(v.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -272,14 +254,13 @@ const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
 /* ---------- pages ---------- */
 const PAGES={
 '':()=>['THE TriBE WRLD',`
-<div class="hero"><div class="hero-t"><h1>Get in, we’re going out.</h1><div><p class="lede">A crew of five filming the best nights, food and first dates between Kampala and Nairobi.</p><div class="row"><a class="btn" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div></div>
-<div class="vanbox"><svg viewBox="30 0 1150 500" aria-hidden="true"><rect x="330" y="8" width="420" height="56" rx="6" fill="${C.n}"/><text x="540" y="47" font-family="Dela Gothic One" font-size="30" fill="#fff" text-anchor="middle">KAMPALA, NAIROBI</text>${vanShape()}<image href="${LOGO}" x="388" y="246" width="176" height="176"/><text x="680" y="386" font-family="Dela Gothic One" font-size="29" fill="${C.n}">256/254</text></svg>
-${[['7.4%','t2z14ek-oFw'],['28.8%','U_a330Kmjno'],['51.9%','Z0Lws2oBbps']].map(([l,id])=>`<button class="win" style="left:${l}" data-play="${id}">${art(V(id))}<span>${esc({'t2z14ek-oFw':'Summer Tides 2026',U_a330Kmjno:"Nairobi's secret party",Z0Lws2oBbps:'New: Spinny and Friends'}[id])}</span></button>`).join('')}</div><div class="road"></div></div>
+<div class="hero dark"><div class="hero-t"><h1>Step into our WRLD.</h1><p class="lede">A crew of five filming the best nights, food and first dates between Kampala, Nairobi and beyond.</p><div class="row"><a class="btn y" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div>
+<div class="globe" id="globe"><img src="/tribe-wrld/images/globe.webp" alt="" width="900" height="900"><canvas aria-label="Globe centred on East Africa. Drag to turn it."></canvas><svg aria-hidden="true"></svg>${CITIES.map((c,i)=>`<button class="pin" data-play="${c.play}" data-city="${i}"><b>${c.name}</b><span>${c.note}</span></button>`).join('')}</div></div>
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
-<section class="mist"><div class="head"><h2>Fresh off the road</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
+<section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
 <section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Join a list and you hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
 <section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede">${GOAL.now.toLocaleString('en-US')} people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></section>
-<section><div class="head"><h2>Wear the route</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
+<section><div class="head"><h2>Wear the WRLD</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
 <section class="blue"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>Throwing something worth filming?</h2><p class="lede">Bring the Tribe to your event, launch or restaurant and get a vlog out of it.</p></div><a class="btn y" href="#/brands">Book the crew</a></div></section>`],
 
 watch:()=>['Watch',`<section><div class="feature">${feature(V('Z0Lws2oBbps'))}<div><h2>Latest: Spinny and Friends, Uganda</h2><p class="lede">${esc(V('Z0Lws2oBbps').title)}.</p><div class="row"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div></div></section>
@@ -290,12 +271,12 @@ events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with 
 <form data-form="Event list"><label>Event<select name="Event" id="evt">${opts(EVENTS.map(e=>e.name+', '+e.city))}</select></label><div class="two">${field('Name','Your name')}${field('Phone','WhatsApp number','tel')}</div>${field('People','How many people?','number','min="1" max="20" value="2" required')}<button class="btn">Join the list</button><div class="out"></div></form></div></section>
 <section><div class="head"><h2>Nights we have already filmed</h2><p>Festivals, concerts and fashion shows. If yours is next, <a href="#/brands">book the crew</a>.</p></div><ul class="grid">${['t2z14ek-oFw','Cxrz5uTAogc','Mx1RSX-EuZY','V8z_g91Rv3o','hBcP5F4tnMA','5kUtUuQWysg','U7XOJUPxKTU','QVFcSXIBmzY'].map(V).map(card).join('')}</ul></section>`],
 
-shop:()=>['Shop',`<section><div class="head"><h1>Wear the route</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
+shop:()=>['Shop',`<section><div class="head"><h1>Wear the WRLD</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
 <section class="mist"><div class="split"><h2>How ordering works</h2><div><p class="lede">Fill your bag, choose your size and tell us where you are. The Tribe confirms stock, delivery cost and payment with you directly before anything is charged.</p></div></div></section>`],
 
 crew:()=>['The crew',`<section><div class="head"><h1>Meet the Tribe</h1><p class="lede">Five creators, two capitals, and a channel that has been running since 2019.${SITE.preview&&CREW.some(c=>!c.photo)?' Their portraits go here.':''}</p></div><div class="crew">${CREW.map((c,i)=>`<a class="mate" href="https://www.instagram.com/${c.ig}/" target="_blank" rel="noopener"><div class="pic">${c.photo?`<img src="${esc(c.photo)}" alt="${esc(c.name)}">`:`<span aria-hidden="true">${esc(c.name[0])}</span>`}</div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.role)}<br>@${esc(c.ig)}</p></a>`).join('')}</div></section>
 <section class="dark"><div class="feature">${feature(V('RhKqVjQUwAA'))}<div><h2>See them in action</h2><p class="lede">The crew looks for love in Kenya. It went about as well as you would think.</p></div></div></section>
-<section class="mist"><h2 style="margin-bottom:34px">The road so far</h2><ul class="story"><li><b>2019</b>Starts on YouTube as THE TriBE UG with skits and parodies.</li><li><b>2021</b>Blind dates and music. The Vibe comes out.</li><li><b>2024</b>Kesho drops, and the podcast starts.</li><li><b>2026</b>Now THE TriBE WRLD, on the road from Kampala to Nairobi and Kigali.</li></ul></section>
+<section class="mist"><h2 style="margin-bottom:34px">The story so far</h2><ul class="story"><li><b>2019</b>Starts on YouTube as THE TriBE UG with skits and parodies.</li><li><b>2021</b>Blind dates and music. The Vibe comes out.</li><li><b>2024</b>Kesho drops, and the podcast starts.</li><li><b>2026</b>Now THE TriBE WRLD, filming in Kampala, Nairobi and Kigali.</li></ul></section>
 <section class="dark"><div class="head"><h2>They make the music too</h2><a class="btn y" href="https://open.spotify.com/album/6Zdsli6exSsI1UjyW4bPTh" target="_blank" rel="noopener">Hear Kesho on Spotify</a></div><ul class="grid">${VIDEOS.filter(v=>v.kinds[0]==='music').map(card).join('')}</ul></section>`],
 
 brands:()=>['Work with us',`<section class="blue"><h1 style="max-width:15ch">Put your event in the group chat.</h1><p class="lede" style="margin:22px 0 28px">The Tribe turns festivals, launches and restaurants into vlogs people in Uganda and Kenya actually watch.</p><a class="btn y" href="#/brands" data-jump="book">Book the crew</a></section>
@@ -314,7 +295,7 @@ const wake=()=>{if(eye){eye.disconnect();$$('[data-embed]').forEach(e=>eye.obser
 let kind='',shown=9;
 function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids').innerHTML=a.slice(0,shown).map(card).join('');$('#more').hidden=a.length<=shown;wake()}
 function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
- $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
+ $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
  $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#links').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');
  if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
@@ -347,6 +328,42 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)retur
 $$('[data-logo]').forEach(i=>i.src=LOGO);{const l=document.createElement('link');l.rel='icon';l.href=LOGO;document.head.append(l)}
 $('#preview').hidden=!SITE.preview;
 $('#social').innerHTML=Object.entries(SITE.social).map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+/* ---------- globe: one shader, no libraries ---------- */
+function globe(){const box=$('#globe');if(!box)return;const cv=$('canvas',box),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
+ const D=4,F=2.78,rad=Math.PI/180,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const vs='#version 300 es\nin vec2 a;out vec2 u;void main(){u=a;gl_Position=vec4(a,0,1);}';
+ const fs=`#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D t;uniform vec2 r;uniform float px;
+void main(){vec3 ro=vec3(0,0,${D}.),rd=normalize(vec3(u,-${F}));float b=dot(ro,rd),c=dot(ro,ro)-1.,h=b*b-c;
+ float d=sqrt(max(dot(ro,ro)-b*b,0.)),edge=smoothstep(1.+px*1.6,1.-px*1.6,d),ts=1e3;vec4 col=vec4(0);
+ float glow=exp(-max(d-1.,0.)*8.)*.55*(1.-edge);col=vec4(vec3(.07,.65,.91)*glow,glow*.75);
+ if(edge>0.){ts=-b-sqrt(max(h,0.));vec3 p=normalize(ro+rd*ts);float C=cos(r.y),S=sin(r.y);vec3 g=vec3(p.x,p.y*C+p.z*S,-p.y*S+p.z*C);
+  float lon=atan(g.x,g.z)+r.x,lat=asin(clamp(g.y,-1.,1.));vec2 q=vec2(fract(lon/6.2831853+.5),.5-lat/3.14159265);vec3 k=textureLod(t,q,0.).rgb;
+  vec3 L=normalize(vec3(-.55,.6,.85));float l=dot(p,L);k*=mix(.3,1.1,smoothstep(-.35,.75,l));
+  float rim=pow(1.-max(p.z,0.),3.);k=mix(k,vec3(.55,.88,1.),rim*.55*smoothstep(-.3,.6,l));
+  k+=pow(max(dot(reflect(-L,p),vec3(0,0,1)),0.),26.)*.22;col=mix(col,vec4(min(k,1.),1.),edge);}
+ vec3 n=normalize(vec3(-.3,.93,.26));float tr=-dot(ro,n)/dot(rd,n);float w=length(ro+rd*tr),fw=clamp(fwidth(w),.0005,.03)*1.2;if(tr>0.&&w<1.6){float a=smoothstep(.013+fw,.013,abs(w-1.36));
+  if(tr<ts||edge<1.){a*=tr<ts?1.:1.-edge;vec3 rc=mix(vec3(.55,.53,.48),vec3(.98,.95,.86),tr<${D}.?1.:.35);col=mix(col,vec4(rc,1.),a);}}
+ o=col;}`;
+ const sh=(ty,s)=>{const x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);return x};const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;gl.useProgram(pg);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pg,'r'),uP=gl.getUniformLocation(pg,'px'),pins=$$('.pin',box),svg=$('svg',box);
+ const home=[27*rad,-1*rad];let lon=calm?home[0]:home[0]-4.4,lat=home[1]+.12,drag=null,idle=0,seen=true,ready=false,last=0,born=0,vx=0;
+ const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true;box.classList.add('on');requestAnimationFrame(tick)};im.src='/tribe-wrld/images/world.webp';
+ function draw(){const w=cv.clientWidth,k=Math.min(devicePixelRatio||1,2),n=Math.round(w*k);if(cv.width!==n){cv.width=cv.height=n;gl.viewport(0,0,n,n)}
+  gl.uniform2f(uR,lon,lat);gl.uniform1f(uP,2/n*D/F);gl.drawArrays(gl.TRIANGLES,0,3);let lines='';
+  CITIES.forEach((c,i)=>{const f=c.lat*rad,l=c.lon*rad-lon,x=Math.cos(f)*Math.sin(l),y0=Math.sin(f),z0=Math.cos(f)*Math.cos(l),y=y0*Math.cos(lat)-z0*Math.sin(lat),z=y0*Math.sin(lat)+z0*Math.cos(lat);
+   const X=(F*x/(D-z)+1)/2*w,Y=(1-F*y/(D-z))/2*w,on=z>.35,e=pins[i],lx=X+c.dx*w*.62,ly=Y+c.dy*w*.62;e.style.opacity=on?1:0;e.style.pointerEvents=on?'':'none';e.tabIndex=on?0:-1;
+   const pw=e.offsetWidth,ph=e.offsetHeight,left=Math.max(w*.06,Math.min(w*.94-pw,c.dx<0?lx-pw/2:lx-pw/4));e.style.transform=`translate(${left}px,${ly-ph/2}px)`;
+   if(on)lines+=`<path d="M${X} ${Y}L${left+pw/2} ${ly}" stroke="#000" stroke-width="5"/><path d="M${X} ${Y}L${left+pw/2} ${ly}" stroke="#fff" stroke-width="2"/><circle cx="${X}" cy="${Y}" r="6" fill="#000" stroke="#fff" stroke-width="2.5"/>`});svg.innerHTML=lines}
+ function tick(t){if(!cv.isConnected)return;if(!ready||!seen)return;born=born||t;const dt=Math.min(t-last,50)/1000;last=t;
+  if(!drag&&!box.matches(':has(.pin:hover,.pin:focus-visible)')){lon+=vx;vx*=.94;if(!calm&&t-idle>2200||!idle){const s=(t-born)/1000,goal=home[0]+(calm?0:Math.sin(Math.max(0,s-3)*.22)*.2);let d=goal-lon;if(idle)d=Math.atan2(Math.sin(d),Math.cos(d));lon+=d*Math.min(1,dt*1.7);lat+=(home[1]+.12-lat)*Math.min(1,dt*1.7)}}
+  draw();if(!calm||drag||Math.abs(vx)>.0002)requestAnimationFrame(tick)}
+ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);vx=0;if(calm)requestAnimationFrame(tick)};
+ cv.onpointermove=e=>{if(!drag)return;const k=2.6/cv.clientWidth;vx=-(e.clientX-drag[0])*k;lon+=vx;lat=Math.max(-1.1,Math.min(1.1,lat+(e.clientY-drag[1])*k));drag=[e.clientX,e.clientY]};
+ cv.onpointerup=cv.onpointercancel=()=>{drag=null;idle=performance.now()};
+ new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(tick)}).observe(cv);
+ addEventListener('resize',()=>{if(cv.isConnected&&ready&&calm)draw()})}
 addEventListener('hashchange',go);save();go(true);
 </script>
 </body></html>
