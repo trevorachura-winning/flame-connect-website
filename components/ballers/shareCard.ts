@@ -144,5 +144,5 @@ export async function drawMatchCard({ fixture: f, club, league, season, host, sp
   ctx.font = '700 28px Montserrat, "Montserrat Variable", Arial, sans-serif';
   ctx.fillText(`${league}, ${season}  ·  ${host}`, W / 2, H - 40);
 
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create image"))), "image/png"));
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create image"))), "image/jpeg", 0.9));
 }

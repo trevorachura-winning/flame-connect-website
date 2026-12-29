@@ -65,7 +65,7 @@ function ShareButton({ fixture, props }: { fixture: Fixture; props: Props }) {
     setState("busy");
     try {
       const blob = await drawMatchCard({ fixture, club: props.club, league: props.league, season: props.season, host, sponsors: props.sponsors });
-      const file = new File([blob], `ballers-${fixtureId(fixture)}.png`, { type: "image/png" });
+      const file = new File([blob], `ballers-${fixtureId(fixture)}.jpg`, { type: "image/jpeg" });
       if (navigator.canShare?.({ files: [file] })) {
         try {
           await navigator.share({ files: [file], text });

@@ -211,8 +211,8 @@ export default function BallersPage() {
                 <span>{sp.role}</span>
                 {sp.about && <p className={s.partnerAbout}>{sp.about}</p>}
                 {sp.url && (
-                  <a className={s.partnerLink} href={`/ballers/go/${sp.slug}`}>
-                    Visit {sp.name}
+                  <a className={s.partnerLink} href={`/ballers/go/${sp.slug}`} aria-label={`Visit ${sp.name}`}>
+                    Visit
                   </a>
                 )}
               </li>
