@@ -41,6 +41,9 @@ test("subdomain serves the page and hides the Flame Connect chrome", () => {
 
 test("Ballers copy follows house style", () => {
   const page = readFileSync("app/ballers/page.tsx", "utf8") + readFileSync("content/ballers.ts", "utf8");
+  for (const f of ["components/ballers/MatchCentre.tsx", "components/ballers/shareCard.ts", "app/ballers/go/[slug]/page.tsx", "lib/ballers-match.ts"]) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), /[–—]/, `long dash in ${f}`);
+  }
   const strings = [...page.matchAll(/>([^<>{}]{3,})</g), ...page.matchAll(/"([^"]{12,})"/g)].map((m) => m[1]);
   for (const t of strings) assert.doesNotMatch(t, /[–—]| - /, `dash in "${t}"`);
 });

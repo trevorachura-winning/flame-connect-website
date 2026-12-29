@@ -232,3 +232,51 @@
   .poster { transition: none; }
   .poster:hover { transform: none; }
 }
+
+/* Match centre */
+.mc { display: grid; gap: 1rem; }
+@media (min-width: 52rem) { .mc { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+.mcCard {
+  background: var(--b-navy);
+  color: var(--b-cream);
+  border-radius: 1.25rem;
+  padding: 1.4rem 1.25rem 1.5rem;
+  display: grid;
+  gap: 0.35rem;
+  box-shadow: 0 14px 34px rgba(11, 20, 51, 0.22);
+}
+.mcResult { background: #fff; color: var(--b-navy); border: 1px solid rgba(11, 20, 51, 0.1); box-shadow: none; }
+.mcLabel { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8a5c; }
+.mcResult .mcLabel { color: var(--b-orange); }
+.mcTitle { margin: 0.1rem 0 0.2rem; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1.1; color: inherit; }
+.mcMeta { margin: 0; font-size: 0.98rem; opacity: 0.85; }
+.mcNote { margin: 0.3rem 0 0; font-style: italic; color: var(--b-body); }
+.mcCount { margin: 0.8rem 0 0.2rem; display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; }
+.mcCount b { font-family: "Bodoni Moda", Georgia, serif; font-weight: 800; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.mcCount small { font-size: 0.85rem; opacity: 0.75; margin-right: 0.6rem; }
+.mcActions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; align-items: center; }
+.mcStatus { flex-basis: 100%; font-size: 0.88rem; opacity: 0.85; min-height: 0; }
+.mcStatus:empty { display: none; }
+.mcForm { display: flex; gap: 0.35rem; align-items: center; margin: 0.6rem 0 0; }
+.mcForm span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; color: var(--b-body); }
+.mcForm i { font-style: normal; font-weight: 800; font-size: 0.8rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #8a8f9c; }
+.mcForm i[data-o="W"] { background: #1a8f4c; }
+.mcForm i[data-o="L"] { background: #c0392b; }
+.btnLight {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem;
+  border-radius: 999px; font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+  background: rgba(242, 237, 227, 0.12); color: inherit; border: 1px solid rgba(242, 237, 227, 0.35);
+}
+.btnLight:hover { background: rgba(242, 237, 227, 0.22); }
+.mcResult .btnLight { background: transparent; border-color: rgba(11, 20, 51, 0.25); }
+.feed { margin: 0; display: grid; gap: 0.3rem; font-size: 0.92rem; color: var(--b-body); }
+.feed a { font-weight: 700; color: var(--b-blue); }
+.feed span { overflow-wrap: anywhere; }
+
+/* Sponsor spotlight */
+.partnerAbout { margin: 0.5rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--b-body); }
+.partnerLink { margin-top: 0.7rem; font-weight: 700; font-size: 0.9rem; color: var(--b-blue); text-decoration: none; }
+.partnerLink:hover { text-decoration: underline; }
+
+/* Sponsor hop */
+.goPage { min-height: 70svh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; background: var(--b-cream); color: var(--b-navy); font-weight: 600; }

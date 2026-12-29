@@ -18,7 +18,7 @@ function load(file) {
     for (const c of [base + ".ts", base + ".tsx", base + "/index.ts"]) { try { readFileSync(c); return load(c); } catch {} }
     return {};
   };
-  vm.runInNewContext(js, { module: mod, exports: mod.exports, require: req, process: { env: {} } });
+  vm.runInNewContext(js, { module: mod, exports: mod.exports, require: req, process: { env: {} }, URL, URLSearchParams });
   return mod.exports;
 }
 export { load };
