@@ -6,7 +6,8 @@
  * (formsubmit.co), a free form-to-email service: it emails each submission
  * to the address below and keeps no account on our side. This is the ONLY
  * place the website sends visitor data anywhere (Product Owner decisions,
- * 19 and 20 Nov 2026: assessment, then the contact form); the privacy notice
+ * 19 and 20 Nov 2026: assessment, then the contact form; Dec 2026: robot call-backs and the
+ * Ballers 19 FC vote and kit interest forms); the privacy notice
  * names FormSubmit as a processor.
  *
  * FormSubmit activates an address the first time it receives a submission:
@@ -28,6 +29,16 @@ export function submitEnquiry(fields: Record<string, string>): Promise<boolean> 
 /** Call-back request from the Ask Flame robot. Sent only when the visitor submits it. */
 export function submitCallback(fields: Record<string, string>): Promise<boolean> {
   return sendToInbox(`Flame Connect | Contact request from ${fields.name || "a website visitor"}`, fields);
+}
+
+/** Ballers 19 FC player of the match vote: a fixture and a shirt number, nothing personal. */
+export function submitBallersVote(fields: { match: string; shirtNumber: string }): Promise<boolean> {
+  return sendToInbox(`Ballers 19 FC | Player of the match vote: ${fields.match}`, fields);
+}
+
+/** Ballers 19 FC replica kit interest. Sent only when the fan submits it with consent. */
+export function submitBallersKitInterest(fields: Record<string, string>): Promise<boolean> {
+  return sendToInbox(`Ballers 19 FC | Replica kit interest from ${fields.name || "a fan"}`, fields);
 }
 
 async function sendToInbox(defaultSubject: string, fields: Record<string, string>): Promise<boolean> {

@@ -280,3 +280,41 @@
 
 /* Sponsor hop */
 .goPage { min-height: 70svh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; background: var(--b-cream); color: var(--b-navy); font-weight: 600; }
+
+/* Player of the match */
+.potm { margin: 0.7rem 0 0; display: flex; gap: 0.5rem; align-items: baseline; }
+.potm span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-body); }
+.potm b { font-family: "Bodoni Moda", Georgia, serif; font-size: 1.6rem; color: var(--b-orange); }
+.vote { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(11, 20, 51, 0.12); display: grid; gap: 0.35rem; }
+.voteHead { margin: 0; font-weight: 800; }
+.vote label { font-size: 0.9rem; color: var(--b-body); }
+.voteRow { display: flex; gap: 0.6rem; }
+.voteRow input { width: 5.5rem; min-height: 2.9rem; border-radius: 0.75rem; border: 1.5px solid rgba(11, 20, 51, 0.25); font: inherit; font-size: 1.3rem; font-weight: 800; text-align: center; color: var(--b-navy); background: #fff; }
+.voteRow input:focus-visible { outline: 3px solid var(--b-blue); outline-offset: 1px; }
+.voteDone { margin: 1rem 0 0; font-weight: 600; color: var(--b-body); }
+.voteErr { margin: 0.3rem 0 0; color: #b3261e; font-weight: 600; font-size: 0.9rem; }
+
+/* Matchday albums */
+.album + .album { margin-top: 2rem; }
+.albumTitle { margin: 0 0 0.8rem; font-size: 1.15rem; font-weight: 800; color: inherit; }
+.albumTitle span { display: block; font-weight: 500; font-size: 0.95rem; opacity: 0.75; margin-top: 0.15rem; }
+.albumGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 48rem) { .albumGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; } }
+.albumGrid a { display: block; border-radius: 0.8rem; overflow: hidden; aspect-ratio: 1; }
+.albumGrid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.albumGrid a:hover img { transform: scale(1.04); }
+
+/* Replica kit interest */
+.kitBox { margin-top: 2.5rem; padding: 1.5rem 1.25rem; border-radius: 1.25rem; background: var(--b-cream); color: var(--b-navy); }
+.kitBox .copy { color: var(--b-body); }
+.kitTitle { margin: 0 0 0.4rem; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.9rem; color: inherit; }
+.kitForm { display: grid; gap: 0.9rem; max-width: 34rem; }
+.kitForm label { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.kitForm input:not([type="checkbox"]), .kitForm select { min-height: 2.9rem; padding: 0 0.8rem; border-radius: 0.75rem; border: 1.5px solid rgba(11, 20, 51, 0.25); font: inherit; font-weight: 500; background: #fff; color: var(--b-navy); }
+.kitForm input:focus-visible, .kitForm select:focus-visible { outline: 3px solid var(--b-blue); outline-offset: 1px; }
+.kitRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.kitConsent { display: flex !important; gap: 0.6rem; align-items: flex-start; font-weight: 500 !important; line-height: 1.5; }
+.kitConsent input { margin-top: 0.25rem; width: 1.2rem; height: 1.2rem; flex: none; }
+.kitConsent a { color: var(--b-blue); }
+.kitDone { margin: 0; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .albumGrid img { transition: none; } }

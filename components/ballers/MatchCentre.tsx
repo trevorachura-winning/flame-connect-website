@@ -15,6 +15,7 @@ import {
   nextFixture,
 } from "../../lib/ballers-match";
 import { drawMatchCard } from "./shareCard";
+import { PotmVote } from "./PotmVote";
 import s from "../../styles/ballers.module.css";
 
 type Props = {
@@ -162,6 +163,13 @@ export function MatchCentre(props: Props) {
             {last.home ? "vs" : "at"} {last.opponent}, {formatKickoff(last).split(",").slice(0, 2).join(",")}
           </p>
           {last.note && <p className={s.mcNote}>{last.note}</p>}
+          {last.playerOfTheMatch ? (
+            <p className={s.potm}>
+              <span>Player of the match</span> <b>No. {last.playerOfTheMatch}</b>
+            </p>
+          ) : (
+            last.votingOpen && <PotmVote matchId={fixtureId(last)} matchLabel={`${matchTitle(last, club)}, ${last.date}`} />
+          )}
           {recent.length > 1 && (
             <p className={s.mcForm} aria-label={`Recent form, oldest first: ${recent.join(", ")}`}>
               <span>Form</span>

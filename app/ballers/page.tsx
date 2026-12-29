@@ -5,6 +5,7 @@ import {
   CAMPAIGN_POSTERS,
   CLUB,
   FIXTURES,
+  KIT_INTEREST_OPEN,
   KIT_POSTERS,
   SPONSORS,
   SQUAD_POSTERS,
@@ -14,6 +15,7 @@ import { SITE } from "../../lib/site";
 import { whatsappHref } from "../../lib/links";
 import { formatDay, sortFixtures } from "../../lib/ballers-match";
 import { MatchCentre } from "../../components/ballers/MatchCentre";
+import { KitInterest } from "../../components/ballers/KitInterest";
 import s from "../../styles/ballers.module.css";
 
 /** Club display faces, loaded only on this page. A stylesheet link instead of
@@ -68,6 +70,7 @@ export default function BallersPage() {
   const sorted = sortFixtures(FIXTURES);
   const played = sorted.filter((f) => f.score).reverse();
   const upcoming = sorted.filter((f) => !f.score);
+  const albums = played.filter((f) => f.photos && f.photos.length > 0);
 
   return (
     <div className={s.site}>
@@ -123,6 +126,13 @@ export default function BallersPage() {
           <h2 id="kit-h" className={s.h2}>Look closer.</h2>
           <p className={s.copy}>Royal blue and white, with Hypnotic Scents on the front and the Kayondo Ronnie Jr Foundation on the back.</p>
           <Gallery posters={KIT_POSTERS} />
+          {KIT_INTEREST_OPEN && (
+            <div className={s.kitBox} id="replica-kit">
+              <h3 className={s.kitTitle}>Want the shirt?</h3>
+              <p className={s.copy}>Leave your size and number and the club will contact you when replica kit orders open.</p>
+              <KitInterest club={CLUB.name} privacyHref={`${flame}/privacy`} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -197,6 +207,31 @@ export default function BallersPage() {
           )}
         </div>
       </section>
+
+      {albums.length > 0 && (
+        <section id="photos" className={`${s.band} ${s.navy}`} aria-labelledby="ph-h">
+          <div className={s.wrap}>
+            <p className={s.kicker}>Matchday photos</p>
+            <h2 id="ph-h" className={s.h2}>From the touchline.</h2>
+            {albums.map((f) => (
+              <div key={f.date + f.opponent} className={s.album}>
+                <h3 className={s.albumTitle}>
+                  {f.home ? "vs" : "at"} {f.opponent} <span>{formatDay(f)}, {f.score}</span>
+                </h3>
+                <ul className={s.albumGrid}>
+                  {f.photos!.map((ph) => (
+                    <li key={ph.src}>
+                      <a href={ph.src} target="_blank" rel="noopener">
+                        <Image src={ph.src} alt={ph.alt} width={600} height={600} sizes="(min-width: 48rem) 25vw, 50vw" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Partners */}
       <section id="partners" className={`${s.band} ${s.paper}`} aria-labelledby="pt-h">

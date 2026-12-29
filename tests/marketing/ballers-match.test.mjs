@@ -72,3 +72,18 @@ test("match centre is wired in and works without a server", () => {
   assert.match(go, /dynamicParams = false/);
   assert.match(go, /robots: \{ index: false/);
 });
+
+test("fan features stay honest and minimal", () => {
+  assert.equal(B.KIT_INTEREST_OPEN, false, "kit interest opens only once the club confirms replica orders");
+  for (const f of B.FIXTURES) {
+    assert.ok(!f.votingOpen || f.score, "voting opens only after a result is in");
+    for (const ph of f.photos ?? []) assert.ok(ph.alt.length > 10, "match photos need alt text");
+  }
+  const vote = readFileSync("components/ballers/PotmVote.tsx", "utf8");
+  assert.match(vote, /submitBallersVote\(\{ match: matchLabel, shirtNumber/, "a vote carries only the match and a shirt number");
+  const kit = readFileSync("components/ballers/KitInterest.tsx", "utf8");
+  assert.match(kit, /name="consent" required/, "kit list needs explicit consent");
+  const privacy = readFileSync("app/privacy/page.tsx", "utf8");
+  assert.match(privacy, /Ballers 19 FC club website/);
+  assert.match(privacy, /Ballers 19 FC club forms/);
+});
