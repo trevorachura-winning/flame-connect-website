@@ -280,3 +280,4 @@
 
 /* Sponsor hop */
 .goPage { min-height: 70svh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; background: var(--b-cream); color: var(--b-navy); font-weight: 600; }
+.inlineLink { color: #ffb08f; font-weight: 700; text-underline-offset: 0.2em; }
