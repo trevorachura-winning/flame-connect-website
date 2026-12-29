@@ -7,6 +7,7 @@ import {
   FIXTURES,
   KIT_INTEREST_OPEN,
   KIT_POSTERS,
+  LAST_SEASON_PHOTOS,
   SPONSORS,
   SQUAD_POSTERS,
   type Poster,
@@ -144,6 +145,25 @@ export default function BallersPage() {
           <p className={s.copy}>Players and fans, one team. Same corner, good company.</p>
           <Gallery posters={SQUAD_POSTERS} />
         </div>
+      </section>
+
+      {/* Last season */}
+      <section id="last-season" className={`${s.band} ${s.navy}`} aria-labelledby="ls-h">
+        <div className={s.wrap}>
+          <p className={s.kicker}>Last season</p>
+          <h2 id="ls-h" className={s.h2}>The story so far.</h2>
+          <p className={s.copy}>Moments from last season in the {CLUB.league}, the season Flame Connect first joined the club.</p>
+        </div>
+        <ul className={s.reel} aria-label="Photos from last season">
+          {LAST_SEASON_PHOTOS.map((ph, i) => (
+            <li key={ph.src} className={i === 0 ? s.reelLead : undefined}>
+              <a href={ph.src} target="_blank" rel="noopener">
+                <Image src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} sizes="(min-width: 64rem) 33vw, 82vw" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className={`${s.wrap} ${s.credit}`}>Photos: {CLUB.league}</p>
       </section>
 
       {/* Campaign */}

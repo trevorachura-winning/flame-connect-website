@@ -45,6 +45,30 @@ export const CAMPAIGN_POSTERS: Poster[] = [
   p("say-less", "Two club members in the new shirts beside the club crest. Say less."),
 ];
 
+export type Photo = { src: string; alt: string; width: number; height: number };
+
+/**
+ * Last season in pictures. Professional matchday photos from the club's
+ * shared Drive folder (Ballers FC, Last Season Photos). Each carries the
+ * Macos League watermark, so the league is credited as photographer.
+ */
+const ls = (file: string, width: number, height: number, alt: string): Photo => ({ src: `/ballers/last-season/${file}.webp`, width, height, alt });
+
+export const LAST_SEASON_PHOTOS: Photo[] = [
+  ls("bicycle-kick", 1315, 1400, "A Ballers player in blue goes for an overhead kick as an opponent leaps to block, with fans watching behind."),
+  ls("lifted-in-celebration", 1400, 933, "Teammates lift a Ballers player into the air in celebration as fans in caps cheer around them."),
+  ls("bench-and-players", 1400, 933, "Fans laugh and cheer beside Ballers players in blue Flame Connect shirts after a match."),
+  ls("fist-pump", 1400, 933, "A Ballers player in the blue Flame Connect shirt pumps both fists towards the camera."),
+  ls("high-five", 1400, 1197, "Two Ballers players, numbers 20 and 14, slap hands after a goal."),
+  ls("running-to-celebrate", 1400, 933, "A fan runs arms wide towards Ballers players numbers 14, 8 and 3 celebrating by the touchline."),
+  ls("fans-thumbs-up", 1400, 933, "Four Ballers supporters, three in club shirts, give thumbs up on the touchline."),
+  ls("sideline-cheers", 1400, 963, "Supporters in Flame Connect shirts cheer and point from the sideline."),
+  ls("shoulder-to-shoulder", 1400, 1230, "A Ballers player in blue and gold battles an opponent in green for the ball near goal."),
+  ls("into-the-tackle", 1400, 1027, "A Ballers player in blue lunges into a challenge between two opponents in white."),
+  ls("number-ten", 1400, 1386, "Ballers number 10 plays the ball forward while a teammate calls for it."),
+  ls("watched-by-the-bench", 1400, 933, "A Ballers defender stretches to block a dribble as the bench and fans look on."),
+];
+
 export type Sponsor = {
   /** Used in the tracked link /ballers/go/<slug>. Keep it short and stable. */
   slug: string;
