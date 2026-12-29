@@ -34,6 +34,11 @@ const nextConfig = {
       { source: "/resources/:slug", destination: "/insights/:slug", permanent: true },
     ];
   },
+  // Tribe WRLD microsite: a self-contained page in public/tribe-wrld, outside the Flame layout.
+  async rewrites() {
+    if (isExport) return [];
+    return [{ source: "/tribe-wrld", destination: "/tribe-wrld/index.html" }];
+  },
   async headers() {
     if (isExport) return [];
     return [

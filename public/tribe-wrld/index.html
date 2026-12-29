@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE TriBE WRLD</title>
+<meta name="description" content="Nights out, food runs and first dates between Kampala and Nairobi. Watch the vlogs, join the events and get the merch.">
+<!-- Remove the next line when the site is approved and ready to be found on Google -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(/tribe-wrld/dela-gothic-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Onest Variable";src:url(/tribe-wrld/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--white:#fff;--blue:#3dbba8;--yellow:#12a5e8;--red:#ff9f3c;--teal:#3dbba8;--night:#000;--mist:#fbf3dc;
+--display:"Dela Gothic One",Impact,sans-serif;--body:"Onest Variable",system-ui,sans-serif;--pad:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.55 var(--body);color:var(--night);background:var(--white);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6.6vw,5.6rem)}h2{font-size:clamp(1.75rem,3.8vw,3.1rem)}
+h3{font-size:1.125rem;line-height:1.3;font-weight:700}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #0070b3;outline-offset:3px}
+svg{display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+.preview{background:var(--night);color:#fff;font-size:.875rem;padding:8px var(--pad)}
+.nav{position:sticky;top:0;z-index:20;background:var(--white);display:flex;align-items:center;gap:26px;padding:12px var(--pad)}
+.logo img{display:block;height:68px;width:auto}footer img{display:block;height:170px;width:auto;margin-bottom:20px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;padding:8px 0;border-bottom:4px solid transparent}
+.links a[aria-current]{border-color:var(--yellow)}
+.bag{border:0;background:var(--night);color:#fff;font-weight:700;padding:11px 18px;border-radius:6px;white-space:nowrap}
+.menu{display:none}
+.chq{height:26px;background:repeating-conic-gradient(var(--blue) 0 25%,#fff 0 50%) 0 0/26px 26px}
+.btn{display:inline-block;border:0;background:var(--night);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:6px}
+.btn:hover{background:var(--red);color:var(--night)}.btn.y{background:var(--yellow);color:var(--night)}.btn.y:hover{background:#fff}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:clamp(52px,8vw,108px) var(--pad)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:34px}
+.head p{max-width:52ch}
+.lede{font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;max-width:46ch}
+/* hero */
+.hero{background:var(--yellow);padding:clamp(30px,4vw,56px) 0 0;overflow:hidden}
+.hero-t{padding:0 var(--pad);display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:end}
+.hero-t .row{margin-top:20px}
+.vanbox{position:relative;width:min(1280px,96vw);margin:14px auto 0;animation:drive 1.3s cubic-bezier(.16,.8,.3,1) both}
+.vanbox>svg{width:100%;height:auto}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.3s cubic-bezier(.16,.8,.3,1) both}
+@keyframes drive{from{transform:translateX(-105%)}}@keyframes spin{from{transform:rotate(-900deg)}}
+.win{position:absolute;top:21%;width:20%;height:27%;border:0;padding:0;background:none;border-radius:10px;overflow:hidden;text-align:left}
+.win svg{width:100%;height:100%}
+.win span{position:absolute;inset:auto 0 0;background:var(--night);color:#fff;font-size:clamp(.72rem,1.05vw,.9rem);line-height:1.25;font-weight:600;padding:6px 9px}
+.win:hover span{background:var(--red);color:var(--night)}
+.road{height:34px;background:var(--night);margin-top:-3.2%}
+/* videos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 22px}
+.vid{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px 26px 6px 6px;overflow:hidden;background:var(--mist)}
+.screen>svg,.screen>.vid>svg,.screen img,.screen iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.dur{position:absolute;right:10px;bottom:10px;background:var(--night);color:#fff;font-size:.85rem;font-weight:600;padding:2px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+.play{position:absolute;left:12px;bottom:10px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center}
+.vid:hover .play{background:var(--red)}
+.vid h3{margin-top:12px}.meta{color:#48545c;font-size:.95rem;margin-top:3px}
+.feature{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(22px,4vw,56px);align-items:center}
+.feature h2{margin-bottom:14px}.feature .row{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{border:2px solid var(--night);background:#fff;border-radius:6px;padding:8px 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--night);color:#fff}
+.goal h2{background:linear-gradient(90deg,#12a5e8,#3dbba8 50%,#ff9f3c);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;font-size:clamp(2.2rem,6.5vw,5.2rem)}
+.goal .lede{margin:12px 0 34px}.bar100{height:34px;border:4px solid #fff;border-radius:20px;overflow:hidden}.bar100 i{display:block;height:100%;background:linear-gradient(90deg,#12a5e8,#3dbba8);min-width:22px}
+.marks{display:flex;justify-content:space-between;font-weight:700;margin:12px 4px 34px}
+/* dark */
+.dark,footer{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='380'%3E%3Cg fill='%23fbf3dc' opacity='.32'%3E%3Cpath d='M468 40q2 14 14 16-12 2-14 16-2-14-14-16 12-2 14-16ZM60 300q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Z'/%3E%3Ccircle cx='210' cy='70' r='1.6'/%3E%3Ccircle cx='330' cy='250' r='2'/%3E%3Ccircle cx='120' cy='150' r='1.4'/%3E%3Ccircle cx='430' cy='190' r='1.4'/%3E%3C/g%3E%3Cpath opacity='.4' fill='%23ff9f3c' d='M280 330q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11Z'/%3E%3C/svg%3E");color:#fff}.dark .meta{color:#b7c6ce}
+.blue{background:var(--red)}.mist{background:var(--mist)}.yel{background:var(--yellow)}
+.blue .btn.y{background:var(--night);color:#fff}.blue .btn.y:hover{background:#fff;color:var(--night)}
+.ticket{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:center;background:#fff;color:var(--night);margin-bottom:14px;padding:0 26px 0 0;border-radius:6px;overflow:hidden}
+.stub{align-self:stretch;min-height:130px;background:var(--yellow);display:grid;place-items:center;text-align:center;font:400 1.15rem/1.2 var(--display);padding:12px;border-right:4px dashed var(--night)}
+.ticket p{max-width:58ch}.ticket div{padding:18px 0}.ticket .stub{padding:12px}
+.tag{display:inline-block;background:var(--mist);font-size:.85rem;font-weight:600;border-radius:4px;padding:2px 8px;margin-top:8px}
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
+.item figure{background:var(--mist);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;overflow:hidden}
+.item:nth-child(4n+1) figure{background:var(--yellow)}.item:nth-child(4n+3) figure{background:var(--teal)}
+.item figure svg{width:78%}.item figure img{width:100%;height:100%;object-fit:cover}
+.item .t{display:flex;justify-content:space-between;gap:14px;margin:14px 0 4px}.item .t b{white-space:nowrap}
+.item .buy{display:flex;gap:8px;margin-top:12px}.item .buy .btn{flex:1;padding:12px}
+select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px solid var(--night);border-radius:6px;padding:11px 12px}
+.item select{width:auto}
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mate{text-decoration:none;display:block}.mate .pic{aspect-ratio:3/4;border-radius:80px 80px 6px 6px;overflow:hidden;background:var(--yellow)}
+.mate:nth-child(2) .pic{background:var(--blue)}.mate:nth-child(3) .pic{background:var(--red)}.mate:nth-child(4) .pic{background:var(--mist)}.mate:nth-child(5) .pic{background:var(--night)}
+.mate .pic span{display:grid;place-items:center;height:100%;font:400 clamp(5rem,11vw,9.5rem)/1 var(--display)}.mate:nth-child(5) .pic span{color:#fff}.mate img{width:100%;height:100%;object-fit:cover}.mate h3{margin-top:12px}.mate:hover h3{text-decoration:underline}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.story b{font:400 1.5rem/1.1 var(--display);display:block;margin-bottom:8px}
+.story li{border-top:6px solid var(--blue);padding-top:14px}
+/* brands */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.nums b{display:block;font:400 clamp(1.8rem,3.6vw,3rem)/1 var(--display);margin-bottom:8px}
+.offers{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}.offers li{padding:22px 0;border-bottom:2px solid var(--night)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px)}
+form{display:grid;gap:16px}label{font-weight:600;display:grid;gap:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:.95rem}
+footer{padding:48px var(--pad);display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer .big{font:400 clamp(1.5rem,3vw,2.4rem)/1.1 var(--display)}footer ul{display:flex;flex-wrap:wrap;gap:10px 24px}footer a{padding:6px 0;display:inline-block}
+dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,0,0,.8)}
+#player{width:min(980px,94vw);border-radius:10px;overflow:hidden}#player .screen{border-radius:0}
+#player .bar{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:16px 20px}
+.offline{position:absolute;inset:0;display:grid;place-items:center}.offline .btn{box-shadow:0 0 0 6px #fff}
+#cart{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);padding:24px;overflow:auto}
+#cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.x{border:2px solid var(--night);background:#fff;border-radius:6px;padding:7px 13px;font-weight:700}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--mist)}
+.line .th{background:var(--mist);border-radius:6px;padding:8px}.qty{display:flex;align-items:center;gap:10px;margin-top:6px}.qty button{width:36px;height:36px;border:2px solid var(--night);background:#fff;border-radius:6px;font-weight:700}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:18px 0}
+.msg{background:var(--mist);border-left:6px solid var(--blue);padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ .menu{display:block;margin-left:auto;border:2px solid var(--night);background:#fff;border-radius:6px;padding:9px 14px;font-weight:700}
+ .nav{gap:10px;flex-wrap:wrap}.links{display:none;order:9;width:100%;flex-direction:column;gap:0;margin:0}.links.open{display:flex}.links a{padding:12px 0}
+ .hero-t,.feature,.split,.offers{grid-template-columns:1fr}
+ .vanbox{width:max(740px,96vw);margin-left:calc(100vw - max(740px,96vw) + 6px)}.win{pointer-events:auto}.win span{font-size:.75rem;padding:4px 7px}
+ .crew{grid-template-columns:repeat(2,1fr)}.nums,.story{grid-template-columns:1fr 1fr}
+ .ticket{grid-template-columns:92px 1fr;gap:16px;padding-right:16px}.ticket .stub{font-size:.9rem;grid-row:span 2}.ticket .act{padding:0 0 18px}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.logo img{height:54px}.bag{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview" id="preview">Concept preview. Events and merch prices are samples until the Tribe confirms them.</div>
+<header class="nav">
+ <a class="logo" href="#/"><img data-logo alt="THE TriBE WRLD home"></a>
+ <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <nav class="links" id="links" aria-label="Main">
+  <a href="#/watch">Watch</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a>
+ </nav>
+ <button class="bag" data-cart>Bag <span id="count">0</span></button>
+</header>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<div class="chq" aria-hidden="true"></div>
+<footer>
+ <div><img data-logo alt=""><p class="big">Looking for somewhere to belong?</p><p>Welcome to the Tribe.</p></div>
+ <ul id="social"></ul>
+</footer>
+<dialog id="player" aria-label="Video player"></dialog>
+<dialog id="cart" aria-label="Your bag"></dialog>
+
+<script>
+/* =====================================================================
+   EDIT HERE. Everything the Tribe will want to change lives in this block.
+   Photos: put files in public/tribe-wrld/images, then set
+   photo:'/tribe-wrld/images/aijuka.jpg' (crew) or
+   photo:'/tribe-wrld/images/tee.jpg' (merch). Empty means a placeholder is used.
+   ===================================================================== */
+const SITE={
+ preview:true,                       // false removes the notice at the top
+ email:'Why83not@gmail.com',         // public business email from their TikTok
+ social:{YouTube:'https://www.youtube.com/@thetribewrld',TikTok:'https://www.tiktok.com/@thetribewrld',Instagram:'https://www.instagram.com/thetribewrld/','Support the videos':'https://buymesoda.com/AzgVkSSlqUWWWWMrtENk6FSPOL13'}
+};
+const GOAL={now:14800,target:100000};    // update as the channel grows
+const KINDS={night:'Parties and concerts',kenya:'Kenya',food:'Food',date:'Dating',music:'Music',talk:'Podcast',city:'Trips'};
+// id, length, title, views (YouTube, 29 Dec 2026), kinds (first one picks the artwork)
+const VIDEOS=[
+['Z0Lws2oBbps','24:47',"The party Uganda's cool kids don't want you to see",'6.3k','night'],
+['Cxrz5uTAogc','23:45','Blankets and Wine Uganda 2026','6.1k','night'],
+['0Fue-mL1Qe0','13:14',"We ate the world's largest chapati",'6.8k','food'],
+['RhKqVjQUwAA','15:25','Cool kids find love in Kenya','64k','date kenya'],
+['uo69VsT8DKU','22:38','What really happened at Kodong Klan','23k','night'],
+['h0jc4AqcUwA','12:35','We tried Kenyan nyama choma','16k','food kenya'],
+['lLxLL0yC9z8','26:26',"The party Nairobi's cool kids don't want you to see, level 2",'68k','night kenya'],
+['CLB-63ln73U','11:31',"Eating Kenya's craziest smocha",'8.7k','food kenya'],
+['U_a330Kmjno','20:47',"The party Nairobi's cool kids don't want you to see",'130k','night kenya'],
+['7K_zgIh-5Nc','32:07','48 hours at Makerere University','24k','city'],
+['OnWtazpqkuI','11:17',"Kampala's fashion scene is crazy",'4.7k','night'],
+['QVFcSXIBmzY','21:31','Mike Kayihura live in Kampala','6.2k','night'],
+['5kUtUuQWysg','17:18','NSG concert in Uganda','14k','night'],
+['hBcP5F4tnMA','17:31','Speedball Summer fashion show','11k','night'],
+['V8z_g91Rv3o','26:22','Partying in Nairobi: Studio 18 x Spotify Africa','18k','night kenya'],
+['t2z14ek-oFw','27:00','Summer Tides 2026','73k','night'],
+['U7XOJUPxKTU','27:07',"Inside Joshua Baraka's live show",'10k','night'],
+['RS_JuRIoS88','33:23','Matatu Sundowns Vol 2 with DJ Khurk','704','music'],
+['f747oPpPLE0','38:18','Matatu Sundowns Vol 1 with DJ Skiii and DJ Khurk','1.1k','music'],
+['NAm7FDV7ITM','16:36','We spent 48 hours in Rwanda','8.6k','city'],
+['Mx1RSX-EuZY','19:50','Etania, Life of the Party concert','15k','night'],
+['4rAH7Ij3gf0','12:37','Who has the best burger in Kampala?','1.4k','food'],
+['djXXDi3AZek','10:09','We tried every hot dog stand in Kampala','1.4k','food'],
+['HFQjwxYyP_M','18:06','We spent 72 hours in Kenya','13k','city kenya'],
+['VmUl7ijWuoU','28:53','Kenya to the World, short film','984','city kenya'],
+['Osg1WSooosY','23:57','Speed dating Africa','45k','date'],
+['7kvpmEgfzSg','27:54','Speed dating Africa, balloon edition','10k','date'],
+['cE7GAXKzq-E','13:17','Pop the balloon, African street edition','3.6k','date'],
+['0NL0bn2psx4','3:02','Kesho, official music video','16k','music'],
+['MF4PfHzqmGc','2:47','Teaser ft Kerari, official music video','23k','music'],
+['cnMVvSX9VZc','1:32','The Vibe','17k','music'],
+['AmLJ0OtAeCs','53:09','A Vibe with the Tribe, episode 7','1.1k','talk'],
+['F4CES4tCneE','43:07','A Vibe with the Tribe, episode 6','493','talk'],
+['7h0Yjemipr4','55:02','A Vibe with the Tribe, episode 5','1.9k','talk'],
+['pgRM_6csRoY','43:11','A Vibe with the Tribe, episode 3 with Lukas Blacc','1.1k','talk'],
+['J7JGjXrkmK8','19:40','A Vibe with the Tribe, episode 2 with Muthoni the Drummer Queen','1.2k','talk'],
+['Nac2e7IvEnA','54:40','A Vibe with the Tribe, episode 1 with Mike Mungu','2.4k','talk']
+].map(([id,len,title,views,k])=>({id,len,title,views,kinds:k.split(' '),thumb:''}));
+const EVENTS=[ // sample formats built on their own series; replace with confirmed dates
+ {name:'Matatu Sundowns Live',city:'Kampala',date:'Date coming',sample:true,text:'The Afro house mix series, off the screen and onto a dance floor. Golden hour until late.'},
+ {name:'Speed Dating Live',city:'Nairobi',date:'Date coming',sample:true,text:'The show you shout at from your sofa, with you in the chair this time.'},
+ {name:'Tribegang Watch Party',city:'Kampala',date:'Date coming',sample:true,text:'See the next big vlog before YouTube does, with the people who were in it.'}
+];
+const MERCH=[ // sample prices
+ {id:'tee',name:'Badge tee',kind:'tee',color:'#ffffff',print:'chq',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'Heavy cotton, the Tribe badge and the Kampala taxi check.',photo:''},
+ {id:'hood',name:'256/254 hoodie',kind:'hoodie',color:'#000000',print:'code',ugx:130000,kes:4700,sizes:['S','M','L','XL'],text:'Two dialling codes, one crew. Brushed inside.',photo:''},
+ {id:'van',name:'Get in tee',kind:'tee',color:'#ff9f3c',print:'van',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'The van on the front. You already know where it is going.',photo:''},
+ {id:'cap',name:'Conductor cap',kind:'cap',color:'#3dbba8',print:'t',ugx:45000,kes:1600,sizes:['One size'],text:'Curved peak, adjustable strap, stitched badge.',photo:''},
+ {id:'tote',name:'Tribe tote',kind:'tote',color:'#ffffff',print:'word',ugx:35000,kes:1300,sizes:['One size'],text:'Thick canvas with the full badge on the front.',photo:''},
+ {id:'stick',name:'Sticker pack',kind:'stickers',color:'#12a5e8',print:'',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:''}
+];
+const CREW=[
+ {name:'Aijuka Baby',role:'Artist and creator',ig:'alvinaijuka',photo:''},
+ {name:'Kirikou',role:'Artist and creator',ig:'whoiskirikou',photo:''},
+ {name:'Johnny',role:'Artist and creator',ig:'johnny.n11',photo:''},
+ {name:'Aldo Sav',role:'Creator',ig:'aldo_sav',photo:''},
+ {name:'Mkeen',role:'Creator',ig:'key._nun',photo:''}
+];
+/* ===================== end of the editing block ===================== */
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const live=/^https?:$/.test(location.protocol);   // YouTube only plays inside pages served from a web address
+const V=id=>VIDEOS.find(v=>v.id===id);
+const LOGO='/tribe-wrld/logo.svg';
+const C={n:'#000000',b:'#3dbba8',y:'#12a5e8',r:'#ff9f3c',l:'#fbf3dc',w:'#fff'};
+
+/* ---------- artwork ---------- */
+function scene(kind,seed=0){
+ const f=seed%2?'transform="translate(320 0) scale(-1 1)"':'',p=[[C.n,C.y,C.r],[C.b,C.y,C.w],[C.n,C.r,C.l]][seed%3];let g='';
+ if(kind==='night'){const [bg,a,b]=p;g=`<rect width="320" height="180" fill="${bg}"/><path d="M60 0 10 150h90Z" fill="${a}"/><path d="M160 0 120 150h110Z" fill="${b}"/><path d="M262 0 230 150h80Z" fill="${a}"/>`+Array.from({length:11},(_,i)=>{const x=i*32+(seed*7%14),y=128+((i*37+seed*11)%22);return `<circle cx="${x}" cy="${y}" r="11" fill="${C.n}" stroke="${bg}" stroke-width="2"/><path d="M${x-19} 182v-24q0-16 19-16t19 16v24Z" fill="${C.n}" stroke="${bg}" stroke-width="2"/>`+(i%3===seed%3?`<path d="M${x+12} 152 l10-42" stroke="${C.n}" stroke-width="8" stroke-linecap="round"/>`:'')}).join('')}
+ else if(kind==='food'){const bg=[C.y,C.r,C.l][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><circle cx="170" cy="96" r="98" fill="${C.w}"/><circle cx="170" cy="96" r="76" fill="#eeb567"/>`+[[140,70,13],[196,82,17],[160,122,15],[205,126,9],[122,108,8],[172,52,7]].map(([x,y,r])=>`<ellipse cx="${x+seed%5}" cy="${y}" rx="${r}" ry="${r*.72}" fill="#b8702c"/>`).join('')+`<path d="M28 20v50q0 16 12 16v80M28 20v40M40 20v40M52 20v50q0 16-12 16" stroke="${C.n}" stroke-width="7" fill="none" stroke-linecap="round"/>`}
+ else if(kind==='date'){const bg=[C.r,C.b,C.y][seed%3],c=[C.y,C.w,bg===C.b?C.r:C.n];g=`<rect width="320" height="180" fill="${bg}"/>`+[[70,70,40],[162,92,48],[252,62,38]].map(([x,y,r],i)=>`<path d="M${x} ${y+r}q14 30-6 80" stroke="${C.n}" stroke-width="3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="${r*.86}" ry="${r}" fill="${c[i]}"/><path d="M${x-7} ${y+r+7}h14l-7-10Z" fill="${c[i]}"/><path d="M${x-r*.45} ${y-r*.35}q6-16 18-20" stroke="${bg}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
+ else if(kind==='music'){const bg=[C.b,C.n,C.r][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><circle cx="160" cy="120" r="84" fill="${C.y}"/>`+[72,92,110,126].map((y,i)=>`<rect x="60" y="${y}" width="200" height="${4+i*2}" fill="${bg}"/>`).join('')+`<rect y="140" width="320" height="40" fill="${C.n}"/><g transform="translate(108 100) scale(.088)">${vanShape()}</g>`}
+ else if(kind==='talk'){const bg=[C.l,C.y,C.w][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><path d="M0 0h110L0 130Z" fill="${C.b}"/><path d="M320 180H190L320 40Z" fill="${C.r}"/><rect x="130" y="22" width="60" height="92" rx="30" fill="${C.n}"/><path d="M130 52h60M130 70h60M130 88h60" stroke="${bg}" stroke-width="4"/><path d="M112 78q0 54 48 54t48-54M160 132v34M130 168h60" stroke="${C.n}" stroke-width="8" fill="none" stroke-linecap="round"/>`}
+ else{const bg=[C.y,C.l,C.b][seed%3];g=`<rect width="320" height="180" fill="${bg}"/><path d="M0 130Q60 60 130 118T250 92t70 30v60H0Z" fill="${C.r}"/>`+[[24,52],[66,84],[214,72],[258,44]].map(([x,h])=>`<rect x="${x}" y="${150-h}" width="34" height="${h}" fill="${C.w}"/><path d="M${x+8} ${160-h}v${h-16}M${x+17} ${160-h}v${h-16}M${x+26} ${160-h}v${h-16}" stroke="${C.n}" stroke-width="4" stroke-dasharray="6 6"/>`).join('')+`<rect y="146" width="320" height="34" fill="${C.n}"/><path d="M0 163h320" stroke="${C.y}" stroke-width="4" stroke-dasharray="22 16"/>`}
+ return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g ${kind==='music'?'':f}>${g}</g></svg>`}
+function vanShape(){const chq=Array.from({length:76},(_,i)=>{const c=i%38,r=i/38|0;return (c+r)%2?'':`<rect x="${62+c*28}" y="${268+r*20}" width="28" height="20" fill="${C.b}"/>`}).join('');
+ return `<path d="M60 400V120Q60 66 114 66H862Q912 66 948 104L1056 226Q1132 242 1150 292V396Q1150 424 1122 424H84Q60 424 60 400Z" fill="#fff" stroke="${C.n}" stroke-width="8"/>${chq}
+ <path d="M886 100h16q22 0 40 20l100 112v12H886Z" fill="${C.b}" stroke="${C.n}" stroke-width="8"/>
+ <path d="M874 92v318M612 92v318" stroke="${C.n}" stroke-width="5"/><rect x="826" y="322" width="30" height="9" rx="4" fill="${C.n}"/><rect x="892" y="322" width="30" height="9" rx="4" fill="${C.n}"/>
+ <path d="M1118 300h30v44h-30q-10 0-10-22t10-22Z" fill="${C.y}" stroke="${C.n}" stroke-width="6"/><rect x="54" y="290" width="18" height="58" rx="5" fill="${C.r}" stroke="${C.n}" stroke-width="5"/>
+ <rect x="1080" y="384" width="86" height="26" rx="8" fill="${C.n}"/><rect x="44" y="384" width="80" height="26" rx="8" fill="${C.n}"/>
+ ${[270,960].map(x=>`<circle cx="${x}" cy="424" r="68" fill="${C.n}"/><g class="wheel"><circle cx="${x}" cy="424" r="34" fill="#fff"/><path d="M${x} 394v60M${x-30} 424h60M${x-21} 403l42 42M${x+21} 403l-42 42" stroke="${C.n}" stroke-width="7"/><circle cx="${x}" cy="424" r="9" fill="${C.r}"/></g>`).join('')}`}
+function garment(m){const c=m.color,dark=c==='#000000'||c==='#3dbba8',ink=dark?'#fff':C.n,s=`stroke="${C.n}" stroke-width="5" stroke-linejoin="round"`;
+ const chq=(x,y,w)=>Array.from({length:w*2},(_,i)=>{const a=i%w,b=i/w|0;return (a+b)%2?'':`<rect x="${x+a*12}" y="${y+b*12}" width="12" height="12" fill="${C.b}"/>`}).join('');
+ const T=(x,y,z,t,f=ink)=>`<text x="${x}" y="${y}" font-family="Dela Gothic One" font-size="${z}" text-anchor="middle" fill="${f}">${t}</text>`;
+ const pr=m.print==='chq'?`<image href="${LOGO}" x="109" y="104" width="82" height="82"/>`+chq(90,198,10):m.print==='code'?`<image href="${LOGO}" x="107" y="126" width="86" height="86"/>`+T(150,240,24,'256/254'):m.print==='van'?`<g transform="translate(94 118) scale(.092)">${vanShape()}</g>`+T(150,196,21,'GET IN'):'';
+ let g='';
+ if(m.kind==='tee')g=`<path d="M110 50 60 72 22 128l38 26 20-22v128h140V132l20 22 38-26-38-56-50-22q-12 24-40 24T110 50Z" fill="${c}" ${s}/>${pr}`;
+ if(m.kind==='hoodie')g=`<path d="M106 58 60 78 26 224l36 12 18-66v96h140v-96l18 66 36-12-34-146-46-20Z" fill="${c}" ${s}/><path d="M106 58q-4-36 44-36t44 36q-10 40-44 44-34-4-44-44Z" fill="${c}" stroke="#fff" stroke-width="4"/><path d="M124 58q0-20 26-20t26 20q-6 24-26 26-20-2-26-26Z" fill="${C.y}"/><path d="M134 92v34M166 92v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${pr}`;
+ if(m.kind==='cap')g=`<path d="M52 176q0-100 98-100t98 100Z" fill="${c}" ${s}/><path d="M44 176h212q34 18 26 38-70-22-140-18-70 2-98-20Z" fill="${C.y}" ${s}/><path d="M150 76v52M110 86q-22 40-18 90M190 86q22 40 18 90" stroke="#fff" stroke-width="3" stroke-dasharray="6 5" fill="none"/><circle cx="150" cy="76" r="7" fill="${C.y}"/><image href="${LOGO}" x="115" y="98" width="70" height="70"/>`;
+ if(m.kind==='tote')g=`<path d="M104 104V64q0-32 46-32t46 32v40" fill="none" stroke="${C.n}" stroke-width="10"/><path d="M62 96h176l12 170H50Z" fill="${c}" ${s}/><image href="${LOGO}" x="93" y="108" width="114" height="114"/>${chq(66,230,14)}`;
+ if(m.kind==='stickers')g=`<g transform="rotate(-9 90 90)"><rect x="24" y="44" width="136" height="76" rx="10" fill="${C.b}" stroke="#fff" stroke-width="7"/>${T(92,90,19,'256/254',C.n)}</g><g transform="rotate(8 220 90)"><circle cx="218" cy="92" r="58" fill="#fff"/><image href="${LOGO}" x="166" y="40" width="104" height="104"/></g><g transform="rotate(5 90 210)"><rect x="26" y="160" width="130" height="88" rx="10" fill="${C.y}" stroke="#fff" stroke-width="7"/><g transform="translate(36 176) scale(.09)">${vanShape()}</g></g><g transform="rotate(-7 220 210)"><rect x="166" y="172" width="118" height="62" rx="31" fill="${C.n}" stroke="#fff" stroke-width="7"/>${T(225,211,21,'GET IN','#fff')}</g>`;
+ return `<svg viewBox="0 0 300 285" role="img" aria-label="${esc(m.name)}">${g}</svg>`}
+const pic=m=>m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}">`:garment(m);
+/* ---------- pieces ---------- */
+const art=v=>v.thumb?`<img src="${esc(v.thumb)}" alt="">`:scene(v.kinds[0],VIDEOS.indexOf(v));
+const embed=(v,auto)=>`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${auto?'&autoplay=1':''}" title="${esc(v.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const card=v=>`<li data-embed="${v.id}"><button class="vid" data-play="${v.id}"><div class="screen">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span><span class="dur">${v.len}</span></div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views</p></button></li>`;
+const feature=v=>`<div class="screen">${live?embed(v):`<button class="vid" style="height:100%" data-play="${v.id}" aria-label="Play ${esc(v.title)}">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span></button>`}</div>`;
+let cur='ugx';const money=n=>(cur==='ugx'?'UGX ':'KES ')+n.toLocaleString('en-US');
+const item=m=>`<li class="item"><figure>${pic(m)}</figure><div class="t"><h3>${esc(m.name)}</h3><b>${money(m[cur])}</b></div><p>${esc(m.text)}</p><div class="buy"><select aria-label="Size for ${esc(m.name)}">${m.sizes.map(s=>`<option>${s}</option>`).join('')}</select><button class="btn" data-add="${m.id}">Add to bag</button></div></li>`;
+const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><div><h3>${esc(e.name)}, ${esc(e.city)}</h3><p>${esc(e.text)}</p>${e.sample?'<span class="tag">Sample event</span>':''}</div><div class="act"><a class="btn" href="#/events" data-want="${i}">Join the list</a></div></li>`;
+const field=(n,l,t='text',x='required')=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
+const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
+
+/* ---------- pages ---------- */
+const PAGES={
+'':()=>['THE TriBE WRLD',`
+<div class="hero"><div class="hero-t"><h1>Get in, we’re going out.</h1><div><p class="lede">A crew of five filming the best nights, food and first dates between Kampala and Nairobi.</p><div class="row"><a class="btn" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div></div>
+<div class="vanbox"><svg viewBox="30 0 1150 500" aria-hidden="true"><rect x="330" y="8" width="420" height="56" rx="6" fill="${C.n}"/><text x="540" y="47" font-family="Dela Gothic One" font-size="30" fill="#fff" text-anchor="middle">KAMPALA, NAIROBI</text>${vanShape()}<image href="${LOGO}" x="388" y="246" width="176" height="176"/><text x="680" y="386" font-family="Dela Gothic One" font-size="29" fill="${C.n}">256/254</text></svg>
+${[['7.4%','t2z14ek-oFw'],['28.8%','U_a330Kmjno'],['51.9%','Z0Lws2oBbps']].map(([l,id])=>`<button class="win" style="left:${l}" data-play="${id}">${art(V(id))}<span>${esc({'t2z14ek-oFw':'Summer Tides 2026',U_a330Kmjno:"Nairobi's secret party",Z0Lws2oBbps:'New: Spinny and Friends'}[id])}</span></button>`).join('')}</div><div class="road"></div></div>
+<section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
+<section class="mist"><div class="head"><h2>Fresh off the road</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
+<section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Join a list and you hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
+<section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede">${GOAL.now.toLocaleString('en-US')} people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></section>
+<section><div class="head"><h2>Wear the route</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
+<section class="blue"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>Throwing something worth filming?</h2><p class="lede">Bring the Tribe to your event, launch or restaurant and get a vlog out of it.</p></div><a class="btn y" href="#/brands">Book the crew</a></div></section>`],
+
+watch:()=>['Watch',`<section><div class="feature">${feature(V('Z0Lws2oBbps'))}<div><h2>Latest: Spinny and Friends, Uganda</h2><p class="lede">${esc(V('Z0Lws2oBbps').title)}.</p><div class="row"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div></div></section>
+<section class="mist"><h1 style="font-size:clamp(1.75rem,3.8vw,3.1rem);margin-bottom:22px">Pick your night</h1><div class="chips" role="group" aria-label="Filter videos"><button class="chip" data-kind="" aria-pressed="true">Everything</button>${Object.entries(KINDS).map(([k,l])=>`<button class="chip" data-kind="${k}" aria-pressed="false">${l}</button>`).join('')}</div><ul class="grid" id="vids"></ul><p style="margin-top:36px"><button class="btn" id="more" data-more>Show more videos</button></p></section>`],
+
+events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with us</h1><p class="lede">Parties, live dating shows and screenings hosted by the Tribe.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
+<section class="yel" id="list"><div class="split"><div><h2>Get the date before everyone else</h2><p class="lede" style="margin-top:16px">Pick the event, tell us how many are coming, and we will send you tickets and location when they open.</p></div>
+<form data-form="Event list"><label>Event<select name="Event" id="evt">${opts(EVENTS.map(e=>e.name+', '+e.city))}</select></label><div class="two">${field('Name','Your name')}${field('Phone','WhatsApp number','tel')}</div>${field('People','How many people?','number','min="1" max="20" value="2" required')}<button class="btn">Join the list</button><div class="out"></div></form></div></section>
+<section><div class="head"><h2>Nights we have already filmed</h2><p>Festivals, concerts and fashion shows. If yours is next, <a href="#/brands">book the crew</a>.</p></div><ul class="grid">${['t2z14ek-oFw','Cxrz5uTAogc','Mx1RSX-EuZY','V8z_g91Rv3o','hBcP5F4tnMA','5kUtUuQWysg','U7XOJUPxKTU','QVFcSXIBmzY'].map(V).map(card).join('')}</ul></section>`],
+
+shop:()=>['Shop',`<section><div class="head"><h1>Wear the route</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
+<section class="mist"><div class="split"><h2>How ordering works</h2><div><p class="lede">Fill your bag, choose your size and tell us where you are. The Tribe confirms stock, delivery cost and payment with you directly before anything is charged.</p></div></div></section>`],
+
+crew:()=>['The crew',`<section><div class="head"><h1>Meet the Tribe</h1><p class="lede">Five creators, two capitals, and a channel that has been running since 2019.${SITE.preview&&CREW.some(c=>!c.photo)?' Their portraits go here.':''}</p></div><div class="crew">${CREW.map((c,i)=>`<a class="mate" href="https://www.instagram.com/${c.ig}/" target="_blank" rel="noopener"><div class="pic">${c.photo?`<img src="${esc(c.photo)}" alt="${esc(c.name)}">`:`<span aria-hidden="true">${esc(c.name[0])}</span>`}</div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.role)}<br>@${esc(c.ig)}</p></a>`).join('')}</div></section>
+<section class="dark"><div class="feature">${feature(V('RhKqVjQUwAA'))}<div><h2>See them in action</h2><p class="lede">The crew looks for love in Kenya. It went about as well as you would think.</p></div></div></section>
+<section class="mist"><h2 style="margin-bottom:34px">The road so far</h2><ul class="story"><li><b>2019</b>Starts on YouTube as THE TriBE UG with skits and parodies.</li><li><b>2021</b>Blind dates and music. The Vibe comes out.</li><li><b>2024</b>Kesho drops, and the podcast starts.</li><li><b>2026</b>Now THE TriBE WRLD, on the road from Kampala to Nairobi and Kigali.</li></ul></section>
+<section class="dark"><div class="head"><h2>They make the music too</h2><a class="btn y" href="https://open.spotify.com/album/6Zdsli6exSsI1UjyW4bPTh" target="_blank" rel="noopener">Hear Kesho on Spotify</a></div><ul class="grid">${VIDEOS.filter(v=>v.kinds[0]==='music').map(card).join('')}</ul></section>`],
+
+brands:()=>['Work with us',`<section class="blue"><h1 style="max-width:15ch">Put your event in the group chat.</h1><p class="lede" style="margin:22px 0 28px">The Tribe turns festivals, launches and restaurants into vlogs people in Uganda and Kenya actually watch.</p><a class="btn y" href="#/brands" data-jump="book">Book the crew</a></section>
+<section><ul class="nums"><li><b>1.38M</b>views on YouTube</li><li><b>14.8k</b>YouTube subscribers</li><li><b>39k</b>TikTok followers</li><li><b>746k</b>plays on the top TikTok</li></ul><p class="note" style="margin-top:28px">Public channel figures, checked 29 December 2026.</p></section>
+<section class="yel"><h2 style="margin-bottom:20px">What you can book</h2><ul class="offers"><li><h3>Event vlog</h3><p>The crew comes out, films the night and publishes a full vlog with short clips.</p></li><li><h3>Launch or pop-up</h3><p>Host appearance and coverage for product drops, stores and restaurants.</p></li><li><h3>Before the event</h3><p>Ticket pushes, giveaways and countdown clips on TikTok and Instagram.</p></li><li><h3>Something made together</h3><p>A branded dating show, food challenge or Matatu Sundowns session.</p></li></ul></section>
+<section><div class="head"><h2>See how it looks</h2></div><ul class="grid">${['V8z_g91Rv3o','t2z14ek-oFw','4rAH7Ij3gf0','hBcP5F4tnMA'].map(V).map(card).join('')}</ul></section>
+<section class="mist" id="book"><div class="split"><div><h2>Tell us about it</h2><p class="lede" style="margin-top:16px">Share the date, the place and what you want people to do after watching.</p><p style="margin-top:18px">Prefer email? <a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
+<form data-form="Booking request"><div class="two">${field('Name','Your name')}${field('Company','Company or event')}</div><div class="two">${field('Email','Email','email')}${field('Date','Event date','date','')}</div><div class="two"><label>What do you need?<select name="Service">${opts(['Event vlog','Launch or pop-up','Pre-event promotion','A custom idea'])}</select></label><label>Where?<select name="City">${opts(['Kampala','Nairobi','Kigali','Somewhere else'])}</select></label></div><label>What should happen after people watch?<textarea name="Goal" rows="4" required></textarea></label><button class="btn">Send booking request</button><div class="out"></div></form></div></section>`]
+};
+
+/* ---------- behaviour ---------- */
+/* On a web address each card turns into YouTube's own player as it nears the screen: real thumbnail, plays in place. */
+const eye=live&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;eye.unobserve(e.target);const v=V(e.target.dataset.embed),b=$('.vid',e.target);
+ if(b){const d=document.createElement('div');d.className='vid still';d.innerHTML=`<div class="screen">${embed(v)}</div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views, ${v.len}</p>`;b.replaceWith(d)}}),{rootMargin:'250px'}):null;
+const wake=()=>{if(eye){eye.disconnect();$$('[data-embed]').forEach(e=>eye.observe(e))}};
+let kind='',shown=9;
+function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids').innerHTML=a.slice(0,shown).map(card).join('');$('#more').hidden=a.length<=shown;wake()}
+function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
+ $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
+ $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#links').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');
+ if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
+function play(id){const v=V(id),d=$('#player');d.innerHTML=`<div class="screen">${live?embed(v,1):art(v)+`<div class="offline"><a class="btn" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a></div>`}</div><div class="bar"><h3>${esc(v.title)}</h3><button class="x" data-close>Close</button></div>`;d.showModal()}
+$('#player').addEventListener('close',e=>e.target.innerHTML='');
+let bag=[];try{bag=(JSON.parse(localStorage.getItem('tribe-bag'))||[]).filter(l=>MERCH.some(m=>m.id===l.id)&&l.n>0)}catch(e){}
+const total=()=>bag.reduce((a,l)=>a+l.n*MERCH.find(m=>m.id===l.id)[cur],0);
+function save(){try{localStorage.setItem('tribe-bag',JSON.stringify(bag))}catch(e){}$('#count').textContent=bag.reduce((a,l)=>a+l.n,0)}
+function drawCart(){$('#cart').innerHTML=`<div class="top"><h2>Your bag</h2><button class="x" data-close>Close</button></div>`+(bag.length?bag.map((l,i)=>{const m=MERCH.find(m=>m.id===l.id);return `<div class="line"><div class="th">${pic(m)}</div><div><h3>${esc(m.name)}</h3><span class="note">${esc(l.s)}</span><div class="qty"><button data-q="${i},-1" aria-label="Remove one">-</button><span>${l.n}</span><button data-q="${i},1" aria-label="Add one">+</button></div></div><b>${money(m[cur]*l.n)}</b></div>`}).join('')+`<div class="sum"><span>Total before delivery</span><span>${money(total())}</span></div>
+ <form data-form="Merch order">${field('Name','Your name')}<div class="two">${field('Phone','Phone','tel')}${field('Area','Delivery area')}</div><label>How would you like to pay?<select name="Payment">${opts(cur==='ugx'?['MTN MoMo','Airtel Money','Cash on delivery']:['M-Pesa','Airtel Money','Cash on delivery'])}</select></label><button class="btn">Send order</button><p class="note">Nothing is charged now. The Tribe confirms stock, delivery and payment with you first.</p><div class="out"></div></form>`:`<p>Nothing in here yet.</p><p style="margin-top:18px"><a class="btn" href="#/shop" data-close>Visit the shop</a></p>`)}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t){if(e.target.tagName==='DIALOG')e.target.close();return}const d=t.dataset;
+ if(d.play)play(d.play);
+ if('close' in d)t.closest('dialog').close();
+ if('cart' in d){drawCart();$('#cart').showModal()}
+ if(t.classList.contains('menu')){const o=$('#links').classList.toggle('open');t.setAttribute('aria-expanded',o)}
+ if(d.add){const s=$('select',t.parentNode).value,l=bag.find(x=>x.id===d.add&&x.s===s);l?l.n++:bag.push({id:d.add,s,n:1});save();t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}
+ if(d.q){const [i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);save();drawCart()}
+ if('kind' in d){$$('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b===t));kind=d.kind;shown=9;list()}
+ if('more' in d){shown+=9;list()}
+ if(d.cur){cur=d.cur;$('#main').innerHTML=PAGES.shop()[1];$(`[data-cur=${cur}]`).focus()}
+ if('want' in d){e.preventDefault();const f=()=>{$('#evt').selectedIndex=+d.want;$('#list').scrollIntoView()};if(location.hash==='#/events')f();else{location.hash='#/events';setTimeout(f,80)}}
+ if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView()}
+ if('copy' in d)navigator.clipboard?.writeText($('.msg',t.closest('.out')).textContent).then(()=>t.textContent='Copied',()=>t.textContent='Select the text to copy it')});
+/* Forms write the message and hand it to the visitor's email app. Swap this for a database or payment service later. */
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();const what=f.dataset.form;
+ let body=[...new FormData(f)].filter(x=>x[1]).map(([k,v])=>k+': '+v).join('\n');
+ if(what==='Merch order')body=bag.map(l=>`${l.n} x ${MERCH.find(m=>m.id===l.id).name} (${l.s})`).join('\n')+`\nTotal before delivery: ${money(total())}\n\n`+body;
+ $('.out',f).innerHTML=`<p style="margin-bottom:10px"><b>Your message is ready.</b> Open it in your email app and press send, or copy it.</p><div class="msg">${esc(body)}</div><div class="row" style="margin-top:12px"><a class="btn" href="mailto:${SITE.email}?subject=${encodeURIComponent(what+' from the website')}&body=${encodeURIComponent(body)}">Open email</a><button type="button" class="btn ghost" data-copy>Copy message</button></div>`;
+ $('.out',f).scrollIntoView({block:'nearest'})});
+$$('[data-logo]').forEach(i=>i.src=LOGO);{const l=document.createElement('link');l.rel='icon';l.href=LOGO;document.head.append(l)}
+$('#preview').hidden=!SITE.preview;
+$('#social').innerHTML=Object.entries(SITE.social).map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+addEventListener('hashchange',go);save();go(true);
+</script>
+</body></html>
