@@ -60,7 +60,7 @@ export function PotmVote({ matchId, matchLabel }: { matchId: string; matchLabel:
           pattern="[0-9]*"
           maxLength={2}
           autoComplete="off"
-          placeholder="10"
+          placeholder="No."
           value={num}
           onChange={(e) => setNum(e.target.value.replace(/\D/g, "").slice(0, 2))}
         />

@@ -297,7 +297,7 @@
 /* Matchday albums */
 .album + .album { margin-top: 2rem; }
 .albumTitle { margin: 0 0 0.8rem; font-size: 1.15rem; font-weight: 800; color: inherit; }
-.albumTitle span { font-weight: 500; opacity: 0.75; margin-left: 0.4rem; }
+.albumTitle span { display: block; font-weight: 500; font-size: 0.95rem; opacity: 0.75; margin-top: 0.15rem; }
 .albumGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 @media (min-width: 48rem) { .albumGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; } }
 .albumGrid a { display: block; border-radius: 0.8rem; overflow: hidden; aspect-ratio: 1; }
