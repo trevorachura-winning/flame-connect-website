@@ -48,7 +48,8 @@ const ROUTES = new Set([
   ...SERVICES.map((s) => `/services/${s.slug}`),
   ...ARTICLES.map((a) => `/insights/${a.slug}`),
 ]);
-const CONTENT_PREFIXES = ["/products/", "/services/", "/insights/"];
+// /ballers/go/ pages are generated from every sponsor in content/ballers.ts (dynamicParams off).
+const CONTENT_PREFIXES = ["/products/", "/services/", "/insights/", "/ballers/go/"];
 const ALLOWED_EXTERNAL = [
   "https://github.com/trevorachura-winning/flame-connect-salesos-ai",
   // Uganda's data protection regulator, linked from the privacy notice.
