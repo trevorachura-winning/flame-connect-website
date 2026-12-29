@@ -236,6 +236,11 @@ export default function BallersPage() {
               Flame Connect is an AI Centre of Change in Kampala, helping African organisations put AI and digital tools to work.
               We are proud to stand with {CLUB.name} for a second season, and we built this site for the club.
             </p>
+            <p className={s.copy}>
+              <a className={s.inlineLink} href={`${flame}/insights/field-notes-building-ballers-19-fc-matchday-site`}>
+                Read how we built it
+              </a>
+            </p>
             <div className={s.heroActions}>
               <a className={s.btn} href={`${flame}/assessment`}>Take the free AI assessment</a>
               <a className={s.btnGhost} href={flame}>Visit Flame Connect</a>

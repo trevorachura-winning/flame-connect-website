@@ -735,6 +735,61 @@ export const ARTICLES: Article[] = [
         "What Uganda's Fourth National Development Plan (2025/26 to 2029/30) prioritises, where digital transformation and AI fit, and five practical moves for businesses.",
     },
   },
+  {
+    slug: "field-notes-building-ballers-19-fc-matchday-site",
+    title: "Field notes: building a matchday website for Ballers 19 FC",
+    summary:
+      "We sponsor Ballers 19 FC in the Macos League, and this season we built the club its own website. Here is what we built, the choices behind it, and what any community club can borrow.",
+    category: "Field notes",
+    date: "2026-12-29",
+    readingTime: "5 min read",
+    author: EDITORIAL,
+    sections: [
+      {
+        heading: "Why a club website",
+        paragraphs: [
+          "Flame Connect is the digital partner of Ballers 19 FC, a club in the Macos League, an alumni football league. The club had strong Season 6 posters and an active WhatsApp following, but nowhere permanent to send people. Posters scroll away in a day. A website stays, collects every match and gives the club's sponsors a place to be seen all season.",
+          "We set one rule from the start: everything on the site must be true. No invented fixtures, no made up scores and no player names until the club decides to publish them. Sections that need facts stay politely empty until the facts arrive.",
+        ],
+      },
+      {
+        heading: "What we built",
+        paragraphs: [
+          "The site lives at its own address, ballers.flameconnect.tech, in the club's colours and the same typefaces as its posters. It shows the new kit, the squad and the season campaign, and it credits every partner by name.",
+        ],
+        list: [
+          "A match centre that shows the next fixture with a countdown in Kampala time, the venue with directions, and the latest result with recent form.",
+          "One tap share cards: a matchday or full time image with the crest, the score and every sponsor's logo, sized for WhatsApp Status and Instagram.",
+          "Add to calendar buttons for each match, plus a season calendar fans can subscribe to that updates itself as fixtures are added.",
+          "A sponsor spotlight where each visit to a sponsor is counted, so the club can show partners real numbers at the end of the season.",
+        ],
+      },
+      {
+        heading: "The choices that mattered",
+        paragraphs: [
+          "Phones first. We expect most fans to open the site from a WhatsApp link on an Android phone, often on mobile data. We designed for a 320 pixel screen before anything else, compressed all fifteen season posters to keep the page light, and checked every section at phone width before release.",
+          "Sharing over browsing. Few fans will check a club site every week, but many will pass on a good matchday image. The share cards carry the sponsors' logos into Status updates and group chats, which is where a community club's audience actually is.",
+          "No running costs. Everything works without a database or a paid service. Fixtures, scores and sponsor details live in one simple file, and the site updates itself when that file changes.",
+        ],
+      },
+    ],
+    actions: [
+      "If you run a club or community group, list the three questions your members ask most often and make sure your page answers them in one tap.",
+      "Give sponsors something they can measure, such as counted visits, rather than a logo alone.",
+      "Leave a section empty until you have real information for it. An honest gap builds more trust than filler.",
+    ],
+    limits: [
+      "The site went live at the start of Season 6. We have no results to report yet and will update these notes once the season has data.",
+      "Flame Connect sponsors the club, so we are not a neutral observer.",
+    ],
+    relatedServiceSlug: "digital-communications",
+    sources: [{ label: "Ballers 19 FC website", href: "https://ballers.flameconnect.tech" }],
+    seo: {
+      title: "Field notes: building a matchday website for Ballers 19 FC",
+      description:
+        "How Flame Connect built a phone first matchday site for Ballers 19 FC: match centre, share cards, calendar and sponsor tracking, with no running costs.",
+    },
+  },
 ];
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = [
