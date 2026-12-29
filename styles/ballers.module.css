@@ -31,12 +31,16 @@
 }
 .topBrand { display: flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; }
 .topBrand img { width: 34px; height: auto; }
-.topNav { display: none; gap: 1.4rem; }
-.topNav a { color: rgba(242, 237, 227, 0.85); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.topNav { display: flex; gap: 0.95rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.topNav::-webkit-scrollbar { display: none; }
+.topNav a { color: rgba(242, 237, 227, 0.85); text-decoration: none; font-weight: 600; font-size: 0.82rem; white-space: nowrap; padding: 0.55rem 0; }
 .topNav a:hover { color: #fff; }
+.topBrandName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 40rem) {
   .top { padding: 0.7rem 2rem; }
-  .topNav { display: flex; }
+  .topNav { gap: 1.4rem; }
+  .topNav a { font-size: 0.9rem; }
+  .topBrandName { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
 
 /* Hero */
@@ -53,11 +57,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 20, 51, 0.15) 0%, rgba(11, 20, 51, 0.35) 45%, rgba(11, 20, 51, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(11, 20, 51, 0.2) 0%, rgba(11, 20, 51, 0.55) 40%, rgba(11, 20, 51, 0.92) 62%, rgba(11, 20, 51, 0.98) 100%);
 }
 .heroInner { padding: 6rem 1.25rem 2.5rem; max-width: 72rem; width: 100%; margin: 0 auto; }
 .eyebrow { margin: 0 0 0.6rem; font-weight: 700; font-size: 0.95rem; }
 .eyebrow span { color: #ff8a5c; }
+@media (max-width: 47.99rem) {
+  /* The poster already prints the league line on phones */
+  .eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .wordmark {
   margin: 0;
   color: inherit;
@@ -87,6 +95,7 @@
 }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .heroCrest {
+  display: none;
   position: absolute;
   top: 4.6rem;
   right: 1rem;
@@ -138,7 +147,6 @@
   font-size: clamp(2.2rem, 8vw, 4rem);
   line-height: 1.05;
 }
-.h3 { color: inherit; margin: 0 0 0.4rem; font-size: 1.5rem; font-weight: 800; }
 .script { margin: 0 0 0.8rem; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.05; }
 .lead { margin: 0; max-width: 44rem; font-size: clamp(1.05rem, 3.6vw, 1.35rem); line-height: 1.6; color: var(--b-body); }
 .copy { margin: 0 0 1.6rem; max-width: 42rem; font-size: 1rem; line-height: 1.65; color: var(--b-body); }
@@ -216,7 +224,8 @@
   .band { padding: 5rem 0; }
   .wrap, .heroInner { padding-left: 2rem; padding-right: 2rem; }
   .heroInner { padding-bottom: 4rem; }
-  .heroCrest { right: 2rem; top: 5.5rem; }
+  .heroCrest { display: block; right: 2rem; top: 5.5rem; }
+  .heroShade { background: linear-gradient(180deg, rgba(11, 20, 51, 0.15) 0%, rgba(11, 20, 51, 0.35) 45%, rgba(11, 20, 51, 0.95) 100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
