@@ -89,6 +89,14 @@ section{padding:clamp(52px,8vw,108px) var(--pad)}
 .item .buy{display:flex;gap:8px;margin-top:12px}.item .buy .btn{flex:1;padding:12px}
 select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px solid var(--night);border-radius:6px;padding:11px 12px}
 .item select{width:auto}
+/* paying */
+.box{background:#fff;border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;align-content:start}.box .chips{margin:0}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gifts .chip{padding:12px 4px;font-weight:700}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.ways li{border:2px solid var(--night);border-radius:6px;padding:10px 12px;font-weight:600;line-height:1.3}
+.ways .soon{border-style:dashed;color:#48545c}.ways span{display:block;font-size:.85rem;font-weight:400}
+.btn.wide{width:100%;text-align:center}#tickets .btn.wide{margin-top:18px}#tickets form .btn.wide{margin-top:0}#tickets form{margin-top:18px}#tickets .note{margin-top:10px}
+.act{text-align:right}.price{display:block;margin-bottom:8px;white-space:nowrap}.qty button:disabled{opacity:.35;cursor:default}
+@media(max-width:480px){.gifts{grid-template-columns:1fr 1fr}}@media(max-width:900px){.act{text-align:left}}
 /* crew */
 .crew{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .mate{text-decoration:none;display:block}.mate .pic{aspect-ratio:3/4;border-radius:80px 80px 6px 6px;overflow:hidden;background:var(--yellow)}
@@ -108,8 +116,8 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
 #player{width:min(980px,94vw);border-radius:10px;overflow:hidden}#player .screen{border-radius:0}
 #player .bar{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:16px 20px}
 .offline{position:absolute;inset:0;display:grid;place-items:center}.offline .btn{box-shadow:0 0 0 6px #fff}
-#cart{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);padding:24px;overflow:auto}
-#cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+dialog.side{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);padding:24px;overflow:auto}
+.side .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .x{border:2px solid var(--night);background:#fff;border-radius:6px;padding:7px 13px;font-weight:700}
 .line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--mist)}
 .line .th img{display:block;width:72px;height:72px;object-fit:cover;border-radius:6px}.qty{display:flex;align-items:center;gap:10px;margin-top:6px}.qty button{width:36px;height:36px;border:2px solid var(--night);background:#fff;border-radius:6px;font-weight:700}
@@ -131,11 +139,11 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview" id="preview">Concept preview. Events and merch prices are samples until the Tribe confirms them.</div>
+<div class="preview" id="preview">Concept preview. Events, ticket and merch prices are samples until the Tribe confirms them.</div>
 <header class="nav">
  <a class="logo" href="#/"><img data-logo alt="THE TriBE WRLD home"></a>
  <nav class="links" id="links" aria-label="Main">
-  <a href="#/watch">Watch</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a>
+  <a href="#/watch">Watch</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a><a href="#/donate">Donate</a>
  </nav>
  <button class="icon bag" data-cart aria-label="Open your bag"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 9h18l1.5 16h-21L5 9Z"/><path d="M9.5 12V7.5a4.5 4.5 0 0 1 9 0V12"/></svg><span id="count" hidden>0</span></button>
  <button class="icon menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
@@ -147,7 +155,8 @@ dialog{border:0;padding:0;color:var(--night)}dialog::backdrop{background:rgba(0,
  <ul id="social"></ul>
 </footer>
 <dialog id="player" aria-label="Video player"></dialog>
-<dialog id="cart" aria-label="Your bag"></dialog>
+<dialog id="cart" class="side" aria-label="Your bag"></dialog>
+<dialog id="tickets" class="side" aria-label="Tickets"></dialog>
 
 <script>
 /* =====================================================================
@@ -161,6 +170,15 @@ const SITE={
  email:'Why83not@gmail.com',         // public business email from their TikTok
  social:{YouTube:'https://www.youtube.com/@thetribewrld',TikTok:'https://www.tiktok.com/@thetribewrld',Instagram:'https://www.instagram.com/thetribewrld/','Support the videos':'https://buymesoda.com/AzgVkSSlqUWWWWMrtENk6FSPOL13'}
 };
+/* PAYMENTS. Paste the hosted payment links from the Tribe's own provider account (Flutterwave or Pesapal).
+   Use one link per currency. Empty means that button stays closed and the visitor can send a message instead.
+   Links only: never put an API or secret key in this file. */
+const PAY={
+ donate:{ugx:'',kes:''},
+ sodaKes:'https://buymesoda.com/AzgVkSSlqUWWWWMrtENk6FSPOL13'  // their existing M-Pesa support page
+};
+const METHODS={ugx:['MTN MoMo','Airtel Money','Visa or Mastercard'],kes:['M-Pesa','Visa or Mastercard']};
+const GIFTS={ugx:[5000,10000,20000,50000],kes:[200,500,1000,2000]};
 const GOAL={now:14800,target:100000};    // update as the channel grows
 const KINDS={night:'Parties and concerts',kenya:'Kenya',food:'Food',date:'Dating',music:'Music',talk:'Podcast',city:'Trips'};
 // id, length, title, views (YouTube, 29 Dec 2026), kinds (first one picks the artwork)
@@ -203,10 +221,11 @@ const VIDEOS=[
 ['J7JGjXrkmK8','19:40','A Vibe with the Tribe, episode 2 with Muthoni the Drummer Queen','1.2k','talk'],
 ['Nac2e7IvEnA','54:40','A Vibe with the Tribe, episode 1 with Mike Mungu','2.4k','talk']
 ].map(([id,len,title,views,k])=>({id,len,title,views,kinds:k.split(' '),thumb:''}));
-const EVENTS=[ // sample formats built on their own series; replace with confirmed dates
- {name:'Matatu Sundowns Live',city:'Kampala',date:'Date coming',sample:true,text:'The Afro house mix series, off the screen and onto a dance floor. Golden hour until late.'},
- {name:'Speed Dating Live',city:'Nairobi',date:'Date coming',sample:true,text:'The show you shout at from your sofa, with you in the chair this time.'},
- {name:'Tribegang Watch Party',city:'Kampala',date:'Date coming',sample:true,text:'See the next big vlog before YouTube does, with the people who were in it.'}
+const EVENTS=[ // sample formats built on their own series; replace with confirmed dates and prices.
+ // When tickets open, paste that event's payment link: pay:'https://...'
+ {name:'Matatu Sundowns Live',city:'Kampala',date:'Date coming',sample:true,cur:'ugx',price:30000,pay:'',text:'The Afro house mix series, off the screen and onto a dance floor. Golden hour until late.'},
+ {name:'Speed Dating Live',city:'Nairobi',date:'Date coming',sample:true,cur:'kes',price:1500,pay:'',text:'The show you shout at from your sofa, with you in the chair this time.'},
+ {name:'Tribegang Watch Party',city:'Kampala',date:'Date coming',sample:true,cur:'ugx',price:15000,pay:'',text:'See the next big vlog before YouTube does, with the people who were in it.'}
 ];
 const MERCH=[ // sample products and prices, shown as mockups on stock garment photos
  {id:'tee',name:'Badge tee',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'White cotton tee with the full Tribe badge on the chest.',photo:'/tribe-wrld/images/tee.webp'},
@@ -256,11 +275,30 @@ const embed=(v,auto)=>`<iframe src="https://www.youtube-nocookie.com/embed/${v.i
 const newest=()=>live?`<div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFyFEXLk3vpJVyGlPXkVTb_g&rel=0" title="Latest video from THE TriBE WRLD" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:feature(VIDEOS[0]);
 const card=v=>`<li data-embed="${v.id}"><button class="vid" data-play="${v.id}"><div class="screen">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span><span class="dur">${v.len}</span></div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views</p></button></li>`;
 const feature=v=>`<div class="screen">${live?embed(v):`<button class="vid" style="height:100%" data-play="${v.id}" aria-label="Play ${esc(v.title)}">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span></button>`}</div>`;
-let cur='ugx';const money=n=>(cur==='ugx'?'UGX ':'KES ')+n.toLocaleString('en-US');
+let cur='ugx';const cash=(c,n)=>c.toUpperCase()+' '+n.toLocaleString('en-US'),money=n=>cash(cur,n);
+const ok=u=>/^https:\/\//.test(u||'');
+const methods=(c,open)=>`<ul class="ways">${METHODS[c].map(m=>`<li${open(m)?'':' class="soon"'}>${m}${open(m)?'':'<span>Opening soon</span>'}</li>`).join('')}</ul>`;
 const item=m=>`<li class="item"><figure>${pic(m)}</figure><div class="t"><h3>${esc(m.name)}</h3><b>${money(m[cur])}</b></div><p>${esc(m.text)}</p><div class="buy"><select aria-label="Size for ${esc(m.name)}">${m.sizes.map(s=>`<option>${s}</option>`).join('')}</select><button class="btn" data-add="${m.id}">Add to bag</button></div></li>`;
-const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><div><h3>${esc(e.name)}, ${esc(e.city)}</h3><p>${esc(e.text)}</p>${e.sample?'<span class="tag">Sample event</span>':''}</div><div class="act"><a class="btn" href="#/events" data-want="${i}">Join the list</a></div></li>`;
+const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><div><h3>${esc(e.name)}, ${esc(e.city)}</h3><p>${esc(e.text)}</p>${e.sample?'<span class="tag">Sample event and price</span>':''}</div><div class="act"><b class="price">${cash(e.cur,e.price)}</b><button class="btn" data-tix="${i}">Get tickets</button></div></li>`;
 const field=(n,l,t='text',x='required')=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
 const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
+
+/* ---------- paying ---------- */
+let gift={cur:'ugx',n:20000};
+function donateBox(){const c=gift.cur,link=PAY.donate[c],soda=c==='kes'&&!ok(link)&&ok(PAY.sodaKes),open=ok(link)||soda;
+ return `<div class="chips" role="group" aria-label="Currency"><button class="chip" data-gcur="ugx" aria-pressed="${c==='ugx'}">Uganda, UGX</button><button class="chip" data-gcur="kes" aria-pressed="${c==='kes'}">Kenya, KES</button></div>
+ ${soda?'':`<h3>How much?</h3><div class="gifts" role="group" aria-label="Amount">${GIFTS[c].map(n=>`<button class="chip" data-gift="${n}" aria-pressed="${gift.n===n}">${n.toLocaleString('en-US')}</button>`).join('')}</div>
+ <label>Or another amount in ${c.toUpperCase()}<input id="own" type="number" inputmode="numeric" min="1" step="1" value="${GIFTS[c].includes(gift.n)?'':gift.n||''}"></label>`}
+ <h3>Pay with</h3>${methods(c,m=>ok(link)||soda&&m==='M-Pesa')}
+ ${open?`<a class="btn wide" id="give" href="${esc(link&&ok(link)?link:PAY.sodaKes)}" target="_blank" rel="noopener noreferrer">${soda?'Donate with M-Pesa':'Donate '+cash(c,gift.n)}</a><p class="note">${soda?'Opens the Tribe’s Buy Me a Soda page, where you choose the amount.':'Opens a secure payment page. Check the amount there before you pay.'}</p>`
+ :`<form data-form="Donation">${field('Name','Your name')}${field('Phone','Phone','tel')}<input type="hidden" name="Donation" value="${cash(c,gift.n)}"><button class="btn wide">Offer ${cash(c,gift.n)}</button><p class="note">Online payment in UGX is not open yet. This sends the Tribe a message so they can arrange it with you. Nothing is charged.</p><div class="out"></div></form>`}`}
+let tix={i:0,n:1};
+function ticketBox(){const e=EVENTS[tix.i],open=ok(e.pay)&&!e.sample,t=cash(e.cur,e.price*tix.n);
+ return `<div class="top"><h2>Tickets</h2><button class="x" data-close>Close</button></div><h3>${esc(e.name)}, ${esc(e.city)}</h3><p>${esc(e.date)}</p>
+ <div class="line" style="grid-template-columns:1fr auto"><div><span>${cash(e.cur,e.price)} each</span><div class="qty"><button data-tn="-1" aria-label="Fewer tickets"${tix.n<2?' disabled':''}>-</button><span aria-live="polite">${tix.n}</span><button data-tn="1" aria-label="More tickets"${tix.n>9?' disabled':''}>+</button></div></div><b>${t}</b></div>
+ <h3 style="margin:20px 0 10px">Pay with</h3>${methods(e.cur,()=>open)}
+ ${open?`<a class="btn wide" href="${esc(e.pay)}" target="_blank" rel="noopener noreferrer">Pay for ${tix.n} ticket${tix.n>1?'s':''}</a><p class="note">Opens a secure payment page. Choose ${tix.n} there and check the total, ${t}, before you pay.</p>`
+ :`<form data-form="Ticket reservation"><input type="hidden" name="Event" value="${esc(e.name+', '+e.city)}"><input type="hidden" name="Tickets" value="${tix.n} (${t})">${field('Name','Your name')}${field('Phone','WhatsApp number','tel')}<button class="btn wide">Reserve ${tix.n} ticket${tix.n>1?'s':''}</button><p class="note">${e.sample?'This is a sample event, so nothing is on sale yet.':'Online payment is not open yet.'} Nothing is charged now.</p><div class="out"></div></form>`}`}
 
 /* ---------- pages ---------- */
 const PAGES={
@@ -270,8 +308,8 @@ const PAGES={
 <div class="globe" id="globe"><img src="/tribe-wrld/images/globe.webp" alt="" width="900" height="900"><canvas aria-label="Globe centred on East Africa. Drag to turn it."></canvas><svg aria-hidden="true"></svg>${CITIES.map((c,i)=>`<button class="pin" data-play="${c.play}" data-city="${i}"><b>${c.name}</b><span>${c.note}</span></button>`).join('')}</div></div>
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
 <section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
-<section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Join a list and you hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
-<section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede"><span data-count>${GOAL.now.toLocaleString('en-US')}</span> people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i data-bar style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></section>
+<section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Get tickets or join the list and hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
+<section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede"><span data-count>${GOAL.now.toLocaleString('en-US')}</span> people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i data-bar style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="#/donate">Donate</a></section>
 <section><div class="head"><h2>Wear the WRLD</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
 <section class="blue"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>Throwing something worth filming?</h2><p class="lede">Bring the Tribe to your event, launch or restaurant and get a vlog out of it.</p></div><a class="btn y" href="#/brands">Book the crew</a></div></section>`],
 
@@ -285,6 +323,9 @@ events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with 
 
 shop:()=>['Shop',`<section><div class="head"><h1>Wear the WRLD</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
 <section class="mist"><div class="split"><h2>How ordering works</h2><div><p class="lede">Fill your bag, choose your size and tell us where you are. The Tribe confirms stock, delivery cost and payment with you directly before anything is charged.</p></div></div></section>`],
+
+donate:()=>['Donate',`<section class="yel"><div class="split"><div><h1 style="font-size:clamp(2.3rem,5.4vw,4.6rem)">Keep the camera rolling.</h1><p class="lede" style="margin-top:20px">Donate to THE TriBE and help make the next vlog happen.</p></div><div class="box" id="don">${donateBox()}</div></div></section>
+<section><div class="head"><h2>Other ways to help</h2></div><ul class="offers"><li><h3>Subscribe</h3><p>It is free, and every subscriber moves the Road to 100K.</p><p style="margin-top:12px"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p></li><li><h3>Sponsor a vlog</h3><p>Brands and venues can fund an episode or an event.</p><p style="margin-top:12px"><a class="btn" href="#/brands">Work with us</a></p></li></ul></section>`],
 
 crew:()=>['The crew',`<section><div class="head"><h1>Meet the Tribe</h1><p class="lede">Five creators, two capitals, and a channel that has been running since 2019.${SITE.preview&&CREW.some(c=>!c.photo)?' Their portraits go here.':''}</p></div><div class="crew">${CREW.map((c,i)=>`<a class="mate" href="https://www.instagram.com/${c.ig}/" target="_blank" rel="noopener"><div class="pic">${c.photo?`<img src="${esc(c.photo)}" alt="${esc(c.name)}">`:`<span aria-hidden="true">${esc(c.name[0])}</span>`}</div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.role)}<br>@${esc(c.ig)}</p></a>`).join('')}</div></section>
 <section class="dark"><div class="feature">${feature(V('RhKqVjQUwAA'))}<div><h2>See them in action</h2><p class="lede">The crew looks for love in Kenya. It went about as well as you would think.</p></div></div></section>
@@ -327,12 +368,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.classList.contains('menu')){menu(!$('#links').classList.contains('open'))}
  if(d.add){const s=$('select',t.parentNode).value,l=bag.find(x=>x.id===d.add&&x.s===s);l?l.n++:bag.push({id:d.add,s,n:1});save();t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}
  if(d.q){const [i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);save();drawCart()}
+ if(d.tix){tix={i:+d.tix,n:1};$('#tickets').innerHTML=ticketBox();$('#tickets').showModal()}
+ if(d.tn){tix.n=Math.max(1,Math.min(10,tix.n+ +d.tn));$('#tickets').innerHTML=ticketBox();($(`[data-tn="${d.tn}"]:not(:disabled)`)||$('[data-tn]:not(:disabled)')).focus()}
+ if(d.gcur){gift={cur:d.gcur,n:GIFTS[d.gcur][2]};$('#don').innerHTML=donateBox();$(`[data-gcur=${d.gcur}]`).focus()}
+ if(d.gift){gift.n=+d.gift;$('#don').innerHTML=donateBox();$(`[data-gift="${d.gift}"]`).focus()}
  if('kind' in d){$$('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b===t));kind=d.kind;shown=9;list()}
  if('more' in d){shown+=9;list()}
  if(d.cur){cur=d.cur;$('#main').innerHTML=PAGES.shop()[1];$(`[data-cur=${cur}]`).focus()}
  if('want' in d){e.preventDefault();const f=()=>{$('#evt').selectedIndex=+d.want;$('#list').scrollIntoView()};if(location.hash==='#/events')f();else{location.hash='#/events';setTimeout(f,80)}}
  if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView()}
  if('copy' in d)navigator.clipboard?.writeText($('.msg',t.closest('.out')).textContent).then(()=>t.textContent='Copied',()=>t.textContent='Select the text to copy it')});
+document.addEventListener('change',e=>{if(e.target.id==='own'){const n=Math.floor(+e.target.value);if(n>0){gift.n=n;$('#don').innerHTML=donateBox()}}});
 /* Forms write the message and hand it to the visitor's email app. Swap this for a database or payment service later. */
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();const what=f.dataset.form;
  let body=[...new FormData(f)].filter(x=>x[1]).map(([k,v])=>k+': '+v).join('\n');
