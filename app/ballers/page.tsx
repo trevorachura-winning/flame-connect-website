@@ -12,6 +12,8 @@ import {
 } from "../../content/ballers";
 import { SITE } from "../../lib/site";
 import { whatsappHref } from "../../lib/links";
+import { formatDay, sortFixtures } from "../../lib/ballers-match";
+import { MatchCentre } from "../../components/ballers/MatchCentre";
 import s from "../../styles/ballers.module.css";
 
 /** Club display faces, loaded only on this page. A stylesheet link instead of
@@ -57,16 +59,15 @@ function Gallery({ posters, priorityFirst = false }: { posters: Poster[]; priori
   );
 }
 
-const fmt = (iso: string) =>
-  new Date(`${iso}T12:00:00+03:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Kampala" });
 
 export default function BallersPage() {
   const shareText = `${CLUB.name} is back for ${CLUB.league} ${CLUB.season}. ${BALLERS_ORIGIN}`;
   const share = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   const sponsorChat = whatsappHref(`Hello Flame Connect, I would like to talk about sponsoring ${CLUB.name}.`);
   const flame = SITE.siteUrl;
-  const played = FIXTURES.filter((f) => f.score);
-  const upcoming = FIXTURES.filter((f) => !f.score);
+  const sorted = sortFixtures(FIXTURES);
+  const played = sorted.filter((f) => f.score).reverse();
+  const upcoming = sorted.filter((f) => !f.score);
 
   return (
     <div className={s.site}>
@@ -156,13 +157,21 @@ export default function BallersPage() {
             </div>
           ) : (
             <div className={s.tables}>
+              <MatchCentre
+                fixtures={FIXTURES}
+                sponsors={SPONSORS}
+                club={CLUB.name}
+                league={CLUB.league}
+                season={CLUB.season}
+                origin={BALLERS_ORIGIN}
+              />
               {upcoming.length > 0 && (
                 <table className={s.table}>
                   <caption>Coming up</caption>
                   <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Venue</th></tr></thead>
                   <tbody>
                     {upcoming.map((f) => (
-                      <tr key={f.date + f.opponent}><td>{fmt(f.date)}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.venue ?? "To be confirmed"}</td></tr>
+                      <tr key={f.date + f.opponent}><td>{formatDay(f)}{f.time ? `, ${f.time}` : ""}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.venue ?? "To be confirmed"}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -173,11 +182,17 @@ export default function BallersPage() {
                   <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Score</th></tr></thead>
                   <tbody>
                     {played.map((f) => (
-                      <tr key={f.date + f.opponent}><td>{fmt(f.date)}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.score}</td></tr>
+                      <tr key={f.date + f.opponent}><td>{formatDay(f)}</td><td>{f.home ? "vs" : "at"} {f.opponent}</td><td>{f.score}</td></tr>
                     ))}
                   </tbody>
                 </table>
               )}
+              <p className={s.feed}>
+                <a href={`${BALLERS_ORIGIN.replace(/^https:/, "webcal:")}/ballers/season.ics`}>Subscribe to the season calendar</a>
+                <span>
+                  Apple Calendar and Outlook stay up to date as fixtures are added. In Google Calendar, choose Other calendars, From URL, and paste {BALLERS_ORIGIN}/ballers/season.ics
+                </span>
+              </p>
             </div>
           )}
         </div>
@@ -194,6 +209,12 @@ export default function BallersPage() {
                 <Image src={sp.logo} alt={`${sp.name} logo`} width={sp.width} height={sp.height} />
                 <b>{sp.name}</b>
                 <span>{sp.role}</span>
+                {sp.about && <p className={s.partnerAbout}>{sp.about}</p>}
+                {sp.url && (
+                  <a className={s.partnerLink} href={`/ballers/go/${sp.slug}`} aria-label={`Visit ${sp.name}`}>
+                    Visit
+                  </a>
+                )}
               </li>
             ))}
             <li className={s.partner}>

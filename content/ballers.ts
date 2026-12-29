@@ -45,21 +45,39 @@ export const CAMPAIGN_POSTERS: Poster[] = [
   p("say-less", "Two club members in the new shirts beside the club crest. Say less."),
 ];
 
-export type Sponsor = { name: string; role: string; logo: string; width: number; height: number };
+export type Sponsor = {
+  /** Used in the tracked link /ballers/go/<slug>. Keep it short and stable. */
+  slug: string;
+  name: string;
+  role: string;
+  logo: string;
+  width: number;
+  height: number;
+  /** One or two sentences the sponsor has approved. Leave out until they send it. */
+  about?: string;
+  /** The sponsor's own website or social page. The Visit button shows only when this is set. */
+  url?: string;
+};
 
 export const SPONSORS: Sponsor[] = [
-  { name: "Macos League", role: "The league", logo: "/ballers/logo-macos-league.png", width: 117, height: 102 },
-  { name: "Hypnotic Scents", role: "Shirt sponsor", logo: "/ballers/logo-hypnotic-scents.png", width: 145, height: 80 },
-  { name: "Kayondo Ronnie Jr Foundation", role: "Kit partner", logo: "/ballers/logo-kayondo-foundation.png", width: 135, height: 75 },
+  { slug: "macos-league", name: "Macos League", role: "The league", logo: "/ballers/logo-macos-league.png", width: 117, height: 102 },
+  { slug: "hypnotic-scents", name: "Hypnotic Scents", role: "Shirt sponsor", logo: "/ballers/logo-hypnotic-scents.png", width: 145, height: 80 },
+  { slug: "kayondo-foundation", name: "Kayondo Ronnie Jr Foundation", role: "Kit partner", logo: "/ballers/logo-kayondo-foundation.png", width: 135, height: 75 },
 ];
 
 export type Fixture = {
-  date: string; // ISO date, e.g. "2027-02-06"
+  /** Match day in Kampala, YYYY-MM-DD, e.g. "2027-02-06". */
+  date: string;
+  /** Kick-off in Kampala, 24-hour HH:MM, e.g. "15:00". Leave out while it is to be confirmed. */
+  time?: string;
   opponent: string;
+  /** Ground name as the league writes it. Used for the directions link too. */
   venue?: string;
   home: boolean;
   /** Final score from Ballers 19 FC's side, e.g. "2-1". Leave out until played. */
   score?: string;
+  /** Optional one-line match note after the game, e.g. "Comeback in the second half." */
+  note?: string;
 };
 
 /** Season 6 fixtures. Empty until the league publishes the schedule. */
