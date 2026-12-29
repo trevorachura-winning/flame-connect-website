@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Bodoni_Moda, Playfair_Display } from "next/font/google";
 import {
   BALLERS_ORIGIN,
   CAMPAIGN_POSTERS,
@@ -15,8 +14,10 @@ import { SITE } from "../../lib/site";
 import { whatsappHref } from "../../lib/links";
 import s from "../../styles/ballers.module.css";
 
-const display = Bodoni_Moda({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--b-display" });
-const script = Playfair_Display({ subsets: ["latin"], style: ["italic"], weight: ["400", "500"], variable: "--b-script" });
+/** Club display faces, loaded only on this page. A stylesheet link instead of
+ *  next/font, whose Google loader fails on Bodoni Moda in CI. */
+const FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700..900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap";
 
 const TITLE = `${CLUB.name} | ${CLUB.league} ${CLUB.season}`;
 const DESCRIPTION = `${CLUB.name} is back for ${CLUB.league} ${CLUB.season}. New kit, same corner. Class of Fortune, est. ${CLUB.established}. Digital partner: Flame Connect.`;
@@ -68,7 +69,8 @@ export default function BallersPage() {
   const upcoming = FIXTURES.filter((f) => !f.score);
 
   return (
-    <div className={`${s.site} ${display.variable} ${script.variable}`}>
+    <div className={s.site}>
+      <link rel="stylesheet" href={FONTS_HREF} precedence="default" />
       <header className={s.top}>
         <a href={BALLERS_ORIGIN} className={s.topBrand}>
           <Image src="/ballers/crest.webp" alt="" width={44} height={49} />

@@ -61,7 +61,7 @@
 .wordmark {
   margin: 0;
   color: inherit;
-  font-family: var(--b-display), "Bodoni Moda", Didot, Georgia, serif;
+  font-family: "Bodoni Moda", Didot, Georgia, serif;
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(3.1rem, 15vw, 10rem);
@@ -70,7 +70,7 @@
 }
 .nineteen {
   display: block;
-  font-family: var(--b-script), "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-weight: 500;
   text-transform: none;
@@ -81,7 +81,7 @@
 }
 .heroLine {
   margin: 0.9rem 0 1.4rem;
-  font-family: var(--b-script), "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-size: clamp(1.6rem, 6vw, 2.6rem);
 }
@@ -132,14 +132,14 @@
 .h2 {
   margin: 0 0 0.8rem;
   color: inherit;
-  font-family: var(--b-script), "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-weight: 500;
   font-size: clamp(2.2rem, 8vw, 4rem);
   line-height: 1.05;
 }
 .h3 { color: inherit; margin: 0 0 0.4rem; font-size: 1.5rem; font-weight: 800; }
-.script { margin: 0 0 0.8rem; font-family: var(--b-script), "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.05; }
+.script { margin: 0 0 0.8rem; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.05; }
 .lead { margin: 0; max-width: 44rem; font-size: clamp(1.05rem, 3.6vw, 1.35rem); line-height: 1.6; color: var(--b-body); }
 .copy { margin: 0 0 1.6rem; max-width: 42rem; font-size: 1rem; line-height: 1.65; color: var(--b-body); }
 .navy .copy, .flame .copy { color: rgba(242, 237, 227, 0.82); }
