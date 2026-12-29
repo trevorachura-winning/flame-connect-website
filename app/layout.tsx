@@ -60,10 +60,26 @@ const RIBBON =
         linkText: "Get early access",
       };
 
+const INTRO_SCRIPT = `(function(){var d=document.documentElement;try{var h=location.hostname,p=location.pathname;if(h.indexOf("ballers.")===0||p.indexOf("/ballers")===0||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("fc-intro"))return;sessionStorage.setItem("fc-intro","1");d.classList.add("intro-on");var onKey=function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")skip()};var done=function(){d.classList.remove("intro-on","intro-out");document.removeEventListener("keydown",onKey)};var t=setTimeout(done,3050);var skip=function(){if(!d.classList.contains("intro-on"))return;clearTimeout(t);d.classList.add("intro-out");setTimeout(done,260)};document.addEventListener("keydown",onKey);document.addEventListener("click",function(e){var el=document.getElementById("fc-intro");if(el&&e.target instanceof Node&&el.contains(e.target))skip()})}catch(e){d.classList.remove("intro-on")}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        {/* Logo intro switch. Runs before the overlay is parsed: plays once per
+            visit on the main site, never on the Ballers site or for reduced motion. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <div id="fc-intro" className="fc-intro" aria-hidden="true">
+          <div className="fc-intro__logo">
+            <span className="fc-intro__glow" />
+            <span className="fc-intro__spin">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/flame-connect-intro.webp" alt="" width={640} height={252} fetchPriority="high" />
+            </span>
+          </div>
+          <p className="fc-intro__line">Digitizing Africa.</p>
+          <span className="fc-intro__bar" />
+        </div>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
