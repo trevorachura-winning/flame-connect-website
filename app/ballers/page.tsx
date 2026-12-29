@@ -74,7 +74,7 @@ export default function BallersPage() {
       <header className={s.top}>
         <a href={BALLERS_ORIGIN} className={s.topBrand}>
           <Image src="/ballers/crest.webp" alt="" width={44} height={49} />
-          <span>{CLUB.name}</span>
+          <span className={s.topBrandName}>{CLUB.name}</span>
         </a>
         <nav aria-label="Ballers 19 FC" className={s.topNav}>
           <a href="#kit">Kit</a>
@@ -228,7 +228,7 @@ export default function BallersPage() {
       <section className={`${s.band} ${s.cream}`} aria-labelledby="gi-h">
         <div className={`${s.wrap} ${s.involved}`}>
           <div>
-            <h2 id="gi-h" className={s.h3}>Back the club</h2>
+            <h2 id="gi-h" className={s.h2}>Back the club</h2>
             <p className={s.copy}>Share the season with friends, or put your brand on the kit next season.</p>
           </div>
           <div className={s.heroActions}>
