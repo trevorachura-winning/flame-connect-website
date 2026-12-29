@@ -78,7 +78,20 @@ export type Fixture = {
   score?: string;
   /** Optional one-line match note after the game, e.g. "Comeback in the second half." */
   note?: string;
+  /** Set true after the final whistle to open the player of the match vote (by shirt number). */
+  votingOpen?: boolean;
+  /** Shirt number fans voted player of the match. Add once voting closes. */
+  playerOfTheMatch?: number;
+  /** Match photos in public/ballers/matches/. Only photos the club has cleared for publishing. */
+  photos?: { src: string; alt: string }[];
 };
+
+/**
+ * Replica kit interest form. Keep false until the club confirms it will take
+ * orders: switching it on tells fans that replica shirts are planned.
+ */
+export const KIT_INTEREST_OPEN = false;
+export const KIT_SIZES = ["S", "M", "L", "XL", "XXL", "3XL"] as const;
 
 /** Season 6 fixtures. Empty until the league publishes the schedule. */
 export const FIXTURES: Fixture[] = [];

@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/privacy",
 });
 
-const LAST_UPDATED = "2026-11-21";
+const LAST_UPDATED = "2026-12-29";
 
 export default function PrivacyPage() {
   const updated = new Date(LAST_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -80,6 +80,14 @@ export default function PrivacyPage() {
               <Link href="/contact">contact page</Link>.
             </li>
             <li>
+              <b>Ballers 19 FC club website.</b> We run ballers.flameconnect.tech as the club&rsquo;s
+              digital partner. If you vote for a player of the match, we receive only the match and
+              the shirt number you chose; your browser remembers that you voted so you are not asked
+              again. If the replica kit interest list is open and you join it, we receive your name,
+              phone number, shirt choice, size and quantity, and share them with the club only so it
+              can contact you about kit orders. Both are sent to our inbox through FormSubmit.
+            </li>
+            <li>
               <b>Technical information.</b> Like most websites, our hosting provider automatically
               processes basic technical data, such as your IP address, browser type, device and the pages
               you request, to deliver the site securely and reliably.
@@ -117,7 +125,7 @@ export default function PrivacyPage() {
           <p>
             We do not sell personal information. We share it only with trusted service providers
             who help us operate, such as website hosting, email and messaging services and our form
-            delivery service (FormSubmit, for the contact form, the AI readiness assessment and robot contact requests), and
+            delivery service (FormSubmit, for the contact form, the AI readiness assessment, robot contact requests and the Ballers 19 FC club forms), and
             only as far as those services need; with professional advisers where necessary; or
             where required by law. When you contact us by WhatsApp or email, those services also
             process your messages under their own privacy terms.
