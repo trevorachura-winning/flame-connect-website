@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { load } from "../assistant/run-index.mjs";
 
 const M = load("lib/ballers-match.ts");
@@ -86,4 +86,15 @@ test("fan features stay honest and minimal", () => {
   const privacy = readFileSync("app/privacy/page.tsx", "utf8");
   assert.match(privacy, /Ballers 19 FC club website/);
   assert.match(privacy, /Ballers 19 FC club forms/);
+});
+
+test("last season photos exist, are light and credited", () => {
+  assert.ok(B.LAST_SEASON_PHOTOS.length >= 8);
+  for (const ph of B.LAST_SEASON_PHOTOS) {
+    const f = `public${ph.src}`;
+    assert.ok(existsSync(f), f);
+    assert.ok(statSync(f).size < 250_000, `${f} too heavy`);
+    assert.ok(ph.alt.length > 30, `${f} needs descriptive alt text`);
+  }
+  assert.match(readFileSync("app/ballers/page.tsx", "utf8"), /Photos: \{CLUB\.league\}/);
 });
