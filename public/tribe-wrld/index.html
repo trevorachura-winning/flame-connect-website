@@ -89,6 +89,21 @@ section{padding:clamp(52px,8vw,108px) var(--pad)}
 .item .buy{display:flex;gap:8px;margin-top:12px}.item .buy .btn{flex:1;padding:12px}
 select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px solid var(--night);border-radius:6px;padding:11px 12px}
 .item select{width:auto}
+/* the vote */
+.band-run .lede,.split h2+.lede,.feature h2+.lede,.picks{margin-top:14px}
+.rivals{display:flex;gap:0;margin-top:34px;height:clamp(230px,34vw,440px);border-radius:10px;overflow:hidden}
+.rivals button{flex:1;border:0;color:#000;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(16px,2.4vw,34px);text-align:left;transition:flex .5s cubic-bezier(.2,.8,.2,1);min-width:0;overflow:hidden}
+.side-ug{background:var(--yellow)}.side-ke{background:var(--red)}
+.rivals b{font:400 clamp(3.4rem,14vw,12rem)/.86 var(--display);letter-spacing:-.04em}.rivals span{font-weight:700;font-size:clamp(1rem,1.6vw,1.35rem);margin-top:12px;white-space:nowrap}
+.rivals button:hover{flex:1.18}.has-ug .side-ug,.has-ke .side-ke{flex:1.9}.has-ug .side-ke b,.has-ke .side-ug b{opacity:.35}
+.rivals button:focus-visible{outline:5px solid #000;outline-offset:-9px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.steps span{border:2px solid var(--night);border-radius:6px;padding:6px 12px;font-weight:600;color:#48545c}.steps .on{background:var(--night);color:#fff}.steps .ok{background:var(--teal);color:#000}
+.ballot{scroll-margin-top:90px;min-height:420px}.ballot h2:focus{outline:0}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}.picks button{border:4px solid var(--night);background:#fff;border-radius:10px;min-height:clamp(120px,17vw,230px);padding:22px;text-align:left;display:flex;align-items:flex-end;font:400 clamp(1.25rem,2.1vw,1.9rem)/1.12 var(--display)}
+.picks button:hover{background:var(--yellow)}.picks button:active{transform:scale(.98)}
+#poster{width:100%;max-width:440px;height:auto;border-radius:10px;justify-self:center}.shop.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),420px))}
+.tick{display:flex;align-items:center;gap:10px}.tick input{width:22px;height:22px}
+@media(max-width:700px){.picks{grid-template-columns:1fr}.picks button{min-height:96px;align-items:center}}
 /* paying */
 .box{background:#fff;border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;align-content:start}.box .chips{margin:0}
 .gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gifts .chip{padding:12px 4px;font-weight:700}
@@ -128,7 +143,7 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100v
  .hero{grid-template-columns:1fr;padding:36px 0 0}.hero-t{padding:0 var(--pad)}.globe{width:112%;max-width:640px;margin:-14px -6% 0}.pin{padding:5px 9px;font-size:.9rem}.pin span{font-size:.75rem}
  .crew{grid-template-columns:repeat(2,1fr)}.feature,.split,.offers{grid-template-columns:1fr}.nums,.story{grid-template-columns:1fr 1fr}
  .ticket{grid-template-columns:92px 1fr;gap:16px;padding-right:16px}.ticket .stub{font-size:.9rem;grid-row:span 2}.ticket .act{padding:0 0 18px}}
-@media(max-width:720px){
+@media(max-width:860px){
  .latest{grid-template-columns:1fr;padding:0 0 22px;gap:18px}.latest .screen{border-radius:0}.latest>div:last-child{padding:0 var(--pad);display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}.latest p{margin:4px 0 0;font-size:1rem;grid-row:2}.latest .btn{grid-row:1/3;grid-column:2}
  .nav{gap:6px}.bag{margin-left:auto}.nav .menu{display:grid}
  .links{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 100%);min-height:70vh;margin:0;padding:26px var(--pad);background:#000;flex-direction:column;gap:4px}
@@ -143,7 +158,7 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100v
 <header class="nav">
  <a class="logo" href="#/"><img data-logo alt="THE TriBE WRLD home"></a>
  <nav class="links" id="links" aria-label="Main">
-  <a href="#/watch">Watch</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a><a href="#/donate">Donate</a>
+  <a href="#/watch">Watch</a><a href="#/vote">Vote</a><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/crew">The crew</a><a href="#/brands">Work with us</a><a href="#/donate">Donate</a>
  </nav>
  <button class="icon bag" data-cart aria-label="Open your bag"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 9h18l1.5 16h-21L5 9Z"/><path d="M9.5 12V7.5a4.5 4.5 0 0 1 9 0V12"/></svg><span id="count" hidden>0</span></button>
  <button class="icon menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
@@ -233,13 +248,22 @@ const MERCH=[ // sample products and prices, shown as mockups on stock garment p
  {id:'wrld',name:'WRLD tee',ugx:60000,kes:2200,sizes:['S','M','L','XL'],text:'Black tee with our side of the globe on the back.',photo:'/tribe-wrld/images/wrldtee.webp'},
  {id:'cap',name:'Tribe cap',ugx:45000,kes:1600,sizes:['One size'],text:'Flat peak, five panels, badge up front.',photo:'/tribe-wrld/images/cap.webp'},
  {id:'tote',name:'Tribe tote',ugx:35000,kes:1300,sizes:['One size'],text:'Natural canvas with the full badge on the front.',photo:'/tribe-wrld/images/tote.webp'},
- {id:'stick',name:'Sticker pack',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:'/tribe-wrld/images/stickers.webp'}
+ {id:'stick',name:'Sticker pack',ugx:10000,kes:400,sizes:['Pack of 4'],text:'For laptops, helmets and the back of a boda.',photo:'/tribe-wrld/images/stickers.webp'},
+ {id:'t256',name:'Team Uganda tee',ugx:65000,kes:2400,sizes:['S','M','L','XL'],text:'For the 256 side. Limited to one round of the vote.',photo:'/tribe-wrld/images/team256.webp'},
+ {id:'t254',name:'Team Kenya tee',ugx:65000,kes:2400,sizes:['S','M','L','XL'],text:'For the 254 side. Limited to one round of the vote.',photo:'/tribe-wrld/images/team254.webp'}
 ];
 const CITIES=[ // pins on the globe; each one plays a video
  {name:'Kampala',note:"Makerere University<br>48 hours in Africa's biggest university",lat:.33,lon:32.57,play:'7K_zgIh-5Nc',dx:-.3,dy:-.32},
  {name:'Nairobi',note:'The 130k party',lat:-1.29,lon:36.82,play:'U_a330Kmjno',dx:.2,dy:-.12},
  {name:'Kigali',note:'48 hours in Rwanda',lat:-1.95,lon:30.06,play:'NAm7FDV7ITM',dx:-.3,dy:.2}
 ];
+// The monthly vote. Change the id to start a new round; everyone can then vote again.
+// These options are samples. counted:false shows it as a practice round.
+const ROUND={id:'practice-1',counted:false,
+ challenge:{ask:'Pick the challenge',said:'Challenge',options:['Survive 24 hours on pocket change','Swap lives with a boda rider','Last one to leave the dance floor']},
+ city:{ask:'Pick the city',said:'City',options:['Kampala','Nairobi','Kigali']},
+ forfeit:{ask:'Pick the loser’s forfeit',said:'Forfeit',options:['Wear the rival jersey for a week','Karaoke solo in a full bar','Serve street food for a day']}};
+const SIDES={ug:{name:'Team Uganda',code:'256',tee:'t256'},ke:{name:'Team Kenya',code:'254',tee:'t254'}};
 const CREW=[
  {name:'Aijuka Baby',role:'Artist and creator',ig:'alvinaijuka',photo:''},
  {name:'Kirikou',role:'Artist and creator',ig:'whoiskirikou',photo:''},
@@ -283,6 +307,28 @@ const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><d
 const field=(n,l,t='text',x='required')=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
 const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
 
+/* ---------- the vote ---------- */
+const VKEY='tribe-vote-'+ROUND.id,STEPS=['challenge','city','forfeit'];
+let me={side:'',done:false};try{const v=JSON.parse(localStorage.getItem(VKEY));if(v&&(v.side===''||SIDES[v.side]))me=v}catch(e){}
+const keep=()=>{try{localStorage.setItem(VKEY,JSON.stringify(me))}catch(e){}};
+const rivals=()=>`<div class="rivals${me.side?' has-'+me.side:''}" role="group" aria-label="Pick your side">${Object.entries(SIDES).map(([k,v])=>`<button class="side-${k}" data-side="${k}" aria-pressed="${me.side===k}"><b>${v.code}</b><span>${v.name}</span></button>`).join('')}</div>`;
+function ballot(){if(!me.side)return '<h2>Pick a side first</h2><p class="lede" style="margin-top:12px">256 or 254. Not from either? Adopt one.</p>';
+ const at=STEPS.find(k=>!me[k]);
+ if(at){const q=ROUND[at],n=STEPS.indexOf(at)+1;return `<div class="steps">${STEPS.map(k=>`<span class="${me[k]?'ok':k===at?'on':''}">${me[k]?esc(me[k]):ROUND[k].said}</span>`).join('')}</div><h2 id="ask" tabindex="-1">${q.ask}</h2><p class="meta">Question ${n} of ${STEPS.length}</p><div class="picks">${q.options.map(o=>`<button data-pick="${esc(o)}">${esc(o)}</button>`).join('')}</div>${n>1?'<p style="margin-top:22px"><button class="btn ghost" data-back>Go back</button></p>':''}`}
+ return `<div class="feature"><canvas id="poster" width="1080" height="1350" role="img" aria-label="${esc(line())}"></canvas><div><h2 id="ask" tabindex="-1">That’s your episode.</h2><p class="lede">${esc(line())}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(line()+' Now you pick: '+(live?location.href.split('#')[0]:'https://www.flameconnect.tech/tribe-wrld')+'#/vote')}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn ghost" data-save>Save the poster</button><button class="btn ghost" data-redo>Change my picks</button></div><p class="note" style="margin-top:18px">${ROUND.counted?'Your vote is in.':'Practice round: your picks are saved on this device only and are not counted.'}</p></div></div>`}
+const line=()=>`${SIDES[me.side].name}: ${me.challenge} in ${me.city}. Loser’s forfeit: ${me.forfeit.toLowerCase()}.`;
+async function poster(){const c=$('#poster');if(!c)return;const x=c.getContext('2d'),ug=me.side==='ug',a=ug?'#12a5e8':'#ff9f3c';
+ try{await Promise.all([document.fonts.load('80px "Dela Gothic One"'),document.fonts.load('600 40px "Onest Variable"')])}catch(e){}
+ const im=new Image();im.src=LOGO;try{await im.decode()}catch(e){}if(!c.isConnected)return;
+ x.fillStyle=a;x.fillRect(0,0,1080,1350);x.fillStyle='rgba(0,0,0,.13)';x.font='640px "Dela Gothic One"';x.textAlign='center';x.fillText(SIDES[me.side].code,540,760,1240);
+ if(im.naturalWidth||im.complete)x.drawImage(im,60,56,210,203);
+ x.fillStyle='#000';x.textAlign='right';x.font='46px "Dela Gothic One"';x.fillText(SIDES[me.side].name,1020,175);
+ x.textAlign='left';const wrap=(t,size,y,max)=>{x.font=`${size}px "Dela Gothic One"`;let l='';const L=[];for(const w of t.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>max&&l){L.push(l);l=w}else l=n}L.push(l);L.forEach((q,i)=>x.fillText(q,60,y+i*size*1.08));return y+(L.length-1)*size*1.08};
+ const y=wrap(me.challenge,104,430,960);x.font='70px "Dela Gothic One"';x.fillText('in '+me.city,60,y+118);
+ x.fillStyle='#000';x.fillRect(0,1010,1080,340);x.fillStyle='#fbf3dc';x.font='600 38px "Onest Variable"';x.fillText('Loser has to',60,1085);x.fillStyle=a;const z=wrap(me.forfeit,54,1155,960);x.fillStyle='#fbf3dc';x.font='600 34px "Onest Variable"';x.fillText('You run the WRLD',60,1300);
+}
+const redraw=f=>{const b=$('#ballot');if(!b)return;b.innerHTML=ballot();poster();if(f)$('#ask')?.focus({preventScroll:true})};
+
 /* ---------- paying ---------- */
 let gift={cur:'ugx',n:20000};
 function donateBox(){const c=gift.cur,link=PAY.donate[c],soda=c==='kes'&&!ok(link)&&ok(PAY.sodaKes),open=ok(link)||soda;
@@ -307,6 +353,7 @@ const PAGES={
 <div class="hero dark"><div class="hero-t"><h1>Are you looking for somewhere to belong?</h1><p class="lede">Welcome to THE TriBE. Content creators, 256/254.</p><div class="row"><a class="btn y" href="#/watch">Watch the vlogs</a><a class="btn ghost" href="#/events">See events</a></div></div>
 <div class="globe" id="globe"><img src="/tribe-wrld/images/globe.webp" alt="" width="900" height="900"><canvas aria-label="Globe centred on East Africa. Drag to turn it."></canvas><svg aria-hidden="true"></svg>${CITIES.map((c,i)=>`<button class="pin" data-play="${c.play}" data-city="${i}"><b>${c.name}</b><span>${c.note}</span></button>`).join('')}</div></div>
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
+<section class="band-run"><h2>You run the WRLD.</h2><p class="lede">Pick a side. Choose the next challenge, the city and the forfeit.</p>${rivals()}</section>
 <section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
 <section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Get tickets or join the list and hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
 <section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede"><span data-count>${GOAL.now.toLocaleString('en-US')}</span> people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i data-bar style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="#/donate">Donate</a></section>
@@ -323,6 +370,12 @@ events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with 
 
 shop:()=>['Shop',`<section><div class="head"><h1>Wear the WRLD</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
 <section class="mist"><div class="split"><h2>How ordering works</h2><div><p class="lede">Fill your bag, choose your size and tell us where you are. The Tribe confirms stock, delivery cost and payment with you directly before anything is charged.</p></div></div></section>`],
+
+vote:()=>['You run the WRLD',`<section class="band-run"><h1 style="font-size:clamp(2.5rem,7vw,6rem)">You run the WRLD.</h1><p class="lede">Pick a side, then build the next episode. The Tribe films what wins.</p>${ROUND.counted?'':'<p class="tag" style="margin-top:16px">Practice round with sample options. Votes are not counted yet.</p>'}${rivals()}</section>
+<section id="ballot" class="ballot">${ballot()}</section>
+<section class="mist"><div class="head"><h2>Wear your side</h2><p>One tee per side, on sale for one round only.</p></div><ul class="shop pair">${['t256','t254'].map(id=>item(MERCH.find(m=>m.id===id))).join('')}</ul></section>
+<section class="dark"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>The Final: Kampala vs Nairobi</h2><p class="lede" style="margin-top:14px">Where this could end up: both sides on one football pitch, for charity. It is an idea for now, with no date yet.</p></div><a class="btn y" href="#/brands">Sponsor the match</a></div></section>
+<section><div class="split"><div><h2>Get on the show</h2><p class="lede" style="margin-top:16px">Speed dating, challenges, street quizzes. Tell the Tribe why it should be you.</p></div><form data-form="Casting application"><div class="two">${field('Name','Your name')}${field('Phone','WhatsApp number','tel')}</div><div class="two"><label>Your side<select name="Side">${opts(['Team Uganda','Team Kenya'])}</select></label><label>What for?<select name="Show">${opts(['Speed dating','A challenge','Street quiz'])}</select></label></div><label>Why you?<textarea name="Why" rows="3" required></textarea></label><label class="tick"><input type="checkbox" name="Over 18" value="Yes" required> I am 18 or over</label><button class="btn">Send application</button><div class="out"></div></form></div></section>`],
 
 donate:()=>['Donate',`<section class="yel"><div class="split"><div><h1 style="font-size:clamp(2.3rem,5.4vw,4.6rem)">Keep the camera rolling.</h1><p class="lede" style="margin-top:20px">Donate to THE TriBE and help make the next vlog happen.</p></div><div class="box" id="don">${donateBox()}</div></div></section>
 <section><div class="head"><h2>Other ways to help</h2></div><ul class="offers"><li><h3>Subscribe</h3><p>It is free, and every subscriber moves the Road to 100K.</p><p style="margin-top:12px"><a class="btn" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p></li><li><h3>Sponsor a vlog</h3><p>Brands and venues can fund an episode or an event.</p><p style="margin-top:12px"><a class="btn" href="#/brands">Work with us</a></p></li></ul></section>`],
@@ -350,7 +403,7 @@ function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids
 const menu=o=>{$('#links').classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('.menu').focus()}});
 function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
- $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();counters();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
+ $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();counters();poster();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
  $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  menu(false);
  if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
@@ -368,6 +421,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.classList.contains('menu')){menu(!$('#links').classList.contains('open'))}
  if(d.add){const s=$('select',t.parentNode).value,l=bag.find(x=>x.id===d.add&&x.s===s);l?l.n++:bag.push({id:d.add,s,n:1});save();t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}
  if(d.q){const [i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);save();drawCart()}
+ if(d.side){const at=location.hash==='#/vote';if(me.side!==d.side){me.side=d.side;keep()}
+  $$('.rivals').forEach(el=>{el.className='rivals has-'+me.side;$$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===me.side))});
+  if(at){redraw();setTimeout(()=>$('#ballot').scrollIntoView(),450)}else setTimeout(()=>location.hash='#/vote',550)}
+ if(d.pick){me[STEPS.find(k=>!me[k])]=d.pick;keep();redraw(true)}
+ if('back' in d){me[[...STEPS].reverse().find(k=>me[k])]='';keep();redraw(true)}
+ if('redo' in d){STEPS.forEach(k=>me[k]='');keep();redraw(true)}
+ if('save' in d)$('#poster').toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='my-tribe-episode.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)});
  if(d.tix){tix={i:+d.tix,n:1};$('#tickets').innerHTML=ticketBox();$('#tickets').showModal()}
  if(d.tn){tix.n=Math.max(1,Math.min(10,tix.n+ +d.tn));$('#tickets').innerHTML=ticketBox();($(`[data-tn="${d.tn}"]:not(:disabled)`)||$('[data-tn]:not(:disabled)')).focus()}
  if(d.gcur){gift={cur:d.gcur,n:GIFTS[d.gcur][2]};$('#don').innerHTML=donateBox();$(`[data-gcur=${d.gcur}]`).focus()}
