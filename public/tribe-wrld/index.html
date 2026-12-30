@@ -314,11 +314,12 @@ const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><d
 const field=(n,l,t='text',x='required')=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
 const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
 
-/* ---------- new uploads: /tribe-wrld/latest reads the channel's public feed ---------- */
+/* ---------- new uploads: a small Neon function reads the channel's public YouTube feed ---------- */
+const FEED='https://br-aged-water-bgq9ksd8-latest.compute.c-9.eu-central-1.aws.neon.tech/';
 let fresh=['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'];   // shown until the feed answers, or if it cannot
 const short=n=>n<1000?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'k':(n/1e6).toFixed(2)+'M';
-async function uploads(){if(!live)return;try{const a=(await(await fetch('/tribe-wrld/latest')).json()).videos;if(!a.length)return;
- const add=[];for(const v of a){const o=V(v.id);if(o){if(v.views)o.views=short(v.views)}else add.push({id:v.id,title:v.title,len:'',views:short(v.views||0),kinds:[],thumb:''})}
+async function uploads(){if(!live)return;try{const a=(await(await fetch(FEED)).json()).videos;if(!a.length)return;
+ const add=[];for(const v of a){const o=V(v.id);if(o){if(v.views)o.views=short(v.views)}else add.push({id:v.id,title:v.title.replace(/\s*[-|]\s*THE TriBE WRLD\s*$/i,''),len:'',views:short(v.views||0),kinds:[],thumb:''})}
  VIDEOS.unshift(...add);
  const next=a.slice(1,5).map(v=>v.id),same=next.join()===fresh.join();if(next.length===4)fresh=next;   // the newest one is already in the banner
  if($('#fresh')&&!same){$('#fresh').innerHTML=fresh.map(V).map(card).join('');wake()}
