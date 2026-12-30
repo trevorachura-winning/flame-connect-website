@@ -97,6 +97,9 @@ select,input,textarea{width:100%;background:#fff;color:var(--night);border:2px s
 .rivals b{font:400 clamp(3.4rem,14vw,12rem)/.86 var(--display);letter-spacing:-.04em}.rivals span{font-weight:700;font-size:clamp(1rem,1.6vw,1.35rem);margin-top:12px;white-space:nowrap}
 .rivals button:hover{flex:1.18}.has-ug .side-ug,.has-ke .side-ke{flex:1.9}.has-ug .side-ke b,.has-ke .side-ug b{opacity:.35}
 .rivals button:focus-visible{outline:5px solid #000;outline-offset:-9px}
+.score{max-width:none;margin-top:22px;min-height:62px;font-weight:600}.tug{height:20px;border-radius:10px;overflow:hidden;background:#ff9f3c}.tug i{display:block;height:100%;background:#12a5e8;border-right:4px solid #000;transition:width .8s cubic-bezier(.2,.8,.2,1)}.score .marks{margin-top:10px}
+#results h3{margin:52px 0 20px}.res{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.res h4{margin-bottom:10px;font-weight:600;color:#48545c}.res p{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:14px;max-width:none}.res i{grid-column:1/-1;height:8px;min-width:4px;border-radius:4px;background:#b9c4ca}.res .mine i{background:var(--teal)}.res .mine span{font-weight:700}@media(max-width:760px){.res{grid-template-columns:1fr;gap:22px}}
+.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;color:inherit;cursor:pointer}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.steps span{border:2px solid var(--night);border-radius:6px;padding:6px 12px;font-weight:600;color:#48545c}.steps .on{background:var(--night);color:#fff}.steps .ok{background:var(--teal);color:#000}
 .ballot{scroll-margin-top:90px;min-height:420px}.ballot h2:focus{outline:0}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}.picks button{border:4px solid var(--night);background:#fff;border-radius:10px;min-height:clamp(120px,17vw,230px);padding:22px;text-align:left;display:flex;align-items:flex-end;font:400 clamp(1.25rem,2.1vw,1.9rem)/1.12 var(--display)}
@@ -257,9 +260,13 @@ const CITIES=[ // pins on the globe; each one plays a video
  {name:'Nairobi',note:'The 130k party',lat:-1.29,lon:36.82,play:'U_a330Kmjno',dx:.2,dy:-.12},
  {name:'Kigali',note:'48 hours in Rwanda',lat:-1.95,lon:30.06,play:'NAm7FDV7ITM',dx:-.3,dy:.2}
 ];
-// The monthly vote. Change the id to start a new round; everyone can then vote again.
-// These options are samples. counted:false shows it as a practice round.
-const ROUND={id:'practice-1',counted:false,
+// The monthly vote. Votes are kept in the Tribe WRLD database on Neon. To start a new round, add it to the
+// vote.rounds table with the same options as below, then change the id here; everyone can then vote again.
+// The options are samples. Anywhere except the live address votes go to a separate test round.
+const TEST=location.hostname!=='www.flameconnect.tech';
+const ROUND={id:TEST?'staging-1':'round-1',sample:true,
+ auth:'https://ep-crimson-cell-bgcfctzn.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth',
+ data:'https://ep-crimson-cell-bgcfctzn.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1',
  challenge:{ask:'Pick the challenge',said:'Challenge',options:['Survive 24 hours on pocket change','Swap lives with a boda rider','Last one to leave the dance floor']},
  city:{ask:'Pick the city',said:'City',options:['Kampala','Nairobi','Kigali']},
  forfeit:{ask:'Pick the loser’s forfeit',said:'Forfeit',options:['Wear the rival jersey for a week','Karaoke solo in a full bar','Serve street food for a day']}};
@@ -297,7 +304,7 @@ const art=v=>v.thumb?`<img src="${esc(v.thumb)}" alt="">`:scene(v.kinds[0],VIDEO
 const embed=(v,auto)=>`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${auto?'&autoplay=1':''}" title="${esc(v.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 // Their uploads list (long videos only), newest first, so this always shows the latest vlog.
 const newest=()=>live?`<div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFyFEXLk3vpJVyGlPXkVTb_g&rel=0" title="Latest video from THE TriBE WRLD" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:feature(VIDEOS[0]);
-const card=v=>`<li data-embed="${v.id}"><button class="vid" data-play="${v.id}"><div class="screen">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span><span class="dur">${v.len}</span></div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views</p></button></li>`;
+const card=v=>`<li data-embed="${v.id}"><button class="vid" data-play="${v.id}"><div class="screen">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span>${v.len?`<span class="dur">${v.len}</span>`:''}</div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views</p></button></li>`;
 const feature=v=>`<div class="screen">${live?embed(v):`<button class="vid" style="height:100%" data-play="${v.id}" aria-label="Play ${esc(v.title)}">${art(v)}<span class="play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 0v18l15-9Z" fill="currentColor"/></svg></span></button>`}</div>`;
 let cur='ugx';const cash=(c,n)=>c.toUpperCase()+' '+n.toLocaleString('en-US'),money=n=>cash(cur,n);
 const ok=u=>/^https:\/\//.test(u||'');
@@ -307,15 +314,47 @@ const ticket=(e,i)=>`<li class="ticket"><div class="stub">${esc(e.date)}</div><d
 const field=(n,l,t='text',x='required')=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
 const opts=a=>a.map(o=>`<option>${esc(o)}</option>`).join('');
 
+/* ---------- new uploads: a small Neon function reads the channel's public YouTube feed ---------- */
+const FEED='https://br-aged-water-bgq9ksd8-latest.compute.c-9.eu-central-1.aws.neon.tech/';
+let fresh=['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'];   // shown until the feed answers, or if it cannot
+const short=n=>n<1000?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'k':(n/1e6).toFixed(2)+'M';
+async function uploads(){if(!live)return;try{const a=(await(await fetch(FEED)).json()).videos;if(!a.length)return;
+ const add=[];for(const v of a){const o=V(v.id);if(o){if(v.views)o.views=short(v.views)}else add.push({id:v.id,title:v.title.replace(/\s*[-|]\s*THE TriBE WRLD\s*$/i,''),len:'',views:short(v.views||0),kinds:[],thumb:''})}
+ VIDEOS.unshift(...add);
+ const next=a.slice(1,5).map(v=>v.id),same=next.join()===fresh.join();if(next.length===4)fresh=next;   // the newest one is already in the banner
+ if($('#fresh')&&!same){$('#fresh').innerHTML=fresh.map(V).map(card).join('');wake()}
+ if($('#vids')&&add.length)list()}catch(e){}}
+
 /* ---------- the vote ---------- */
 const VKEY='tribe-vote-'+ROUND.id,STEPS=['challenge','city','forfeit'];
-let me={side:'',done:false};try{const v=JSON.parse(localStorage.getItem(VKEY));if(v&&(v.side===''||SIDES[v.side]))me=v}catch(e){}
+let me={side:''};try{const v=JSON.parse(localStorage.getItem(VKEY));if(v&&(v.side===''||SIDES[v.side]))me=v}catch(e){}
 const keep=()=>{try{localStorage.setItem(VKEY,JSON.stringify(me))}catch(e){}};
+const done=()=>me.side&&STEPS.every(k=>me[k]);
+let score=null,state='',token='';   // state: '', sending, or why it failed
+async function call(fn,body,again){if(!token){const t=await fetch(ROUND.auth+'/token/anonymous',{signal:AbortSignal.timeout(15000)});if(!t.ok)throw Error();token=(await t.json()).token}
+ const q=await fetch(ROUND.data+'/rpc/'+fn,{method:'POST',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(q.status===401&&!again){token='';return call(fn,body,true)}
+ const j=await q.json();if(!q.ok)throw Error(j.code==='22023'?j.message:'');return j}
+async function tally(){if(!live||!$('#score'))return;try{score=await call('totals',{p_round:ROUND.id})}catch(e){score=score||false}drawScore()}
+let busy=false;
+async function send(){if(!live||busy||!done())return;busy=true;state='sending';drawState();
+ const mine=()=>JSON.stringify([me.side,...STEPS.map(k=>me[k])]),was=mine();
+ if(!me.voter){me.voter=crypto.randomUUID();keep()}
+ try{score=await call('cast_vote',{p_round:ROUND.id,p_voter:me.voter,p_side:me.side,p_challenge:me.challenge,p_city:me.city,p_forfeit:me.forfeit});state='';if(mine()===was){me.sent=true;keep()}}
+ catch(e){state=e.message&&/^(This round|That is not)/.test(e.message)?e.message+'.':'Your vote did not go through. Check your connection.'}
+ busy=false;if(done()&&mine()!==was)return send();drawState();drawScore()}
+const said=()=>!live?'This copy is not online, so your picks are not counted.':me.sent?`Your vote is counted${TEST?' in the test round':''}. You can change it until the round closes.`:state==='sending'?'Counting your vote.':`${state||'Your vote is not counted yet.'} <button class="link" data-send>Send it again</button>`;
+const drawState=()=>{const p=$('#state');if(p)p.innerHTML=said()};
+const pc=(n,t)=>t?Math.round(n/t*100):0;
+function drawScore(){const b=$('#score');if(!b)return;const s=score,t=s?s.total:0,u=pc(s?s.ug:0,t);
+ b.innerHTML=s===null?'<p>Loading the score.</p>':s===false?'<p>The live score is not loading right now. Your picks still work.</p>':!t?`<p><b>No votes yet.</b> Yours can be the first.</p>`:
+ `<div class="tug" role="img" aria-label="Team Uganda ${u} percent, Team Kenya ${100-u} percent"><i style="width:${u}%"></i></div><div class="marks"><span>256: ${u}%</span><span>${t.toLocaleString('en-US')} vote${t===1?'':'s'}${s.open?'':', closed'}</span><span>254: ${100-u}%</span></div>`;
+ const r=$('#results');if(r)r.innerHTML=s&&t&&done()?`<h3>What everyone is picking</h3><div class="res">${STEPS.map(k=>`<div><h4>${ROUND[k].said}</h4>${ROUND[k].options.map(o=>{const p=pc(s[k][o]||0,t);return `<p${me[k]===o?' class="mine"':''}><span>${esc(o)}</span><b>${p}%</b><i style="width:${p}%"></i></p>`}).join('')}</div>`).join('')}</div>`:''}
 const rivals=()=>`<div class="rivals${me.side?' has-'+me.side:''}" role="group" aria-label="Pick your side">${Object.entries(SIDES).map(([k,v])=>`<button class="side-${k}" data-side="${k}" aria-pressed="${me.side===k}"><b>${v.code}</b><span>${v.name}</span></button>`).join('')}</div>`;
 function ballot(){if(!me.side)return '<h2>Pick a side first</h2><p class="lede" style="margin-top:12px">256 or 254. Not from either? Adopt one.</p>';
  const at=STEPS.find(k=>!me[k]);
  if(at){const q=ROUND[at],n=STEPS.indexOf(at)+1;return `<div class="steps">${STEPS.map(k=>`<span class="${me[k]?'ok':k===at?'on':''}">${me[k]?esc(me[k]):ROUND[k].said}</span>`).join('')}</div><h2 id="ask" tabindex="-1">${q.ask}</h2><p class="meta">Question ${n} of ${STEPS.length}</p><div class="picks">${q.options.map(o=>`<button data-pick="${esc(o)}">${esc(o)}</button>`).join('')}</div>${n>1?'<p style="margin-top:22px"><button class="btn ghost" data-back>Go back</button></p>':''}`}
- return `<div class="feature"><canvas id="poster" width="1080" height="1350" role="img" aria-label="${esc(line())}"></canvas><div><h2 id="ask" tabindex="-1">That’s your episode.</h2><p class="lede">${esc(line())}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(line()+' Now you pick: '+(live?location.href.split('#')[0]:'https://www.flameconnect.tech/tribe-wrld')+'#/vote')}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn ghost" data-save>Save the poster</button><button class="btn ghost" data-redo>Change my picks</button></div><p class="note" style="margin-top:18px">${ROUND.counted?'Your vote is in.':'Practice round: your picks are saved on this device only and are not counted.'}</p></div></div>`}
+ return `<div class="feature"><canvas id="poster" width="1080" height="1350" role="img" aria-label="${esc(line())}"></canvas><div><h2 id="ask" tabindex="-1">That’s your episode.</h2><p class="lede">${esc(line())}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(line()+' Now you pick: '+(live?location.href.split('#')[0]:'https://www.flameconnect.tech/tribe-wrld')+'#/vote')}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn ghost" data-save>Save the poster</button><button class="btn ghost" data-redo>Change my picks</button></div><p class="note" id="state" role="status" style="margin-top:18px">${said()}</p></div></div><div id="results"></div>`}
 const line=()=>`${SIDES[me.side].name}: ${me.challenge} in ${me.city}. Loser’s forfeit: ${me.forfeit.toLowerCase()}.`;
 async function poster(){const c=$('#poster');if(!c)return;const x=c.getContext('2d'),ug=me.side==='ug',a=ug?'#12a5e8':'#ff9f3c';
  try{await Promise.all([document.fonts.load('80px "Dela Gothic One"'),document.fonts.load('600 40px "Onest Variable"')])}catch(e){}
@@ -327,7 +366,7 @@ async function poster(){const c=$('#poster');if(!c)return;const x=c.getContext('
  const y=wrap(me.challenge,104,430,960);x.font='70px "Dela Gothic One"';x.fillText('in '+me.city,60,y+118);
  x.fillStyle='#000';x.fillRect(0,1010,1080,340);x.fillStyle='#fbf3dc';x.font='600 38px "Onest Variable"';x.fillText('Loser has to',60,1085);x.fillStyle=a;const z=wrap(me.forfeit,54,1155,960);x.fillStyle='#fbf3dc';x.font='600 34px "Onest Variable"';x.fillText('You run the WRLD',60,1300);
 }
-const redraw=f=>{const b=$('#ballot');if(!b)return;b.innerHTML=ballot();poster();if(f)$('#ask')?.focus({preventScroll:true})};
+const redraw=f=>{const b=$('#ballot');if(!b)return;b.innerHTML=ballot();poster();if(done()){drawScore();if(!me.sent)send()}if(f)$('#ask')?.focus({preventScroll:true})};
 
 /* ---------- paying ---------- */
 let gift={cur:'ugx',n:20000};
@@ -354,7 +393,7 @@ const PAGES={
 <div class="globe" id="globe"><img src="/tribe-wrld/images/globe.webp" alt="" width="900" height="900"><canvas aria-label="Globe centred on East Africa. Drag to turn it."></canvas><svg aria-hidden="true"></svg>${CITIES.map((c,i)=>`<button class="pin" data-play="${c.play}" data-city="${i}"><b>${c.name}</b><span>${c.note}</span></button>`).join('')}</div></div>
 <section><div class="feature">${feature(V('U_a330Kmjno'))}<div><h2>The night 130k people wanted in on</h2><p class="lede">24 hours with Nairobi's cool kids. It is the most watched vlog on the channel, and level 2 is already out.</p><div class="row"><button class="btn" data-play="U_a330Kmjno">Play it</button><button class="btn ghost" data-play="lLxLL0yC9z8">Play level 2</button></div></div></div></section>
 <section class="band-run"><h2>You run the WRLD.</h2><p class="lede">Pick a side. Choose the next challenge, the city and the forfeit.</p>${rivals()}</section>
-<section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid">${['Cxrz5uTAogc','0Fue-mL1Qe0','RhKqVjQUwAA','uo69VsT8DKU'].map(V).map(card).join('')}</ul></section>
+<section class="mist"><div class="head"><h2>Fresh from the crew</h2><a class="btn ghost" href="#/watch">All videos</a></div><ul class="grid" id="fresh">${fresh.map(V).map(card).join('')}</ul></section>
 <section class="dark"><div class="head"><h2>Come out with us</h2><p>Live versions of the shows you already watch. Get tickets or join the list and hear the date first.</p></div><ul>${EVENTS.map(ticket).join('')}</ul></section>
 <section class="dark goal" style="padding-top:0"><h2>Road to 100K</h2><p class="lede"><span data-count>${GOAL.now.toLocaleString('en-US')}</span> people have joined the Tribe on YouTube. Be one of the next.</p><div class="bar100" role="img" aria-label="${GOAL.now} of ${GOAL.target} subscribers"><i data-bar style="width:${GOAL.now/GOAL.target*100}%"></i></div><div class="marks"><span>${(GOAL.now/1000).toFixed(1)}K now</span><span>Goal ${GOAL.target/1000}K</span></div><a class="btn y" href="${SITE.social.YouTube}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="#/donate">Donate</a></section>
 <section><div class="head"><h2>Wear the WRLD</h2><a class="btn ghost" href="#/shop">Visit the shop</a></div><ul class="shop">${MERCH.slice(0,3).map(item).join('')}</ul></section>
@@ -371,7 +410,7 @@ events:()=>['Events',`<section class="dark"><div class="head"><h1>Come out with 
 shop:()=>['Shop',`<section><div class="head"><h1>Wear the WRLD</h1><div class="chips" role="group" aria-label="Currency" style="margin:0"><button class="chip" data-cur="ugx" aria-pressed="${cur==='ugx'}">Uganda, UGX</button><button class="chip" data-cur="kes" aria-pressed="${cur==='kes'}">Kenya, KES</button></div></div><ul class="shop">${MERCH.map(item).join('')}</ul></section>
 <section class="mist"><div class="split"><h2>How ordering works</h2><div><p class="lede">Fill your bag, choose your size and tell us where you are. The Tribe confirms stock, delivery cost and payment with you directly before anything is charged.</p></div></div></section>`],
 
-vote:()=>['You run the WRLD',`<section class="band-run"><h1 style="font-size:clamp(2.5rem,7vw,6rem)">You run the WRLD.</h1><p class="lede">Pick a side, then build the next episode. The Tribe films what wins.</p>${ROUND.counted?'':'<p class="tag" style="margin-top:16px">Practice round with sample options. Votes are not counted yet.</p>'}${rivals()}</section>
+vote:()=>['You run the WRLD',`<section class="band-run"><h1 style="font-size:clamp(2.5rem,7vw,6rem)">You run the WRLD.</h1><p class="lede">Pick a side, then build the next episode. Every vote moves the score.</p>${ROUND.sample||TEST?`<p class="tag" style="margin-top:16px">${TEST?'Test round. These votes are kept apart from the live score.':'Trial round with sample options. One vote per device.'}</p>`:''}${rivals()}<div id="score" class="score"></div></section>
 <section id="ballot" class="ballot">${ballot()}</section>
 <section class="mist"><div class="head"><h2>Wear your side</h2><p>One tee per side, on sale for one round only.</p></div><ul class="shop pair">${['t256','t254'].map(id=>item(MERCH.find(m=>m.id===id))).join('')}</ul></section>
 <section class="dark"><div class="feature" style="grid-template-columns:1.4fr auto"><div><h2>The Final: Kampala vs Nairobi</h2><p class="lede" style="margin-top:14px">Where this could end up: both sides on one football pitch, for charity. It is an idea for now, with no date yet.</p></div><a class="btn y" href="#/brands">Sponsor the match</a></div></section>
@@ -396,14 +435,14 @@ brands:()=>['Work with us',`<section class="blue"><h1 style="max-width:15ch">Put
 /* ---------- behaviour ---------- */
 /* On a web address each card turns into YouTube's own player as it nears the screen: real thumbnail, plays in place. */
 const eye=live&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;eye.unobserve(e.target);const v=V(e.target.dataset.embed),b=$('.vid',e.target);
- if(b){const d=document.createElement('div');d.className='vid still';d.innerHTML=`<div class="screen">${embed(v)}</div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views, ${v.len}</p>`;b.replaceWith(d)}}),{rootMargin:'250px'}):null;
+ if(b){const d=document.createElement('div');d.className='vid still';d.innerHTML=`<div class="screen">${embed(v)}</div><h3>${esc(v.title)}</h3><p class="meta">${v.views} views${v.len?', '+v.len:''}</p>`;b.replaceWith(d)}}),{rootMargin:'250px'}):null;
 const wake=()=>{if(eye){eye.disconnect();$$('[data-embed]').forEach(e=>eye.observe(e))}};
 let kind='',shown=9;
 function list(){const a=VIDEOS.filter(v=>!kind||v.kinds.includes(kind));$('#vids').innerHTML=a.slice(0,shown).map(card).join('');$('#more').hidden=a.length<=shown;wake()}
 const menu=o=>{$('#links').classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('.menu').focus()}});
 function go(first){const k=location.hash.replace(/^#\/?/,'');if(location.hash==='#main'){return}const p=(PAGES[k]||PAGES[''])();
- $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();counters();poster();document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
+ $('#main').innerHTML=p[1];if(k==='watch'){kind='';shown=9;list()}wake();globe();counters();poster();if(k==='vote'){drawScore();tally()}document.title=k&&PAGES[k]?p[0]+' | THE TriBE WRLD':p[0];
  $$('.links a').forEach(a=>a.getAttribute('href')==='#/'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  menu(false);
  if(first!==true){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}}
@@ -421,12 +460,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.classList.contains('menu')){menu(!$('#links').classList.contains('open'))}
  if(d.add){const s=$('select',t.parentNode).value,l=bag.find(x=>x.id===d.add&&x.s===s);l?l.n++:bag.push({id:d.add,s,n:1});save();t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}
  if(d.q){const [i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);save();drawCart()}
- if(d.side){const at=location.hash==='#/vote';if(me.side!==d.side){me.side=d.side;keep()}
+ if(d.side){const at=location.hash==='#/vote';if(me.side!==d.side){me.side=d.side;me.sent=false;keep()}
   $$('.rivals').forEach(el=>{el.className='rivals has-'+me.side;$$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===me.side))});
   if(at){redraw();setTimeout(()=>$('#ballot').scrollIntoView(),450)}else setTimeout(()=>location.hash='#/vote',550)}
  if(d.pick){me[STEPS.find(k=>!me[k])]=d.pick;keep();redraw(true)}
+ if('send' in d)send();
  if('back' in d){me[[...STEPS].reverse().find(k=>me[k])]='';keep();redraw(true)}
- if('redo' in d){STEPS.forEach(k=>me[k]='');keep();redraw(true)}
+ if('redo' in d){STEPS.forEach(k=>me[k]='');me.sent=false;keep();redraw(true)}
  if('save' in d)$('#poster').toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='my-tribe-episode.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)});
  if(d.tix){tix={i:+d.tix,n:1};$('#tickets').innerHTML=ticketBox();$('#tickets').showModal()}
  if(d.tn){tix.n=Math.max(1,Math.min(10,tix.n+ +d.tn));$('#tickets').innerHTML=ticketBox();($(`[data-tn="${d.tn}"]:not(:disabled)`)||$('[data-tn]:not(:disabled)')).focus()}
@@ -494,6 +534,6 @@ void main(){vec3 ro=vec3(0,0,${D}.),rd=normalize(vec3(u,-${F}));float b=dot(ro,r
  cv.onpointerup=cv.onpointercancel=()=>{drag=null;idle=performance.now()};
  new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(tick)}).observe(cv);
  addEventListener('resize',()=>{if(cv.isConnected&&ready&&calm)draw()})}
-addEventListener('hashchange',go);save();go(true);
+addEventListener('hashchange',go);save();go(true);uploads();
 </script>
 </body></html>
